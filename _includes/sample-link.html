@@ -1,0 +1,1 @@
+{% assign sample = include.item.sample_url %}{% assign prefix = sample | slice: 0, 1 %}{% if prefix == '/' %}{% assign sample = sample | relative_url %}{% endif %}<a class="button" href="{{ sample }}">{{ include.item.sample_label }}</a>

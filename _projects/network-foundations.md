@@ -1,11 +1,25 @@
 ---
+layout: project-story
+order: 2
+card_title: "Home-network troubleshooting"
+card_description: "A failing drive triggers an alert. This team-written guide walks home-lab administrators through the decisions that follow, from checking the storage pool to interpreting a disk test."
 title: "Prosumer NAS & Home-Network Troubleshooting Guide"
-excerpt: "15-minute flowchart + step-by-step tasks for TrueNAS admins."
-cover_image: /assets/images/cover.png
-date: 2025-05-31
-tags: [Technical Writing, Networking, Troubleshooting]
-link: https://kjkukla.github.io/Network-Foundations/
+description: "A decision flowchart and task-based guide for home-lab administrators investigating a TrueNAS disk-health alert."
+category: "Technical writing"
+medium: "Web guide"
+asset: "network.webp"
+alt: "Guide cover beside a diagram connecting a gateway, switch, network storage, and media files."
+sample_url: "https://kjkukla.github.io/Network-Foundations/"
+sample_label: "Read the guide"
+permalink: /projects/network-foundations/
 ---
-### Overview
-*Problem.* Prosumer admins lose hours digging through forum posts when a disk drops offline.  
-*Solution.* Concise flowchart + task-based guide that restores service **in < 15 minutes**.
+
+## Starting with the alert
+
+When TrueNAS flags an unhealthy drive, a home-lab administrator has two immediate questions. Can the system still access its storage pool? What evidence would justify replacing a disk? I coauthored this guide on a four-person writing team. We designed the opening flowchart around the decisions an administrator faces with the alert still on screen.
+
+## Writing for the next decision
+
+Each task identifies what must be true before the reader begins, which tools they need, and what result to look for. For example, the short disk-health test ends with different next steps depending on what the test reports. That structure carries readers from observation to action and gives them a way to check their work.
+
+We put background material where readers can consult it during a repair. A reference table distinguishes short and long disk tests, while the command reference pairs each command with its purpose and an example.

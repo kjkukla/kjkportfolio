@@ -1,16 +1,25 @@
 ---
-title:  "Quick Reference Guide to Arguments, Logic & Critical Thinking"
-excerpt: "Two-page laminated cheat-sheet on validity, soundness, logical forms, and critical-thinking cues."
-date:   2024-12-10
-
-header:
-  overlay_color: "#E5E5E5"                    # plain gray banner
-  overlay_filter: 0.0
-
-tags: [Technical Writing, Logic, Quick Reference]
-
-# ← the key change: singular `link:`
-link: /kjkportfolio/assets/docs/QRG.pdf
-
-layout: single
+layout: project-story
+order: 3
+card_title: "A quick reference for logic"
+card_description: "A two-page illustrated guide puts argument forms, inference rules, and worked examples side by side so learners can check their reasoning as they write."
+title: "Quick Reference Guide to Arguments, Logic & Critical Thinking"
+description: "A two-page illustrated reference that connects everyday language with the symbols and inference rules of propositional logic."
+category: "Learning resources"
+medium: "Two-page PDF"
+asset: "logic.webp"
+alt: "The illustrated logic guide alongside an enlarged panel explaining soundness, validity, and truth."
+sample_url: "/assets/docs/QRG.pdf"
+sample_label: "Open the two-page PDF"
+permalink: /projects/quick-reference-guide/
 ---
+
+## From a sentence to its logical form
+
+A student might recognize the word “because” in a passage and still wonder which claim supplies the reason and which claim it supports. I wrote and designed this two-page reference so a learner can keep an example beside the argument they are analyzing. It brings definitions, worked examples, and symbolic forms together on a printable sheet.
+
+## Two ways to use the guide
+
+A learner can follow the illustrated panels to see how a passage becomes a set of premises and a conclusion. Color-coded headings group related concepts, and short exchanges between characters give voice to questions that arise along the way.
+
+For a quick lookup, the tables pair logical connectives with ordinary expressions and list inference rules alongside their forms. Someone checking a conditional argument can locate *modus ponens*, compare the pattern with their own argument, and return to the worked examples when they need an explanation.

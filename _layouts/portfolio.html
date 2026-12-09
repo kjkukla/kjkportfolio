@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112e2a">
+  <title>{{ page.title | escape }} · Kevin J. Kukla, PhD</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title | escape }} · Kevin J. Kukla, PhD">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:image" content="{{ '/assets/portfolio/philosophers.webp' | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/portfolio/style.css' | relative_url }}">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="frame mast-inner">
+      <a class="signature" href="{{ '/' | relative_url }}" aria-label="Kevin J. Kukla, PhD, homepage"><span class="monogram" aria-hidden="true">K</span><span>Kevin J. Kukla<span class="degree">, PhD</span></span></a>
+      <nav aria-label="Primary"><a href="{{ '/#work' | relative_url }}">Work</a><a href="{{ '/#about' | relative_url }}">About</a><a class="contact-nav" href="#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">{{ content }}</main>
+  <footer id="contact" class="footer">
+    <div class="frame foot-inner">
+      <div><h2>Get in touch</h2><a class="email" href="mailto:kkukla@gmail.com">kkukla@gmail.com</a></div>
+      <nav aria-label="Contact and profiles"><a href="https://www.linkedin.com/in/kjkukla/">LinkedIn</a><a href="https://github.com/kjkukla">GitHub</a><a href="#top">Back to top</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

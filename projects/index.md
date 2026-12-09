@@ -1,7 +1,10 @@
 ---
-layout: collection
-title: "Portfolio"
+layout: portfolio
+title: Selected Work
+description: "Three projects by Kevin J. Kukla spanning e-learning, technical documentation, and learning resources."
 permalink: /projects/
-collection: projects
-entries_layout: grid
 ---
+<section id="work" class="frame work archive">
+  <h1>Selected work</h1>
+  {% include work-gallery.html %}
+</section>
