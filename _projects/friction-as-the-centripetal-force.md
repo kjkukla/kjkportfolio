@@ -1,7 +1,6 @@
 ---
 layout: project-story
-order: 9
-wide: true
+order: 11
 card_title: "Friction as the Centripetal Force"
 card_description: "How fast can a plate spin before a coin slips? My AP Physics 1 students compare two ways to graph the same data and use the slope of each line to estimate the coefficient of static friction."
 title: "Friction as the Centripetal Force"

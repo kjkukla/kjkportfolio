@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 7
+order: 9
 card_title: "Cart on a Turntable"
 card_description: "How can students test a formula for acceleration with a probe that measures force? In this AP Physics 1 video, they design an experiment and use a graph to find the cart’s mass."
 title: "Cart on a Turntable"

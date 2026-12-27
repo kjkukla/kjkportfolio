@@ -115,7 +115,7 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .case-body h2:first-child { margin-top: 0; }
 .case-body p + p { margin-top: 1.15rem; }
 .case-body .return { margin-top: 2.8rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-.lesson-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--green); }
+.lesson-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; aspect-ratio: auto 16 / 9; background: var(--green); }
 .lesson-video figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin-top: .7rem; font-size: .94rem; color: var(--muted); }
 .lesson-video a { color: var(--ink); font-weight: 600; }
 @media (max-width: 54rem) {
