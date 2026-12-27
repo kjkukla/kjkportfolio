@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 12
+order: 15
 card_title: "Energy Walkthrough, Part 1 of 2"
 card_description: "Can we find a falling ball’s final speed without timing its fall? My AP Physics 1 students choose a system, track its energy, and decide which terms belong in the equation."
 title: "Energy Walkthrough, Part 1 of 2"

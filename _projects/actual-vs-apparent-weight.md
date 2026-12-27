@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 6
+order: 8
 card_title: "Actual vs. Apparent Weight, Part 1 of 2"
 card_description: "Why do you feel heavier when an elevator starts up? My AP Physics 1 students compare scale readings, then use the same idea to find the radius of a spinning ride."
 title: "Actual Weight vs. Apparent Weight, Part 1 of 2"

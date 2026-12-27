@@ -1,0 +1,35 @@
+<nav class="lesson-chapters" aria-label="Chapters in the dynamics exam walkthrough">
+  <p class="kicker"><span>Jump to a section</span><span>Start time</span></p>
+  <ol>
+    <li><a href="{{ page.video_src | relative_url }}#t=0" aria-current="step"><span>Multiple-choice questions, set 1</span><span>0:00</span></a></li>
+    <li><a href="{{ page.video_src | relative_url }}#t=138"><span>Free-response questions</span><span>2:18</span></a></li>
+    <li><a href="{{ page.video_src | relative_url }}#t=765"><span>Multiple-choice questions, set 2</span><span>12:45</span></a></li>
+  </ol>
+</nav>
+
+<script>
+  (() => {
+    const player = document.querySelector('#video video');
+    const links = [...document.querySelectorAll('.lesson-chapters a')];
+    const starts = links.map(link => Number(link.hash.slice(3)));
+
+    function showSection() {
+      const index = starts.filter(time => time <= player.currentTime).length - 1;
+      if (links[index]?.hasAttribute('aria-current')) return;
+      links.forEach(link => link.removeAttribute('aria-current'));
+      links[index]?.setAttribute('aria-current', 'step');
+    }
+
+    links.forEach((link, index) => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        player.currentTime = starts[index];
+        player.play().catch(() => player.focus());
+        player.scrollIntoView({block: 'center'});
+      });
+    });
+    player.addEventListener('timeupdate', showSection);
+    if (location.search === '?start=free-response') player.currentTime = starts[1];
+  })();
+</script>

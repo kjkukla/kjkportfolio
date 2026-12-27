@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 7
+order: 9
 card_title: "Actual vs. Apparent Weight, Part 2 of 2"
 card_description: "Why square the rider’s speed? My AP Physics 1 students compare two graphs of the same five trials and use the slope of a straight line to find the Rotor ride’s radius."
 title: "Actual Weight vs. Apparent Weight, Part 2 of 2"
