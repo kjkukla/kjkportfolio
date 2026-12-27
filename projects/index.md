@@ -1,7 +1,7 @@
 ---
 layout: portfolio
 title: Selected Work
-description: "Three projects by Kevin J. Kukla spanning e-learning, technical documentation, and learning resources."
+description: "Explore Kevin J. Kukla’s interactive logic course, AP Physics 1 video lesson, troubleshooting guide, and illustrated logic reference."
 permalink: /projects/
 ---
 <section id="work" class="frame work archive">
