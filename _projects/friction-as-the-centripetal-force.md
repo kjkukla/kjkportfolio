@@ -13,9 +13,10 @@ alt: "A coin sits a distance r from the center of a rotating plate. A graph show
 sample_url: "/projects/friction-as-the-centripetal-force/#video"
 sample_label: "Watch the video"
 video_label: "Friction as the Centripetal Force — AP Physics 1 lesson on a coin on a rotating plate"
-video_src: "/assets/portfolio/friction-as-the-centripetal-force.mp4"
+video_src: "/assets/portfolio/friction-as-the-centripetal-force.mp4?v=e563ecb5"
 video_poster: "/assets/portfolio/centripetal-friction-poster.jpg"
-video_caption: "11 min 14 sec · On-screen text only"
+video_caption: "11 min 22 sec · On-screen text only"
+drive_label: "Open original in Google Drive"
 drive_id: "1rwdr5P7Fxmh_tGbImkV2tTcR2bvBesFm"
 permalink: /projects/friction-as-the-centripetal-force/
 ---
