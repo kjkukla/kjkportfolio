@@ -92,10 +92,8 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .featured-label { color: #284d3d; }
 /* Full rows keep paired lessons together in the two-column gallery. */
 @media (min-width: 41.01rem) {
-  .work-card.wide,
-  .work-card:last-child:nth-child(even) { grid-column: 1/-1; display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; background: var(--soft); }
-  .work-card.wide .card-info,
-  .work-card:last-child:nth-child(even) .card-info { padding: clamp(1.7rem, 3.35vw, 3.6rem); }
+  .work-card.wide { grid-column: 1/-1; display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; background: var(--soft); }
+  .work-card.wide .card-info { padding: clamp(1.7rem, 3.35vw, 3.6rem); }
 }
 .about { border-top: 1px solid var(--line); background: var(--soft); }
 .about-inner { display: grid; grid-template-columns: .94fr 1.06fr; align-items: start; gap: clamp(2rem, 7vw, 6.5rem); padding-block: clamp(3.25rem, 5.8vw, 6rem); }
