@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 7
+order: 8
 card_title: "Dynamics Exam Walkthrough"
 card_description: "Which force diagram shows a block speeding up to the right? I ask my AP Physics 1 students to compare three drawings and explain why two of them can’t be right."
 title: "Dynamics Exam Walkthrough"

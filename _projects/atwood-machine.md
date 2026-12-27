@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 5
+order: 6
 card_title: "The Modified Atwood Machine"
 card_description: "Can a hanging block pull a heavier one across a table? My AP Physics 1 students use free-body diagrams to make a prediction, then check it with Newton’s second law."
 title: "The Modified Atwood Machine"

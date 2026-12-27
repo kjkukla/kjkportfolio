@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 10
+order: 11
 card_title: "Centripetal vs. Linear Acceleration"
 card_description: "How can the same block have two different apparent weights? My AP Physics 1 students compare two paths inside a cone, one straight down the slope and one in a horizontal circle."
 title: "Centripetal vs. Linear Acceleration"

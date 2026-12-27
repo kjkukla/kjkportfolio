@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 6
+order: 7
 card_title: "Dynamics Multiple-Choice Review"
 card_description: "Does a hockey stick push harder on a puck than the puck pushes on the stick? I use five AP Physics 1 questions to show students how to decide which details matter."
 title: "Dynamics Multiple-Choice Review"

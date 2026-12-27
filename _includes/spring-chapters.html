@@ -1,0 +1,40 @@
+<nav class="lesson-chapters" aria-label="Chapters in Spring Force and Hooke’s Law">
+  <p class="kicker"><span>Chapters play in order</span><span>Length</span></p>
+  <ol>
+    <li><a href="{{ page.video_src | relative_url }}" aria-current="step"><span>1. Spring force, displacement, and stiffness</span><span>8:53</span></a></li>
+    <li><a href="{{ '/assets/portfolio/hookes-law-pivot-lab.mp4' | relative_url }}"><span>2. Hooke’s Law Lab in Pivot</span><span>10:39</span></a></li>
+  </ol>
+</nav>
+
+<script>
+  (() => {
+    const player = document.querySelector('#video video');
+    const links = [...document.querySelectorAll('.lesson-chapters a')];
+    let current = 0;
+
+    function playChapter(index) {
+      links[current].removeAttribute('aria-current');
+      current = index;
+      const link = links[index];
+      link.setAttribute('aria-current', 'step');
+      player.setAttribute('aria-label', 'Spring Force and Hooke’s Law — ' + link.firstElementChild.textContent);
+      player.removeAttribute('poster');
+      player.src = link.href;
+      player.querySelector('a').href = link.href;
+      player.play().catch(() => player.focus());
+    }
+
+    links.forEach((link, index) => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        playChapter(index);
+        player.scrollIntoView({block: 'center'});
+      });
+    });
+
+    player.addEventListener('ended', () => {
+      if (current + 1 < links.length) playChapter(current + 1);
+    });
+  })();
+</script>
