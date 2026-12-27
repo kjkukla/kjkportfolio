@@ -1,0 +1,17 @@
+<figure id="video" class="lesson-video">
+  <video controls playsinline preload="metadata" width="736" height="414"
+         aria-label="{{ page.video_label | escape }}"
+         poster="{{ page.video_poster | relative_url }}"
+         src="{{ page.video_src | relative_url }}">
+    <a href="{{ page.video_src | relative_url }}">Open the MP4 video</a>
+  </video>
+  <figcaption><span>{{ page.video_caption | escape }}</span><a href="https://drive.google.com/file/d/{{ page.drive_id | escape }}/view">Open in Google Drive</a></figcaption>
+</figure>
+
+<script>
+  // The case study's Watch link also works as a jump to the player without JavaScript.
+  document.querySelector('.case-hero a[href$="#video"]')?.addEventListener('click', () => {
+    const lesson = document.querySelector('#video video');
+    lesson.play().catch(() => lesson.focus());
+  });
+</script>

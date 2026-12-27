@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 4
+order: 5
 card_title: "Cart on a Turntable"
 card_description: "How can students test a formula for acceleration with a probe that measures force? In this AP Physics 1 video, they design an experiment and use a graph to find the cart’s mass."
 title: "Cart on a Turntable"
@@ -11,26 +11,15 @@ asset: "centripetal-acceleration.webp"
 alt: "A cart attached to a force probe on a turntable, beside a graph of force against the inverse square of the rotation period."
 sample_url: "/projects/centripetal-acceleration/#video"
 sample_label: "Watch the video"
+video_label: "Cart on a Turntable — AP Physics 1 lesson on centripetal acceleration"
+video_src: "/assets/portfolio/cart-on-a-turntable.mp4"
+video_poster: "/assets/portfolio/turntable-poster.jpg"
+video_caption: "5 min 10 sec · On-screen text only"
+drive_id: "1w8TnlBeHyieZhZpPXpgZVW2hs5pEEeMK"
 permalink: /projects/centripetal-acceleration/
 ---
 
-<figure id="video" class="lesson-video">
-  <video controls playsinline preload="metadata" width="736" height="414"
-         aria-label="Cart on a Turntable — AP Physics 1 lesson on centripetal acceleration"
-         poster="{{ '/assets/portfolio/turntable-poster.jpg' | relative_url }}"
-         src="{{ '/assets/portfolio/cart-on-a-turntable.mp4' | relative_url }}">
-    <a href="{{ '/assets/portfolio/cart-on-a-turntable.mp4' | relative_url }}">Open the MP4 video</a>
-  </video>
-  <figcaption><span>5 min 10 sec · On-screen text only</span><a href="https://drive.google.com/file/d/1w8TnlBeHyieZhZpPXpgZVW2hs5pEEeMK/view">Open in Google Drive</a></figcaption>
-</figure>
-
-<script>
-  // The case study's Watch link also works as a jump to the player without JavaScript.
-  document.querySelector('.case-hero a[href$="#video"]')?.addEventListener('click', () => {
-    const lesson = document.querySelector('#video video');
-    lesson.play().catch(() => lesson.focus());
-  });
-</script>
+{% include lesson-video.html %}
 
 ## What can we measure?
 
