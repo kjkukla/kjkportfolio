@@ -1,6 +1,7 @@
 ---
 layout: project-story
 order: 4
+wide: true
 card_title: "Welcome to AP Physics 1!"
 card_description: "What does a lab look like in AP Physics 1? Prospective students see how a car on a roundabout can teach us about friction and a model airplane can help us measure gravity."
 title: "Welcome to AP Physics 1!"

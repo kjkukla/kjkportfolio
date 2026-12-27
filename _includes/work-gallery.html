@@ -1,7 +1,7 @@
 <div class="gallery">
   {% assign projects = site.projects | sort: 'order' %}
   {% for project in projects %}
-  <article class="work-card{% if forloop.first %} featured{% endif %}">
+  <article class="work-card{% if forloop.first %} featured{% endif %}{% if project.wide %} wide{% endif %}">
     <a class="card-art" href="{{ project.url | relative_url }}" aria-label="Read the case study for {{ project.card_title | escape }}"><img loading="lazy" width="1080" height="600" src="{{ '/assets/portfolio/' | append: project.asset | relative_url }}" alt="{{ project.alt | escape }}"></a>
     <div class="card-info">
       <p class="kicker">{% if forloop.first %}<span class="featured-label">Featured project</span><span class="sep">/</span>{% endif %}{{ project.medium }}</p>

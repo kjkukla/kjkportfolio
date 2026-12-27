@@ -90,9 +90,11 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .featured .card-info { align-self: center; padding: clamp(1.7rem, 3.35vw, 3.6rem); }
 .featured h3 { font-size: clamp(2.85rem, 4.4vw, 4.65rem); }
 .featured-label { color: #284d3d; }
-/* Use a full row when the featured project leaves one card unpaired. */
+/* Full rows keep paired lessons together in the two-column gallery. */
 @media (min-width: 41.01rem) {
+  .work-card.wide,
   .work-card:last-child:nth-child(even) { grid-column: 1/-1; display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; background: var(--soft); }
+  .work-card.wide .card-info,
   .work-card:last-child:nth-child(even) .card-info { padding: clamp(1.7rem, 3.35vw, 3.6rem); }
 }
 .about { border-top: 1px solid var(--line); background: var(--soft); }
