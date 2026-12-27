@@ -15,9 +15,22 @@ permalink: /projects/centripetal-acceleration/
 ---
 
 <figure id="video" class="lesson-video">
-  <iframe src="https://drive.google.com/file/d/1w8TnlBeHyieZhZpPXpgZVW2hs5pEEeMK/preview" title="Cart on a Turntable — AP Physics 1 lesson on centripetal acceleration" allow="fullscreen" allowfullscreen></iframe>
+  <video controls playsinline preload="metadata" width="736" height="414"
+         aria-label="Cart on a Turntable — AP Physics 1 lesson on centripetal acceleration"
+         poster="{{ '/assets/portfolio/turntable-poster.jpg' | relative_url }}"
+         src="{{ '/assets/portfolio/cart-on-a-turntable.mp4' | relative_url }}">
+    <a href="{{ '/assets/portfolio/cart-on-a-turntable.mp4' | relative_url }}">Open the MP4 video</a>
+  </video>
   <figcaption><span>5 min 10 sec · On-screen text only</span><a href="https://drive.google.com/file/d/1w8TnlBeHyieZhZpPXpgZVW2hs5pEEeMK/view">Open in Google Drive</a></figcaption>
 </figure>
+
+<script>
+  // The case study's Watch link also works as a jump to the player without JavaScript.
+  document.querySelector('.case-hero a[href$="#video"]')?.addEventListener('click', () => {
+    const lesson = document.querySelector('#video video');
+    lesson.play().catch(() => lesson.focus());
+  });
+</script>
 
 ## What can we measure?
 
