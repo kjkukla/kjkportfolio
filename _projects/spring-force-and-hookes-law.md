@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 16
+order: 18
 card_title: "Spring Force and Hooke’s Law"
 card_description: "Why do two identical masses hang at different heights? I use side-by-side animations to help my AP Physics 1 students compare springs before they measure one in a lab."
 title: "Spring Force and Hooke’s Law"

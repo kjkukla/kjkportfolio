@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 19
+order: 21
 card_title: "Energy Walkthrough, Part 2 of 2"
 card_description: "Why does a falling ball’s kinetic energy curve upward on a graph of energy versus time? In this shorter review, my AP Physics 1 students connect the shape of the graph to the equation."
 title: "Energy Walkthrough, Part 2 of 2"

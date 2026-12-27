@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 15
+order: 17
 wide: true
 card_title: "The Work Equation"
 card_description: "When does a push take energy away from a bowling ball? I use two arrows to help my AP Physics 1 students predict the sign of the work before they calculate it."

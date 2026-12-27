@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 17
+order: 19
 card_title: "Hooke’s Law Lab in Pivot"
 card_description: "How can we measure a spring force with a ruler and a set of masses? In this lab from the full Hooke’s law lesson, my AP Physics 1 students turn ten trials into a graph."
 title: "Hooke’s Law Lab in Pivot"

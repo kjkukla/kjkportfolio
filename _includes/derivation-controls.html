@@ -1,0 +1,23 @@
+<div id="derivation-controls" role="group" aria-label="Replay the derivation" hidden>
+  <div style="display:flex; flex-wrap:wrap; gap:.6rem; margin:1.25rem 0 .8rem">
+    <button type="button" class="button light" data-rate="0.25">Replay at ¼ speed</button>
+    <button type="button" class="button" data-rate="1">Replay at normal speed</button>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const video = document.querySelector('#video video');
+    const controls = document.getElementById('derivation-controls');
+    if (!video || !('playbackRate' in video)) return;
+
+    controls.querySelectorAll('button').forEach(button => {
+      button.addEventListener('click', () => {
+        video.currentTime = 0;
+        video.playbackRate = Number(button.dataset.rate);
+        video.play().catch(() => video.focus());
+      });
+    });
+    controls.hidden = false;
+  })();
+</script>

@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 13
+order: 15
 card_title: "The Conical Pendulum"
 card_description: "Would a heavier bob have to move faster to keep the string at the same angle? I use an animated force diagram to help my AP Physics 1 students see why mass drops out of the equation."
 title: "The Conical Pendulum"
