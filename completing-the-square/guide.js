@@ -111,16 +111,15 @@
   }
   ['timeupdate', 'seeking', 'play'].forEach(name => film.addEventListener(name, checkTime));
 
-  function playFilm(review) {
-    if (review && !complete) {
+  function playReview() {
+    if (!complete) {
       byId('square-pending').scrollIntoView({block: 'center'});
       paper.focus({preventScroll: true});
       return;
     }
-    plan.open = false;
     stop.hidden = true;
-    reviewing = review;
-    startingReview = review;
+    reviewing = true;
+    startingReview = true;
     function positionFilm() {
       if (reviewing && complete) film.currentTime = boundary;
       else if (film.currentTime >= boundary - 0.1) film.currentTime = 0;
@@ -131,21 +130,28 @@
     film.focus({preventScroll: true});
     byId('video').scrollIntoView({block: 'start'});
     film.play().catch(() => {
-      stop.textContent = review ? 'Select Play to watch the final minute.' : 'Select Play to watch the example.';
+      stop.textContent = 'Select Play to watch the final minute.';
       stop.hidden = false;
     });
   }
   function followLink() {
-    if (location.hash === '#review-video') playFilm(true);
-    if (location.hash === '#video') playFilm(false);
-    if (location.hash === '#start') {
+    if (location.hash === '#review-video') {
+      playReview();
+    } else if (location.hash === '#start') {
       film.pause();
       plan.open = true;
+      plan.querySelector('summary').focus({preventScroll: true});
       plan.scrollIntoView({block: 'start'});
+    } else if (location.hash === '#video') {
+      // The checklist points directly to the player. Students start it themselves.
+      film.pause();
+      if (film.currentTime >= boundary) film.currentTime = 0;
+      film.focus({preventScroll: true});
+      byId('video').scrollIntoView({block: 'start'});
     }
   }
-  // Use the click itself for playback on browsers that require a user gesture.
-  document.querySelectorAll('a[href$="#video"], a[href="#review-video"], a[href="#start"]').forEach(link => {
+  // Handle repeated links too, including a return to a collapsed checklist.
+  document.querySelectorAll('a[href$="#video"], a[href="#review-video"], a[href$="#start"]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -153,7 +159,7 @@
       followLink();
     });
   });
-  plan.addEventListener('toggle', () => { if (plan.open) film.pause(); });
+  plan.querySelector('summary').addEventListener('click', () => { if (!plan.open) film.pause(); });
   film.addEventListener('ended', () => {
     if (!reviewing || !complete) return;
     reviewing = false;

@@ -11,7 +11,7 @@ course: "High school algebra"
 medium: "Video and interactive lesson"
 asset: "completing-the-square.webp"
 alt: "The equation 3x² − 6x = t beside a parabola with vertex (1, −3). The line t = −4 lies below it."
-sample_url: "/projects/completing-the-square/#video"
+sample_url: "/projects/completing-the-square/#start"
 sample_label: "Watch the Video"
 lesson_url: "/completing-the-square/"
 permalink: /projects/completing-the-square/
@@ -22,34 +22,37 @@ permalink: /projects/completing-the-square/
   <p>Students will complete the square to find the minimum of 3x² − 6x. They’ll use the graph to explain when 3x² − 6x = <i>t</i> has zero, one, or two real solutions.</p>
 </section>
 
+<details id="start" class="square-start" open>
+  <summary><h2 class="kicker">Before You Watch</h2><span id="square-count" role="status"></span></summary>
+  <p class="square-intro">Grab a pencil and paper. Make a prediction, then watch the video to check your reasoning. Use the checklist to track your progress as you go.</p>
+  <div class="square-prompt">
+    <div>
+      <h3 class="kicker">Make a Prediction</h3>
+      <p>For which value of <i>t</i> does this equation have no real solutions?</p>
+    </div>
+    <div>
+      <p class="square-math">3<i>x</i>² − 6<i>x</i> = <i>t</i></p>
+      <p class="square-choices"><span>A) −4</span><span>B) −3</span><span>C) −1</span><span>D) 1</span></p>
+    </div>
+    <p class="square-reason">Write down your answer and explain why you chose it.</p>
+  </div>
+  <div class="square-check">
+    <h3>Lesson Checklist</h3>
+    <progress id="square-progress" aria-label="Lesson checklist progress" max="7" value="0" hidden></progress>
+    <ul id="square-tasks">
+      <li><label><input type="checkbox" value="predict">Make a prediction and explain it.</label></li>
+      <li><label><input type="checkbox" value="watch">Watch the first four minutes.</label><a href="#video">Video</a></li>
+      <li><label><input type="checkbox" value="guide">Work through the six steps.</label><a href="#guide">Guide</a></li>
+      <li><label><input type="checkbox" value="practice">Try the interactive questions.</label><a href="#practice">Practice</a></li>
+      <li><label><input type="checkbox" value="graph">Test −4, −3, and −1 on the graph.</label><a href="{{ page.lesson_url | relative_url }}#graph">Graph</a></li>
+      <li><label><input type="checkbox" value="exit">Complete the exit ticket on your own.</label><a href="#exit">Exit ticket</a></li>
+      <li><label><input type="checkbox" value="review">Review your answers and save the notes.</label><a href="#resources">Resources</a></li>
+    </ul>
+    <div class="square-row"><span id="square-save">Check each box as you go.</span><button id="square-reset" type="button" hidden>Reset checklist</button></div>
+  </div>
+</details>
+
 <figure id="video" class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
-  <details id="start" class="square-start">
-    <summary><span>Before you watch · Prediction and checklist</span><span id="square-count" role="status"></span></summary>
-    <div class="square-prompt">
-      <div>
-        <p class="kicker">Before you watch</p>
-        <p>Which value of <i>t</i> gives no real solutions? Write down your choice and one reason.</p>
-      </div>
-      <div>
-        <p class="square-math">3<i>x</i>² − 6<i>x</i> = <i>t</i></p>
-        <p class="square-choices"><span>A) −4</span><span>B) −3</span><span>C) −1</span><span>D) 1</span></p>
-      </div>
-    </div>
-    <div class="square-check">
-      <h3>Lesson checklist</h3>
-      <progress id="square-progress" aria-label="Lesson checklist progress" max="7" value="0" hidden></progress>
-      <ul id="square-tasks">
-        <li><label><input type="checkbox" value="predict">Make a prediction and explain it.</label></li>
-        <li><label><input type="checkbox" value="watch">Watch the first four minutes.</label><a href="#video">Video</a></li>
-        <li><label><input type="checkbox" value="guide">Work through the six steps.</label><a href="#guide">Guide</a></li>
-        <li><label><input type="checkbox" value="practice">Try the interactive questions.</label><a href="#practice">Practice</a></li>
-        <li><label><input type="checkbox" value="graph">Test −4, −3, and −1 on the graph.</label><a href="{{ page.lesson_url | relative_url }}#graph">Graph</a></li>
-        <li><label><input type="checkbox" value="exit">Complete the exit ticket on your own.</label><a href="#exit">Exit ticket</a></li>
-        <li><label><input type="checkbox" value="review">Review your answers and save the notes.</label><a href="#resources">Resources</a></li>
-      </ul>
-      <div class="square-row"><span id="square-save">Check each box as you go.</span><button id="square-reset" type="button" hidden>Reset checklist</button></div>
-    </div>
-  </details>
   <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
          aria-label="Completing the square, a worked example with on-screen text"
          aria-describedby="square-timing film-caption"

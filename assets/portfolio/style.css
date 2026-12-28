@@ -185,6 +185,10 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
   display: flex; align-items: center; gap: .8rem; padding: .8rem 0;
   font: 600 .95rem/1.4 var(--sans); color: var(--green); cursor: pointer; list-style: none;
 }
+.square-start summary h2.kicker {
+  margin: 0; font: 600 .92rem/1.45 var(--sans); letter-spacing: .075em;
+}
+.square-intro { font-size: 1.05rem; }
 .square-start summary::-webkit-details-marker { display: none; }
 .square-start summary::before {
   content: ""; flex: none; width: .5rem; height: .5rem; border: solid currentColor;
@@ -194,17 +198,23 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .square-start summary:focus-visible, #square-paper:focus-visible {
   outline: 3px solid #bd571c; outline-offset: 3px;
 }
-.square-start summary:hover, #square-paper:hover { text-decoration-thickness: 2px; }
+.square-start summary:hover h2 { text-decoration: underline; text-underline-offset: .22em; }
+#square-paper:hover { text-decoration-thickness: 2px; }
 #square-count { margin-left: auto; font-size: .88rem; text-align: right; color: var(--muted); }
 .square-guide .square-question { margin-top: 0; text-wrap: balance; }
 .square-start h3, .square-result h3 { font-size: 1.95rem; }
 .square-math { font: 1.19em/1.42 Georgia, "Times New Roman", serif; white-space: nowrap; }
 .square-prompt {
-  display: grid; align-items: center; grid-template-columns: 1fr auto; gap: 1.5rem;
-  padding: clamp(1.3rem, 3vw, 2rem); margin-block: 1.5rem 1.95rem;
+  display: grid; align-items: center; grid-template-columns: 1fr auto; gap: 1.1rem 1.5rem;
+  padding: clamp(1.3rem, 3vw, 2rem); margin-block: 1.2rem 1.75rem;
   background: var(--green); color: var(--paper); border-radius: .45rem;
 }
-.square-prompt .kicker { color: var(--mint); }
+.square-prompt h3.kicker {
+  margin-bottom: .4rem; color: var(--mint); font: 600 .81rem/1.45 var(--sans);
+}
+.square-reason {
+  grid-column: 1 / -1; padding-top: .9rem; border-top: 1px solid #506660; font-size: 1rem;
+}
 .square-prompt .square-math { font-size: 2rem; text-align: center; }
 .square-prompt .square-choices { display: flex; flex-wrap: wrap; gap: .3rem 1rem; color: #ffcf87; font-size: 1rem; font-weight: 600; }
 .square-prompt p + p { margin-top: .5rem; }
@@ -264,7 +274,8 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
   .square-prompt .square-math { text-align: left; }
   .square-prompt .square-choices { gap: .3rem .82rem; font-size: .95rem; }
   .square-prompt { gap: .8rem; }
-  .square-start summary { font-size: .89rem; gap: .65rem; }
+  .square-start summary { gap: .65rem; }
+  .square-start summary h2.kicker { font-size: .81rem; }
   #square-count { font-size: .81rem; }
   .square-guide li { grid-template-columns: auto minmax(0, 1fr); gap: .52rem .72rem; }
   .square-guide li .square-math { grid-column: 2; text-align: left; font-size: 1.27rem; }
