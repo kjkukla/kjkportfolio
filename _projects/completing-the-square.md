@@ -119,7 +119,7 @@ permalink: /projects/completing-the-square/
 </figure>
 <div hidden class="sq-local" data-activity="watch"></div>
 
-<section hidden id="case-study" class="case-rationale" aria-labelledby="case-question" markdown="1">
+<section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
   {% include square-problem.html context="study" %}
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
