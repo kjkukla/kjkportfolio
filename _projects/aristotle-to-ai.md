@@ -1,6 +1,7 @@
 ---
 layout: project-story
 order: 1
+wide: true
 card_title: "From Aristotle to AI"
 card_description: "What makes an argument convincing? In Lesson 1, learners explore Aristotle, rhetoric, computing, and cognitive bias through four illustrated examples."
 title: "From Aristotle to AI"

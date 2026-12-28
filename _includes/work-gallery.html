@@ -44,10 +44,10 @@
         {% assign run_seconds = running | modulo: 60 %}
       {% endif %}
     {% endif %}
-  <article id="project-{{ key }}" tabindex="-1" class="work-card{% if key == 'aristotle-to-ai' %} featured{% endif %}{% unless group.paired %}{% if project.wide %} wide{% endif %}{% endunless %}">
+  <article id="project-{{ key }}" tabindex="-1" class="work-card{% if project.featured %} featured{% endif %}{% unless group.paired %}{% if project.wide %} wide{% endif %}{% endunless %}">
     <a class="card-art" href="{{ project.url | relative_url }}" aria-label="{% if project.lesson_url %}View the project for{% else %}Read the case study for{% endif %} {{ project.card_title | escape }}"><img loading="lazy" width="1080" height="600" src="{{ '/assets/portfolio/' | append: project.asset | relative_url }}" alt="{{ project.alt | escape }}"></a>
     <div class="card-info">
-      <p class="kicker">{% if key == 'aristotle-to-ai' %}<span class="featured-label">Featured project</span><span class="sep">/</span>{% endif %}{{ video.medium | default: project.card_medium | default: project.medium }}{% if video %} <span class="runtime"><span aria-hidden="true">·</span> <time datetime="PT{{ video.seconds }}S" aria-label="{{ spoken_time | strip | normalize_whitespace }}">{{ minutes }}:{% if seconds < 10 %}0{% endif %}{{ seconds }}</time>{% if project.lesson_url %} video{% endif %}</span>{% endif %}{% if video and project.course == "AP Physics 1" %}
+      <p class="kicker">{% if project.featured %}<span class="featured-label">Featured project</span><span class="sep">/</span>{% endif %}{{ video.medium | default: project.card_medium | default: project.medium }}{% if video %} <span class="runtime"><span aria-hidden="true">·</span> <time datetime="PT{{ video.seconds }}S" aria-label="{{ spoken_time | strip | normalize_whitespace }}">{{ minutes }}:{% if seconds < 10 %}0{% endif %}{{ seconds }}</time>{% if project.lesson_url %} video{% endif %}</span>{% endif %}{% if video and project.course == "AP Physics 1" %}
         <span class="run-total">Running total <time datetime="PT{{ running }}S" aria-label="{% if run_hours > 0 %}{{ run_hours }} hr {% endif %}{{ run_minutes }} min {{ run_seconds }} sec">{% if run_hours > 0 %}{{ run_hours }}:{% if run_minutes < 10 %}0{% endif %}{% endif %}{{ run_minutes }}:{% if run_seconds < 10 %}0{% endif %}{{ run_seconds }}</time></span>
       {% endif %}</p>
       <h3><a href="{{ project.url | relative_url }}">{{ project.card_title }}</a></h3>
@@ -56,7 +56,7 @@
         {% include sample-link.html item=project %}
         <a class="text-link lesson-case-link" href="{{ project.url | relative_url }}#case-study">Read case study</a>
       {% else %}
-        <div class="actions">{% if key == 'aristotle-to-ai' %}{% include sample-link.html item=project %}{% endif %}<a class="text-link" href="{{ project.url | relative_url }}" aria-label="Read the case study for {{ project.card_title | escape }}">Read case study</a>{% unless key == 'aristotle-to-ai' %}{% assign sample = project.sample_url %}{% assign prefix = sample | slice: 0, 1 %}{% if prefix == '/' %}{% assign sample = sample | relative_url %}{% endif %}<a class="sample-secondary" href="{{ sample }}">{{ project.sample_label }}</a>{% endunless %}</div>
+        <div class="actions">{% if project.featured %}{% include sample-link.html item=project %}{% endif %}<a class="text-link" href="{{ project.url | relative_url }}" aria-label="Read the case study for {{ project.card_title | escape }}">Read case study</a>{% unless project.featured %}{% assign sample = project.sample_url %}{% assign prefix = sample | slice: 0, 1 %}{% if prefix == '/' %}{% assign sample = sample | relative_url %}{% endif %}<a class="sample-secondary" href="{{ sample }}">{{ project.sample_label }}</a>{% endunless %}</div>
       {% endif %}
     </div>
   </article>
