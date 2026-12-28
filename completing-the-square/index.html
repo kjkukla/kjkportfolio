@@ -240,7 +240,9 @@ mark{background:none;color:var(--gold)}
 .legend{font-size:1.25rem;padding-inline:.4rem}
 .legend span:before{display:inline-block;width:1.35rem;content:"";border-top:3px solid var(--mint);vertical-align:middle;margin-right:.48rem}
 .legend span+span:before{border-color:var(--gold);border-style:dashed;border-width:3px 0 0}
-.graph svg{display:block;width:100%;height:auto;margin-bottom:.5rem}
+.graph svg{display:block;width:100%;height:auto;margin-bottom:.5rem;touch-action:pinch-zoom;cursor:ns-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#chart .graph-label strong{display:block}
+#level{touch-action:pan-y pinch-zoom}
 .graph-label strong{color:var(--gold)}
 .graph-label{min-height:3.45rem}
 .controls{padding:1.3rem 0 2.2rem}
@@ -361,7 +363,12 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
  #chart svg{max-height:34vh}
  .graph-label{padding-top:.65rem;font-size:.91rem}
  .reading:has(.range) h2{font-size:2.07rem}
- .reading .range{margin-top:.7rem}
+ .reading .range{order:-1;margin:0 0 .9rem;padding-bottom:.9rem;border-bottom:1px solid #bdcbbb}
+ .reading:has(.range)>.kicker{display:none}
+ .reading:has(.range) h2{margin-top:0}
+ #lesson:has(.range) #mode{margin-bottom:.75rem}
+ body:has(.range) .intro{padding-block:1rem}
+ body:has(.range) .intro h1{margin-block:.35rem .8rem}
  .reading .range input{height:2rem}
 }
 @media(max-width:23rem){
@@ -530,7 +537,7 @@ const scenes=[
    explain:'For t < −3, no real x works. At t = −3, the square equals zero, and x = 1 works.',
    visual:r=>board('Solve for t',row('Require a negative right side',f+' + 1 &lt; 0')+row('Subtract 1',f+' &lt; −1')+row('Multiply by positive 3',r?'<mark><i>t</i> &lt; −3</mark>':'3 · '+f+' &lt; 3 · (−1)'))},
  {start:195,phase:3,title:'Where does the line meet the curve?',graph:true,
-   text:'The curve shows 3<i>x</i>² − 6<i>x</i>. The line shows <i>t</i>. Each intersection gives a real solution. Compare <strong>−4</strong> and <strong>−3</strong>, then move the line higher.',
+   text:'Each point where the line meets the curve gives a real solution. Compare <strong>−4</strong>, <strong>−3</strong>, and <strong>−1</strong>. Why does the number of solutions change at <strong>−3</strong>?',
    explain:'At −4 the line misses the curve. At −3 it touches once. Higher up it crosses twice. Each intersection gives an x that works.'},
  {start:220,phase:3,title:'Return to the question',
    text:'Which choice makes the equation have <strong>no real solutions</strong>? Use the boundary you found to check your prediction.',
@@ -590,13 +597,13 @@ function chart(v){
  for(const k of [3,0,-3,-5]) if(k!==v) labels+='<text x="112" y="'+(153-30*k)+'" text-anchor="end">'+fmt(k)+'</text>';
  for(const k of [1,2])labels+='<text x="'+(126+124*k)+'" y="'+(v===-1?135:170)+'" text-anchor="middle">'+k+'</text>';
  const r=124*Math.sqrt(7/3);
- return '<svg viewBox="0 0 500 324" role="img" aria-label="Graph of y equals 3 x squared minus 6 x. Minimum at (1, negative 3). At t equals '+fmt(v)+', '+desc.toLowerCase()+'"><path stroke="#34534c" d="'+grid+'"/><path stroke="#a2b6a9" stroke-width="1.5" d="M33 147H467M126 27V309"/><g fill="#f2f6eb" font-size="17" paint-order="stroke" stroke="#112e2a" stroke-width="4">'+labels+'<text x="478" y="151" font-style="italic">x</text><text x="122" y="19" font-style="italic">y</text></g><path stroke="#d6e9b5" stroke-width="5" stroke-linecap="round" fill="none" d="M'+(250-r)+' 27 Q250 447 '+(250+r)+' 27"/><circle cx="250" cy="237" r="5" fill="#d6e9b5"/><path stroke="#ffcf87" stroke-width="3" stroke-dasharray="8 5" d="M33 '+y+'H467"/>'+dots+'<text x="469" y="'+(y-10)+'" paint-order="stroke" stroke="#112e2a" stroke-width="5" font-size="19" text-anchor="end" fill="#ffcf87">t = '+fmt(v)+'</text></svg><p class="graph-label"><strong>'+title+'</strong> · '+desc+'</p>';
+ return '<svg viewBox="0 0 500 324" role="img" aria-label="Graph of y equals 3 x squared minus 6 x. Minimum at (1, negative 3). At t equals '+fmt(v)+', '+desc.toLowerCase()+'"><path stroke="#34534c" d="'+grid+'"/><path stroke="#a2b6a9" stroke-width="1.5" d="M33 147H467M126 27V309"/><g fill="#f2f6eb" font-size="17" paint-order="stroke" stroke="#112e2a" stroke-width="4">'+labels+'<text x="478" y="151" font-style="italic">x</text><text x="122" y="19" font-style="italic">y</text></g><path stroke="#d6e9b5" stroke-width="5" stroke-linecap="round" fill="none" d="M'+(250-r)+' 27 Q250 447 '+(250+r)+' 27"/><circle cx="250" cy="237" r="5" fill="#d6e9b5"/><path stroke="#ffcf87" stroke-width="3.5" stroke-dasharray="8 5" d="M33 '+y+'H467"/><g transform="translate(33 '+y+')"><circle r="17" fill="#ffcf87" stroke="#112e2a" stroke-width="2"/><path fill="none" stroke="#112e2a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M-6 -4L0 -10L6 -4M-6 4L0 10L6 4"/></g>'+dots+'<text x="469" y="'+(y-10)+'" paint-order="stroke" stroke="#112e2a" stroke-width="5" font-size="19" text-anchor="end" fill="#ffcf87">t = '+fmt(v)+'</text></svg><p class="graph-label"><strong>'+title+'</strong> '+desc+'</p>';
 }
 function graphBoard(){
  return '<figure class="board graph"><div class="legend"><span>y = 3x² − 6x</span><span>y = t</span></div><div id="chart" aria-live="polite">'+chart(t)+'</div></figure>';
 }
 function graphInputs(){
- return '<div class="range"><label for="level">Move the line <output id="value" for="level">t = '+fmt(t)+'</output></label><input id="level" type="range" min="-5" max="3" step="1" value="'+t+'"><div class="presets">'+[-4,-3,-1,1].map(n=>'<button type="button" data-t="'+n+'" aria-label="Set t to '+fmt(n)+'" aria-pressed="'+(n===t)+'">'+fmt(n)+'</button>').join('')+'</div><p class="help">The lowest point is (1, −3).</p></div>';
+ return '<div class="range"><label for="level">Move the line <output id="value" for="level">t = '+fmt(t)+'</output></label><input id="level" aria-label="Move the line, value of t" type="range" min="-5" max="3" step="1" value="'+t+'"><div class="presets">'+[-4,-3,-1,1].map(n=>'<button type="button" data-t="'+n+'" aria-label="Set t to '+fmt(n)+'" aria-pressed="'+(n===t)+'">'+fmt(n)+'</button>').join('')+'</div><p class="help">The lowest point is (1, −3).</p></div>';
 }
 function move(v){
  t=v;
@@ -604,6 +611,30 @@ function move(v){
  $('value').textContent='t = '+fmt(t);
  $('chart').innerHTML=chart(t);
  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.t)===t)));
+}
+function enableGraph(){
+ const plot=$('chart'), level=$('level');
+ level.addEventListener('input',()=>{pause();move(level.valueAsNumber);});
+ // Keep pointer capture on the container. Moving the line redraws the SVG.
+ function setHeight(e){
+   const svg=plot.querySelector('svg');
+   const screen=svg.getScreenCTM();
+   if(!screen)return;
+   const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(screen.inverse());
+   // In the graph's viewBox the x-axis is at y=147, with 30 units per tick.
+   const value=Math.max(Number(level.min),Math.min(Number(level.max),Math.round((147-point.y)/30)));
+   if(value!==t)move(value);
+ }
+ plot.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary || e.button!==0 || !e.target.closest('svg'))return;
+   pause();
+   plot.setPointerCapture(e.pointerId);
+   setHeight(e);
+ });
+ plot.addEventListener('pointermove',e=>{
+   if(plot.hasPointerCapture(e.pointerId))setHeight(e);
+ });
+ // Pointer capture ends automatically on pointerup or pointercancel.
 }
 function summary(){
  let total=exitSteps.filter(i=>answers.get(i)===scenes[i].correct).length;
@@ -638,7 +669,7 @@ function show(feedback=false){
    ?board('Exit ticket · '+(index-8)+' of 3',eq('<i>x</i>² − 4<i>x</i> = <i>k</i>'),['Work on paper. Show what you add to each side.','Use your completed square to find the values of k.','Test your boundary value in the original equation.'][index-9])
    :s.graph?graphBoard():s.visual(feedback||a===s.correct);
  $('stage').innerHTML='<div class="reading">'+step+'<h2 id="question" tabindex="-1">'+s.title+'</h2><p>'+s.text+'</p>'+reminder+choicesHTML+'<div class="feedback'+(!independent&&!feedback&&a!=null&&!s.predict&&a!==s.correct?' caution':'')+'" role="status">'+message+'</div>'+explainButton+'</div>'+work;
- if(s.graph) $('level').addEventListener('input',e=>{pause();move(Number(e.target.value));});
+ if(s.graph)enableGraph();
 }
 function label(){
  $('play').disabled=takingTicket();
@@ -648,6 +679,10 @@ function label(){
    return;
  }
  $('play').innerHTML=playing?'<span aria-hidden="true">Ⅱ</span> Pause lesson':elapsed===300?'<span aria-hidden="true">↻</span> Replay lesson':elapsed===0?'<span aria-hidden="true">▶</span> Play lesson':'<span aria-hidden="true">▶</span> Resume lesson';
+ if(index===7){
+   $('mode').textContent='Drag the dashed line up or down, tap the graph, or use the slider to change t.';
+   return;
+ }
  $('mode').textContent=playing?'Playing without audio. Choose an answer or move the line to pause.':elapsed===300?'Review your answers or play the lesson again.':submitted?'Select a question to review the feedback or return to your results.':'Choose an answer for feedback, or select Play lesson for a guided example. Playback pauses at the exit ticket.';
 }
 function setClock(){
