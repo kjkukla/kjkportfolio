@@ -1,3 +1,40 @@
+/* Both ways into the lesson open with the same student directions. */
+.sq-opening {
+  color: var(--ink);
+  font: 400 1.04rem/1.48 var(--sans);
+  margin-bottom: 1.55rem;
+}
+body > .sq-opening { width: calc(100% - 2.4rem); max-width: 46rem; margin: 1.8rem auto 0; }
+.sq-opening .sq-instructions {
+  padding: 1.1rem 1.35rem;
+  background: var(--soft);
+  border-left: .22rem solid #42654c;
+}
+.sq-opening h2.kicker {
+  margin: 0 0 .5rem;
+  color: var(--muted);
+  font: 600 .81rem/1.45 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .075em;
+}
+.sq-opening .sq-instructions h2 { color: var(--green); }
+.sq-opening ol, .sq-opening ul { padding-left: 1.35rem; margin: 0; }
+.sq-opening ol { margin-block: .65rem; }
+.sq-opening li { padding-left: .16rem; }
+.sq-opening li + li { margin-top: .22rem; }
+.sq-opening li::marker { color: #34583e; font-weight: 650; }
+.sq-opening .case-objective { margin: 1.55rem 0 1.25rem; }
+.sq-opening .case-objective p { font-size: 1.16rem; line-height: 1.5; text-wrap: pretty; }
+.sq-equation { white-space: nowrap; font: 1.14em/1.2 Georgia, serif; }
+@media screen and (max-width: 34rem) {
+  body > .sq-opening { width: calc(100% - 2rem); }
+  .sq-opening { font-size: 1rem; margin-bottom: 1.2rem; }
+  .sq-opening .sq-instructions { padding: .95rem 1rem; }
+  .sq-opening .case-objective { margin: 1.2rem 0 1rem; }
+  .sq-opening .case-objective p { font-size: 1.065rem; }
+}
+@media print { body > .sq-opening { display: none; } }
+
 /* The opening list and the list below each activity use the same layout. */
 #start, .sq-panel { scroll-margin-top: .5rem; }
 #start:focus { outline: none; }

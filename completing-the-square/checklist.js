@@ -47,7 +47,7 @@
         </svg>
       </summary>
       <progress class="sq-meter" aria-label="Activities completed" value="0" max="${items.length}"></progress>
-      ${local ? '' : '<p id="sq-help">Select a step to begin. Check it off below the activity, then choose the next step.</p>'}
+      ${local ? '' : '<p id="sq-help"></p>'}
       <ol class="sq-list" aria-label="All nine activities">
         ${items.map(([id, , title, url], i) => `
           <li>
@@ -93,7 +93,6 @@
   makeChecklist(null, '');
   document.querySelectorAll('.sq-local').forEach(host => makeChecklist(host, host.dataset.activity + '-'));
   const reset = byId('sq-reset');
-  const instructions = byId('sq-help').textContent;
   const message = document.createElement('span');
   message.className = 'sq-announcement';
   message.setAttribute('role', 'status');
@@ -134,8 +133,10 @@
   function redraw() {
     panels.forEach(draw);
     reset.disabled = !saved.size;
-    byId('sq-help').textContent = saved.size === items.length
-      ? 'Lesson complete. You can revisit any activity below.' : instructions;
+    const help = byId('sq-help');
+    if (!saved.size) help.textContent = 'Select Step 1 to make your prediction.';
+    else if (saved.size === items.length) help.textContent = 'Lesson complete. You can revisit any activity below.';
+    else help.textContent = 'Select the highlighted step to continue where you left off.';
   }
   function storageWarning() {
     byId('sq-save').textContent = 'Checkmarks last until you leave this page.';

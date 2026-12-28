@@ -17,17 +17,14 @@ lesson_url: "/completing-the-square/"
 permalink: /projects/completing-the-square/
 ---
 
-<link rel="stylesheet" href="{{ page.lesson_url | relative_url }}checklist.css?v=3">
+<link rel="stylesheet" href="{{ page.lesson_url | relative_url }}checklist.css?v=4">
 
 <div id="start" tabindex="-1">
-<section class="case-objective" id="case-study" aria-labelledby="objective" tabindex="-1">
-  <h2 class="kicker" id="objective">Learning Objective</h2>
-  <p>Students will complete the square to find the minimum of 3x² − 6x. They’ll use the graph to explain when 3x² − 6x = <i>t</i> has zero, one, or two real solutions.</p>
-</section>
+{% include square-opening.html %}
 
 <details class="square-check" id="checklist" open>
     <summary>Lesson Checklist</summary>
-    <p>Select a step to begin. Check it off when you finish, then choose the next step.</p>
+    <p>Start with Step 1. Check off each activity when you finish it.</p>
     <progress id="square-progress" aria-label="Lesson checklist progress" max="9" value="0" hidden></progress>
     <ol id="square-tasks">
       <li>
@@ -236,5 +233,5 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
 </section>
 <div class="sq-local" data-activity="downloads"></div>
 
-<script src="{{ page.lesson_url | relative_url }}checklist.js?v=3" defer></script>
+<script src="{{ page.lesson_url | relative_url }}checklist.js?v=4" defer></script>
 <script src="{{ page.lesson_url | relative_url }}guide.js?v=3" defer></script>
