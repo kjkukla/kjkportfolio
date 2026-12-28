@@ -14,7 +14,7 @@ sample_url: "/projects/the-cat-whisperers/#guides"
 sample_label: "View both guides"
 permalink: /projects/the-cat-whisperers/
 ---
-<link rel="stylesheet" href="{{ '/assets/portfolio/cat-whisperers.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/portfolio/cat-whisperers.css' | relative_url }}?v=guides-2">
 <section class="cw-samples" id="guides" aria-labelledby="cw-heading" tabindex="-1">
 <h2 id="cw-heading">Two guides for new cat owners</h2>
 <div class="cw-pair">
@@ -35,28 +35,16 @@ permalink: /projects/the-cat-whisperers/
 <details>
 <summary>Read the poster online</summary>
 <div class="cw-reader">
-<h3>Prepare a quiet room</h3>
-<p>Set out a bed, a box to hide in, a scratching post and a few toys. Keep the food, water and litter box in separate spots.</p>
-
-<p>Close the windows and door. Open the carrier on the floor and let your cat come out when ready.</p>
-
-<h3>Let your cat approach</h3>
-<p>Sit nearby and speak softly. If your cat hides, give them space. Try another short visit later.</p>
-
-<p>Once your cat comes to you comfortably, introduce one family member at a time.</p>
-
-<h3>Explore and meet pets</h3>
-<p>No other pets? When your cat seems at ease, open up one more room to explore.</p>
-
-<p>If you have other pets, keep them apart at first. Swap cloths carrying each pet’s scent. Once both stay calm, let them see each other through a secure mesh or glass door.</p>
-
-<h3>Watch for signs of stress</h3>
-<h4>Both pets seem relaxed</h4>
+<section class="cw-unit cw-scene"><h3><span class="cw-num">1</span> Prepare a quiet room</h3><img class="cw-picture" src="{{ '/assets/portfolio/cats/quiet-room.jpg' | relative_url }}" alt="A cat rests in a sunny room with a bed, toys and a scratching post." width="1280" height="720" loading="lazy"><div><p>Set out a bed, a box to hide in, a scratching post and a few toys. Keep the food, water and litter box in separate spots.</p>
+<p>Close the windows and door. Open the carrier on the floor and let your cat come out when ready.</p></div></section>
+<section class="cw-unit cw-scene"><h3><span class="cw-num">2</span> Let your cat approach</h3><img class="cw-picture" src="{{ '/assets/portfolio/cats/approach.jpg' | relative_url }}" alt="A person kneels a short distance away and gives the cat room to approach." width="1280" height="720" loading="lazy"><div><p>Sit nearby and speak softly. If your cat hides, give them space. Try another short visit later.</p>
+<p>Once your cat comes to you comfortably, introduce one family member at a time.</p></div></section>
+<section class="cw-unit cw-scene"><h3><span class="cw-num">3</span> Explore and meet pets</h3><img class="cw-picture" src="{{ '/assets/portfolio/cats/introductions.jpg' | relative_url }}" alt="A dog investigates a cloth carrying the other pet’s scent." width="1280" height="720" loading="lazy"><div><p>No other pets? When your cat seems at ease, open up one more room to explore.</p>
+<p>If you have other pets, keep them apart at first. Swap cloths carrying each pet’s scent. Once both stay calm, let them see each other through a secure mesh or glass door.</p></div></section>
+<section class="cw-unit cw-pause"><h3><span class="cw-num">4</span> Watch for signs of stress</h3><div class="cw-compare"><div><h4>Both pets seem relaxed</h4>
 <p>Try a short, supervised meeting. Keep any dog on a leash and give your cat a clear path back to the quiet room.</p>
-<h4>Your cat hisses or flattens its ears</h4>
-<p>End the meeting. Give each pet a separate space to settle. Return to the last step where both felt comfortable.</p>
-<p><strong>Worried about eating?</strong> If your cat stops eating, call your veterinarian right away.</p>
-
+</div><div><h4>Your cat hisses or flattens its ears</h4>
+<p>End the meeting. Give each pet a separate space to settle. Return to the last step where both felt comfortable.</p></div></div></section><p class="cw-help"><strong>Worried about eating?</strong> If your cat stops eating, call your veterinarian right away.</p>
 <h3>Further reading</h3><ul class="cw-links">
 <li><a href="https://www.cats.org.uk/help-and-advice/getting-a-cat/bringing-a-cat-home">Cats Protection · Bringing a cat home</a></li>
 <li><a href="https://www.cats.org.uk/help-and-advice/caring-for-your-cat/cats-and-your-family/introducing-cats">Cats Protection · Introducing cats</a></li>
@@ -68,61 +56,45 @@ permalink: /projects/the-cat-whisperers/
 <details>
 <summary>Read the feeding guide online</summary>
 <div class="cw-reader">
-<h3>1. Find a food for your cat’s age</h3>
-<p>Find the nutritional adequacy statement on the bag or can. For a main diet, look for two things.</p>
-
+<section class="cw-unit cw-panel"><h3><span class="cw-num">1</span> Find a food for your cat’s age</h3><img class="cw-picture" src="{{ '/assets/portfolio/cats/treat.jpg' | relative_url }}" alt="A tabby takes a small treat from an open hand." width="1337" height="808" loading="lazy"><p>Find the nutritional adequacy statement on the bag or can. For a main diet, look for two things.</p>
 <h4>Is it a complete meal?</h4>
 <p>Look for “complete and balanced” for cats. A treat or topper labeled for occasional or supplemental feeding cannot replace a full diet.</p>
-
 <h4>Does the life stage fit?</h4>
 <p>Look for growth for a kitten or adult maintenance for a grown cat. Food for all life stages can meet both needs.</p>
-
-<h4>Would this suit a kitten?</h4>
-<p>A label says “complete and balanced for adult maintenance.” That food is for grown cats. For a kitten, choose a food labeled for growth or all life stages.</p>
-<ul class="cw-links"><li><a href="https://www.fda.gov/animal-veterinary/animal-health-literacy/complete-and-balanced-pet-food">FDA · Complete and balanced pet food</a></li></ul>
-<h3>2. Compare wet and dry food</h3>
-<h4>Wet food</h4>
+<div class="cw-label"><h4>Would this suit a kitten?</h4>
+<p>Read this sample label.</p><blockquote>“Complete and balanced for <strong>adult maintenance</strong>.”</blockquote><p>That food is for grown cats. For a kitten, choose a food labeled for growth or all life stages.</p>
+</div><ul class="cw-links"><li><a href="https://www.fda.gov/animal-veterinary/animal-health-literacy/complete-and-balanced-pet-food">FDA · Complete and balanced pet food</a></li></ul></section>
+<section class="cw-unit cw-panel"><h3><span class="cw-num">2</span> Compare wet and dry food</h3><div class="cw-compare"><div><h4>Wet food</h4>
 <p>Its high moisture content adds water to each meal. Some cats also prefer its texture.</p>
 <p><b>Plan for storage.</b> Cover and refrigerate unused food promptly or discard it.</p>
-<h4>Dry food</h4>
+</div><div><h4>Dry food</h4>
 <p>Kibble is easy to measure and often costs less. It contains much less water than wet food.</p>
-<p><b>Keep it fresh.</b> Seal the original bag and store it in a cool, dry place.</p>
-<h4>Serving both?</h4>
+<p><b>Keep it fresh.</b> Seal the original bag and store it in a cool, dry place.</p></div></div><h4>Serving both?</h4>
 <p>Ask your vet how much of each to serve in a day. Keep fresh water available whichever food you choose.</p>
-<ul class="cw-links"><li><a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feeding-your-cat">Cornell Feline Health Center · Feeding your cat</a></li></ul>
-<h3>3. Plan a daily routine</h3>
-<p>Ask the shelter what your cat ate, how much and when. Start with that familiar routine.</p>
-
+<ul class="cw-links"><li><a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feeding-your-cat">Cornell Feline Health Center · Feeding your cat</a></li></ul></section>
+<section class="cw-unit cw-panel"><h3><span class="cw-num">3</span> Plan a daily routine</h3><img class="cw-picture" src="{{ '/assets/portfolio/cats/kibble.jpg' | relative_url }}" alt="Hands frame a paw print made from dry kibble." width="1310" height="873" loading="lazy"><p>Ask the shelter what your cat ate, how much and when. Start with that familiar routine.</p>
 <h4>Measure each meal</h4>
 <p>Ask your vet how much to feed based on age, weight and health. Divide the daily amount across meals and count treats toward the total.</p>
-
-<ul class="cw-links"><li><a href="https://www.cats.org.uk/help-and-advice/caring-for-your-cat/diet/feeding">Cats Protection · Feeding your cat</a></li></ul>
-<h3>4. Change foods gradually</h3>
-<p>If you need to switch, allow a week or longer unless your vet advises otherwise.</p>
-
+<ul class="cw-links"><li><a href="https://www.cats.org.uk/help-and-advice/caring-for-your-cat/diet/feeding">Cats Protection · Feeding your cat</a></li></ul></section>
+<section class="cw-unit cw-panel"><h3><span class="cw-num">4</span> Change foods gradually</h3><p>If you need to switch, allow a week or longer unless your vet advises otherwise.</p>
 <h4>Start small</h4>
 <p>Mix a little of the new food into the familiar food.</p>
-
 <h4>Check each day</h4>
 <p>Watch how much your cat eats. If meals are going well, increase the new food a little at a time and reduce the old food.</p>
-
 <h4>Check the portions</h4>
 <p>Two foods can have different calories per serving. Ask your vet how to adjust the amount.</p>
-
-<h4>If your cat stops eating</h4>
+<div class="cw-warning"><h4>If your cat stops eating</h4>
 <p>Call your vet right away. Tell them when your cat last ate and what changed.</p>
-<ul class="cw-links"><li><a href="https://www.cats.org.uk/help-and-advice/getting-a-cat/preparing-for-a-cat">Cats Protection · Changing foods</a></li><li><a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/anorexia">Cornell · Loss of appetite</a></li></ul>
-<h3>5. Keep meals safe</h3>
-<ul class="list">
+</div><ul class="cw-links"><li><a href="https://www.cats.org.uk/help-and-advice/getting-a-cat/preparing-for-a-cat">Cats Protection · Changing foods</a></li><li><a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/anorexia">Cornell · Loss of appetite</a></li></ul></section>
+<section class="cw-unit cw-panel"><h3><span class="cw-num">5</span> Keep meals safe</h3><ul class="list">
 <li>Wash your hands with soap and water before and after handling food or treats.</li>
 <li>Wash bowls and scoops in hot, soapy water after each use.</li>
 <li>Follow the storage instructions on the package. Keep the refrigerator at 40°F (4°C) or below.</li>
 <li>Save the lot number and expiration date in case of a recall.</li>
 </ul>
-
-<h4>What about raw food?</h4>
+<div class="cw-warning"><h4>What about raw food?</h4>
 <p>The CDC advises against raw pet food and treats. Germs in raw products can make pets and people sick. Freezing or freeze-drying may leave harmful germs behind.</p>
-<ul class="cw-links"><li><a href="https://www.cdc.gov/healthy-pets/about/pet-food-safety.html">CDC · Pet food safety</a></li><li><a href="https://www.fda.gov/animal-veterinary/animal-health-literacy/tips-safe-handling-pet-food-and-treats">FDA · Safe handling of food and treats</a></li></ul>
+</div><ul class="cw-links"><li><a href="https://www.cdc.gov/healthy-pets/about/pet-food-safety.html">CDC · Pet food safety</a></li><li><a href="https://www.fda.gov/animal-veterinary/animal-health-literacy/tips-safe-handling-pet-food-and-treats">FDA · Safe handling of food and treats</a></li></ul></section>
 </div>
 </details>
 </section>
