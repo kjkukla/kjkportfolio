@@ -7,6 +7,13 @@
   const ticketKey = 'kjkportfolio.square.ticket.v1';
   const film = byId('review-video');
   document.addEventListener('square:overview', () => film.pause());
+  const timing = byId('square-timing');
+  const opening = 'The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.';
+  function videoActivity(name) {
+    const cue = name === 'final' ? 'Compare your exit ticket with the solution in the final minute.' : opening;
+    if (timing.textContent !== cue) timing.textContent = cue;
+    window.squareChecklist?.select(name);
+  }
   const stop = byId('square-stop');
   const solution = byId('square-solution');
   const paper = byId('square-paper');
@@ -15,7 +22,7 @@
   let reviewing = false;
   let startingReview = false;
   const pauseMessage = stop.innerHTML;
-  byId('square-timing').textContent = 'The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.';
+  timing.textContent = opening;
 
   function showReview(value) {
     complete = value;
@@ -26,6 +33,7 @@
     byId('square-questions-pdf').hidden = value;
     if (!value) {
       reviewing = false;
+      videoActivity('watch');
       if (film.currentTime >= boundary) {
         film.pause();
         film.currentTime = 0;
@@ -59,7 +67,10 @@
     if (startingReview) return;
     if (film.currentTime < boundary) {
       stop.hidden = true;
-      if (film.currentTime < boundary - 0.5) reviewing = false;
+      if (film.currentTime < boundary - 0.5) {
+        reviewing = false;
+        videoActivity('watch');
+      }
       return;
     }
     if (reviewing && complete) return;
@@ -85,6 +96,7 @@
     }
     stop.hidden = true;
     reviewing = true;
+    videoActivity('final');
     startingReview = true;
     function positionFilm() {
       if (reviewing && complete) film.currentTime = boundary;
@@ -118,6 +130,8 @@
     } else if (location.hash === '#video') {
       // The checklist points directly to the player. Students start it themselves.
       film.pause();
+      reviewing = false;
+      videoActivity('watch');
       if (film.currentTime >= boundary) film.currentTime = 0;
       film.focus({preventScroll: true});
       byId('video').scrollIntoView({block: 'start'});
@@ -125,58 +139,20 @@
       film.pause();
     }
   }
-  // Handle repeated links too, including a return to a collapsed checklist.
-  document.querySelectorAll('a[href$="#video"], a[href="#review-video"], a[href$="#start"], a[href="#prediction"], a[href="#checklist"]').forEach(link => {
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-      followLink();
-    });
+  // The local Continue links change as students check off each activity.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href$="#video"], a[href="#review-video"], a[href$="#start"], a[href="#prediction"], a[href="#checklist"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    followLink();
   });
   film.addEventListener('ended', () => {
     if (!reviewing || !complete) return;
     reviewing = false;
-    stop.innerHTML = 'Next, <a href="#guided-review">review the guided practice</a>. Then <a href="#resources">download the lesson notes and exit ticket</a>.';
+    stop.innerHTML = 'Check off Step 7 below, then <a href="#guided-review">review the guided practice</a>.';
     stop.hidden = false;
-  });
-  // Reading position follows the lesson. A student can revisit any activity without changing a checkmark.
-  const sections = [
-    ['video', 'watch'], ['guide', 'guide'], ['practice', 'practice'], ['graph', 'graph'],
-    ['exit', 'exit'], ['guided-review', 'review'], ['resources', 'downloads']
-  ].map(([id, task]) => [byId(id), task]);
-  let pending = false;
-  function trackPosition() {
-    pending = false;
-    const top = Math.min(155, innerHeight * .27);
-    let task = 'predict';
-    for (const [section, name] of sections) {
-      if (section.getBoundingClientRect().top > top) break;
-      task = name;
-    }
-    // On tall screens the last two anchors can have exactly the same scroll position.
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
-      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      const target = sections.find(([section]) =>
-        location.hash === '#' + section.id && section.getBoundingClientRect().top >= inset - 1);
-      task = target ? target[1] : 'downloads';
-    }
-    if (task === 'watch' && complete && (reviewing || film.currentTime > boundary + .05)) task = 'final';
-    window.squareChecklist?.select(task);
-  }
-  function schedulePosition() {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(trackPosition);
-  }
-  ['scroll', 'resize', 'pageshow', 'load', 'hashchange'].forEach(event =>
-    window.addEventListener(event, schedulePosition, {passive: true}));
-  ['play', 'seeked', 'ended'].forEach(event => film.addEventListener(event, schedulePosition));
-  byId('checklist').addEventListener('toggle', schedulePosition);
-  byId('resources').addEventListener('click', event => {
-    if (event.target.closest('a[download]')) window.squareChecklist?.select('downloads');
   });
   window.addEventListener('hashchange', followLink);
   followLink();
-  schedulePosition();
 })();

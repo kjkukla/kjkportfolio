@@ -408,7 +408,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
  details{break-inside:avoid}
 }
 </style>
-<link rel="stylesheet" href="checklist.css?v=2">
+<link rel="stylesheet" href="checklist.css?v=3">
 </head>
 <body id="top">
 <a class="skip" href="#lesson">Skip to lesson</a>
@@ -438,6 +438,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
       <a class="button" id="resource-link" href="../projects/completing-the-square/#review-video" hidden>Watch the final minute →</a>
     </div>
   </section>
+  <div class="sq-local" data-activity="predict" id="activity-checklist"></div>
   <section id="review" aria-labelledby="notes-title">
     <div><div class="kicker">Study notes</div><h2 id="notes-title">Check your reasoning</h2><button class="quiet" id="print" hidden>Print study notes ↗</button>
       <nav class="study-links" aria-label="Lesson resources">
@@ -473,7 +474,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
   </section>
 </main>
 <footer class="footer"><div class="frame foot"><a href="https://kjkukla.github.io/kjkportfolio/#work">Kevin J. Kukla, PhD · Portfolio</a><a href="../projects/completing-the-square/#case-study">Case study</a><a href="#top">Back to top ↑</a></div></footer>
-<script src="checklist.js?v=2"></script>
+<script src="checklist.js?v=3"></script>
 <script>(() => {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -639,7 +640,8 @@ function show(feedback=false){
  const choicesHTML=s.graph?graphInputs():'<div class="choices'+(s.long?' long':'')+'" role="group" aria-labelledby="question">'+s.choices.map((c,i)=>'<button type="button" data-a="'+i+'" aria-pressed="'+(a===i)+'" class="'+(a===i?(s.predict||independent?'chosen':i===s.correct?'correct':'retry'):'')+'">'+(s.choices===choices?'<small>'+('ABCD'[i])+'</small>':'')+'<span>'+c.replace(/</g,'&lt;')+'</span></button>').join('')+'</div>';
  let message=independent?(a==null?'Choose an answer to continue.':'Answer saved. You can change it before you see your results.'):feedback?s.explain:a!=null?givenFeedback(index,a):'';
  const reminder=index===8&&answers.has(0)?'<p class="recall">You predicted '+choices[answers.get(0)]+'.</p>':'';
- const step=tag('Screen '+String(index+1).padStart(2,'0')+' of 12 <span>/</span> '+clock(s.start));
+ const position=index===0?'Prediction':index<=6?'Practice question '+index+' of 6':index===7?'Interactive graph':index===8?'Check your prediction':'Exit ticket '+(index-8)+' of 3';
+ const step=tag(position+' <span>/</span> '+clock(s.start));
  const explainButton=s.graph||independent?'':'<button type="button" class="quiet reveal" data-show aria-expanded="'+feedback+'">'+(feedback?'Hide explanation':'Show explanation')+'</button>';
  const work=independent
    ?board('Exit ticket · '+(index-8)+' of 3',eq('<i>x</i>² − 4<i>x</i> = <i>k</i>'),['Work on paper. Show what you add to each side.','Use your completed square to find the values of k.','Test your boundary value in the original equation.'][index-9])
@@ -732,8 +734,7 @@ $('stage').addEventListener('click',e=>{
  const chosen=$('stage').querySelector('[data-a="'+a+'"]');
  chosen.focus({preventScroll:true});
  const panel=$('stage').querySelector('.feedback');
- const reserve=parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)||0;
- if(panel.getBoundingClientRect().bottom>innerHeight-reserve)panel.scrollIntoView({block:'nearest'});
+ if(panel.getBoundingClientRect().bottom>innerHeight)panel.scrollIntoView({block:'nearest'});
 });
 $('prev').onclick=()=>{if(index>0)jump(index-1);};
 $('next').onclick=()=>{
@@ -771,8 +772,8 @@ function openSection(){
  }
 }
 // Using the same checklist link again should return to the start of that activity.
-$('sq-list')?.addEventListener('click',e=>{
- const link=e.target.closest('a[href^="#"]');
+document.addEventListener('click',e=>{
+ const link=e.target.closest('.sq-list a[href^="#"], .sq-continue[href^="#"]');
  if(!link||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  e.preventDefault();
  if(location.hash!==link.hash)history.pushState(null,'',link.hash);

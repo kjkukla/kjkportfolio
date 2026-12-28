@@ -17,7 +17,7 @@ lesson_url: "/completing-the-square/"
 permalink: /projects/completing-the-square/
 ---
 
-<link rel="stylesheet" href="{{ page.lesson_url | relative_url }}checklist.css?v=2">
+<link rel="stylesheet" href="{{ page.lesson_url | relative_url }}checklist.css?v=3">
 
 <div id="start" tabindex="-1">
 <section class="case-objective" id="case-study" aria-labelledby="objective" tabindex="-1">
@@ -27,7 +27,7 @@ permalink: /projects/completing-the-square/
 
 <details class="square-check" id="checklist" open>
     <summary>Lesson Checklist</summary>
-    <p>Choose an activity. When you finish, select <strong>Mark as complete</strong> to return here for the next one.</p>
+    <p>Select a step to begin. Check it off when you finish, then choose the next step.</p>
     <progress id="square-progress" aria-label="Lesson checklist progress" max="9" value="0" hidden></progress>
     <ol id="square-tasks">
       <li>
@@ -83,8 +83,8 @@ permalink: /projects/completing-the-square/
     </div>
     <p class="square-reason">Write down your choice and one reason for it. Then mark your prediction complete.</p>
   </div>
-  <div id="prediction-action"></div>
 </section>
+<div class="sq-local" data-activity="predict"></div>
 
 <figure id="video" class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
   <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
@@ -97,12 +97,10 @@ permalink: /projects/completing-the-square/
   <figcaption id="film-caption"><span>5 min · On-screen text only</span></figcaption>
   <p id="square-timing">Pause at 4:00 and work through the six steps below. Save the final minute for after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
-    <div class="square-row">
-      <span>Paused at 4:00</span>
-      <a class="button" href="#guide"><span>Continue to Guided Practice <span aria-hidden="true">↓</span></span></a>
-    </div>
+    <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
   </div>
 </figure>
+<div class="sq-local" data-activity="watch"></div>
 
 <section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
@@ -160,18 +158,21 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
     <p><strong>A) −4</strong> is the only choice below −3. It would make the square equal −⅓. At <i>t</i> = −3, the square equals zero and <i>x</i> = 1 works. That’s why the inequality is strict.</p>
   </div>
 </section>
+<div class="sq-local" data-activity="guide"></div>
 
 <section id="practice" class="square-practice" aria-labelledby="practice-heading">
   <h2 id="practice-heading" class="kicker">Interactive Practice</h2>
   <p>Try the six questions without looking at the worked example. After each answer, read the feedback. If a step still puzzles you, select <strong>Show explanation</strong> before moving on.</p>
   <a class="text-link" href="{{ page.lesson_url | relative_url }}#practice">Start the practice questions →</a>
 </section>
+<div class="sq-local" data-activity="practice"></div>
 
 <section id="graph" class="square-practice" aria-labelledby="graph-heading">
   <h2 id="graph-heading" class="kicker">Interactive Graph</h2>
   <p>Predict how many times the line <span class="square-math"><i>y</i> = <i>t</i></span> will meet the parabola at −4, −3, and −1. Move the line to check each prediction. How does the lowest point of the curve explain the change?</p>
   <a class="text-link" href="{{ page.lesson_url | relative_url }}#graph">Explore the graph →</a>
 </section>
+<div class="sq-local" data-activity="graph"></div>
 
 <section id="exit" class="case-ticket square-ticket" aria-labelledby="exit-heading" tabindex="-1">
   <h2 id="exit-heading" class="kicker">Exit Ticket</h2>
@@ -196,6 +197,7 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
     <a id="square-review" class="button" href="#review-video">Watch the final minute</a>
   </div>
 </section>
+<div class="sq-local" data-activity="exit"></div>
 
 <section id="guided-review" class="square-practice" aria-labelledby="guided-review-heading" tabindex="-1">
   <h2 class="kicker" id="guided-review-heading">Review the Guided Practice</h2>
@@ -210,6 +212,7 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
     <a class="text-link" href="#resources">Go to downloads ↓</a>
   </div>
 </section>
+<div class="sq-local" data-activity="review"></div>
 
 <section id="resources" class="square-resources" aria-labelledby="resources-heading" tabindex="-1">
   <h2 class="kicker" id="resources-heading">Resources</h2>
@@ -230,11 +233,8 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
       <small>Fillable PDF · 2 pages</small>
     </div>
   </div>
-  <div class="actions">
-    <a class="text-link" href="#checklist">Return to your checklist ↑</a>
-    <a class="text-link" href="#case-study">Back to the case study ↑</a>
-  </div>
 </section>
+<div class="sq-local" data-activity="downloads"></div>
 
-<script src="{{ page.lesson_url | relative_url }}checklist.js?v=2" defer></script>
-<script src="{{ page.lesson_url | relative_url }}guide.js?v=2" defer></script>
+<script src="{{ page.lesson_url | relative_url }}checklist.js?v=3" defer></script>
+<script src="{{ page.lesson_url | relative_url }}guide.js?v=3" defer></script>
