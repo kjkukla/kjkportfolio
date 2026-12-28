@@ -124,6 +124,30 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .lesson-chapters a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem .8rem; border-top: 1px solid var(--line); }
 .lesson-chapters a[aria-current] { font-weight: 600; background: var(--soft); box-shadow: inset 3px 0 var(--green); }
 .lesson-chapters a span:last-child { font-variant-numeric: tabular-nums; font-size: .94rem; color: var(--muted); }
+/* Projects with both a video and an interactive lesson. */
+.lesson-actions { gap: .75rem; }
+.lesson-actions .button { margin-top: 0; text-align: center; }
+.lesson-actions .lesson-secondary { background: transparent; color: var(--green); }
+.lesson-actions .lesson-secondary:hover { background: var(--paper); }
+.lesson-case-link { margin-top: .65rem; font-weight: 400; }
+.case-body .lesson-example h2.kicker, .case-body .lesson-practice h2.kicker {
+  font: 600 .81rem/1.45 var(--sans); letter-spacing: .075em; margin: 0 0 .8rem;
+}
+.lesson-practice {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem; padding-block: 2rem; margin: 2rem 0 3.4rem;
+  border-block: 1px solid var(--line);
+}
+.lesson-practice section { display: flex; flex-direction: column; align-items: flex-start; }
+.lesson-practice p { font-size: 1.03rem; padding-bottom: .65rem; }
+.lesson-practice a { margin-top: auto; }
+.case-body .lesson-case + h2 { margin-top: .65rem; }
+@media (max-width: 41rem) {
+  .lesson-practice { grid-template-columns: 1fr; gap: 1.6rem; }
+}
+@media (max-width: 30rem) {
+  .lesson-actions .button { width: 100%; }
+}
 @media (max-width: 54rem) {
   .frame { width: calc(100% - 3.5rem); }
   .hero-inner { grid-template-columns: 1.16fr .84fr; gap: 1.65rem; }

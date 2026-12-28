@@ -245,7 +245,11 @@ mark{background:none;color:var(--gold)}
 .graph-label strong{color:var(--gold)}
 .graph-label{min-height:3.45rem}
 .controls{padding:1.3rem 0 2.2rem}
-.controls .button{min-width:7.9rem}
+.controls .button{min-width:7.9rem;text-align:center}
+@media(max-width:25rem){
+ .controls{flex-wrap:wrap}
+ .controls .button{flex:1 1 100%}
+}
 .quiet{font-size:.95rem;min-height:2.75rem;text-decoration:underline;text-underline-offset:.26rem}
 .quiet:hover{color:#496855}
 #reset{margin-right:auto;font-weight:400;margin-left:1rem}
@@ -397,10 +401,10 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
 <header class="mast">
   <div class="frame mast-inner">
     <a class="signature" href="https://kjkukla.github.io/kjkportfolio/" aria-label="Kevin J. Kukla, PhD, portfolio"><span class="monogram" aria-hidden="true">K</span><span>Kevin J. Kukla<span class="degree">, PhD</span></span></a>
-    <nav aria-label="Portfolio"><a href="../projects/completing-the-square/">Case study</a><a class="contact-nav" href="#review">Study notes</a></nav>
+    <nav aria-label="Portfolio"><a href="../projects/completing-the-square/#video">Lesson video</a><a class="contact-nav" href="#review">Study notes</a></nav>
   </div>
   <div class="frame intro">
-    <div><div class="kicker">High school algebra <span>/</span> 5 min</div><h1>Completing <em>the square</em></h1></div>
+    <div><div class="kicker">Interactive lesson <span>/</span> 5 min</div><h1>Completing <em>the square</em></h1></div>
     <div class="watch" hidden id="watch">
       <button id="play" class="button light" type="button"><span aria-hidden="true">▶</span> Play lesson</button>
       <div class="player"><small id="time">0:00 / 5:00</small><input id="progress" type="range" min="0" max="300" step="1" value="0" aria-label="Lesson playback position"></div>
@@ -417,6 +421,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
       <button type="button" class="quiet" id="prev">← Back</button>
       <button type="button" class="quiet" id="reset" title="Clear answers and go to the beginning">Start over</button>
       <button type="button" class="button" id="next">Next →</button>
+      <a class="button" id="case-link" href="../projects/completing-the-square/#case-study" hidden>Read the case study →</a>
     </div>
   </section>
   <section id="review" aria-labelledby="notes-title">
@@ -448,7 +453,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
     </div>
   </section>
 </main>
-<footer class="footer"><div class="frame foot"><a href="https://kjkukla.github.io/kjkportfolio/#work">Kevin J. Kukla, PhD · Portfolio</a><a href="#top">Back to top ↑</a></div></footer>
+<footer class="footer"><div class="frame foot"><a href="https://kjkukla.github.io/kjkportfolio/#work">Kevin J. Kukla, PhD · Portfolio</a><a href="../projects/completing-the-square/#case-study">Case study</a><a href="#top">Back to top ↑</a></div></footer>
 <script>(() => {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -591,7 +596,9 @@ function show(feedback=false){
    b.classList.toggle('past',i<phase);
  });
  $('prev').disabled=index===0;
- $('next').textContent=done?'Replay lesson ↻':index===11?'See results →':index===0?'Explore →':'Next →';
+ $('next').hidden=done;
+ $('case-link').hidden=!done;
+ $('next').textContent=index===11?'See results →':index===8?'Start exit ticket →':index===0?'Explore →':'Next →';
  if(done){$('stage').innerHTML=summary();return;}
  const choicesHTML=s.graph?graphInputs():'<div class="choices'+(s.long?' long':'')+'" role="group" aria-labelledby="question">'+s.choices.map((c,i)=>'<button type="button" data-a="'+i+'" aria-pressed="'+(a===i)+'" class="'+(a===i?(s.predict?'chosen':i===s.correct?'correct':'retry'):'')+'">'+(s.choices===choices?'<small>'+('ABCD'[i])+'</small>':'')+'<span>'+c.replace(/</g,'&lt;')+'</span></button>').join('')+'</div>';
  let message=feedback?s.explain:a!=null?givenFeedback(index,a):'';
@@ -673,7 +680,7 @@ $('stage').addEventListener('click',e=>{
  if(panel.getBoundingClientRect().bottom>innerHeight)panel.scrollIntoView({block:'nearest'});
 });
 $('prev').onclick=()=>{if(index>0)jump(index-1);};
-$('next').onclick=()=>{if(index===scenes.length){restart();play();window.scrollTo(0,0);}else jump(index+1);};
+$('next').onclick=()=>jump(index+1);
 $('reset').onclick=()=>{restart();$('lesson').scrollIntoView({block:'start'});};
 $('play').onclick=play;
 $('progress').addEventListener('input',e=>{pause();seek(Number(e.target.value));});
@@ -684,16 +691,18 @@ let original=[];
 window.addEventListener('beforeprint',()=>{original=[...document.querySelectorAll('details:not([open])')];original.forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>original.forEach(d=>d.open=false));
 seek(0);
-function openSolution(){
- if(location.hash==='#worked'){
+function openSection(){
+ if(location.hash==='#exit-ticket'){
+   jump(startPages[4]);
+ } else if(location.hash==='#worked'){
    pause();
    $('worked').open=true;
    $('worked').scrollIntoView({block:'start'});
  }
 }
-window.addEventListener('hashchange',openSolution);
+window.addEventListener('hashchange',openSection);
 for(const name of ['watch','interactive','print'])$(name).hidden=false;
-openSolution();
+openSection();
 })();
 </script>
 </body>

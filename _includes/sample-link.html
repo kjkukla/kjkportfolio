@@ -1,1 +1,9 @@
-{% assign sample = include.item.sample_url %}{% assign prefix = sample | slice: 0, 1 %}{% if prefix == '/' %}{% assign sample = sample | relative_url %}{% endif %}<a class="button" href="{{ sample }}">{{ include.item.sample_label }}</a>
+{% assign sample = include.item.sample_url %}{% assign prefix = sample | slice: 0, 1 %}{% if prefix == '/' %}{% assign sample = sample | relative_url %}{% endif %}
+{% if include.item.lesson_url %}
+  <div class="actions lesson-actions">
+    <a class="button" href="{{ sample }}">{{ include.item.sample_label }}</a>
+    <a class="button lesson-secondary" href="{{ include.item.lesson_url | relative_url }}">Try the Interactive Lesson</a>
+  </div>
+{% else %}
+  <a class="button" href="{{ sample }}">{{ include.item.sample_label }}</a>
+{% endif %}
