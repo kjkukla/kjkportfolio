@@ -320,7 +320,10 @@ th{background:var(--soft)}
  .foot{justify-content:flex-start;padding-block:1.3rem}
 }
 @media(max-width:34rem){
- .mast nav a:first-child{display:none}
+ .mast-inner{flex-wrap:wrap;gap:.35rem 1rem;padding-block:.75rem}
+ .mast nav{flex:1 0 auto;justify-content:flex-end;flex-wrap:wrap}
+ .mast nav a{font-size:.87rem}
+ .mast nav a:first-child{text-decoration:underline;text-underline-offset:.2em}
  .mast .signature{gap:.48rem}
  .monogram{width:1.9rem;height:1.9rem;font-size:1.55rem}
  .mast nav .contact-nav{font-size:.87rem;padding:.4rem .78rem}
@@ -338,6 +341,9 @@ th{background:var(--soft)}
  .reading .feedback{font-size:.95rem}
  #stage:has(.ornament) .eq{font-size:2.25rem}
  .board .eq{font-size:clamp(1.4rem,6.4vw,1.85rem)}
+}
+@media(max-width:28rem){
+ .mast nav{flex-basis:100%;justify-content:space-between}
 }
 @media(max-width:23rem){
  .frame{width:calc(100% - 1.5rem)}
@@ -408,7 +414,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
 <header class="mast">
   <div class="frame mast-inner">
     <a class="signature" href="https://kjkukla.github.io/kjkportfolio/" aria-label="Kevin J. Kukla, PhD, portfolio"><span class="monogram" aria-hidden="true">K</span><span>Kevin J. Kukla<span class="degree">, PhD</span></span></a>
-    <nav aria-label="Portfolio"><a href="../projects/completing-the-square/#start">Lesson guide</a><a class="contact-nav" href="#review">Study notes</a></nav>
+    <nav aria-label="Portfolio"><a href="../projects/completing-the-square/#checklist">Lesson checklist</a><a class="contact-nav" href="#review">Study notes</a></nav>
   </div>
   <div class="frame intro">
     <div><div class="kicker">Interactive lesson <span>/</span> Algebra</div><h1>Completing <em>the square</em></h1></div>
@@ -428,15 +434,15 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
       <button type="button" class="quiet" id="prev">← Back</button>
       <button type="button" class="quiet" id="reset" title="Clear answers and go to the beginning">Start over</button>
       <button type="button" class="button" id="next">Next →</button>
-      <a class="button" id="resource-link" href="../projects/completing-the-square/#resources" hidden>Review &amp; download notes →</a>
+      <a class="button" id="resource-link" href="../projects/completing-the-square/#review-video" hidden>Watch the final minute →</a>
     </div>
   </section>
   <section id="review" aria-labelledby="notes-title">
     <div><div class="kicker">Study notes</div><h2 id="notes-title">Check your reasoning</h2><button class="quiet" id="print" hidden>Print study notes ↗</button>
       <nav class="study-links" aria-label="Lesson resources">
-        <a href="../projects/completing-the-square/#start">Lesson checklist</a>
+        <a href="../projects/completing-the-square/#checklist">Lesson checklist</a>
         <a href="../projects/completing-the-square/#guide">Six-step guide</a>
-        <a href="../projects/completing-the-square/#resources">Video review and PDFs</a>
+        <a href="../projects/completing-the-square/#resources">Download lesson notes and exit ticket</a>
       </nav></div>
     <div class="notes">
       <details id="worked"><summary>How do the steps fit together?</summary>
@@ -606,7 +612,7 @@ function summary(){
  let total=exitSteps.filter(i=>answers.get(i)===scenes[i].correct).length;
  const links=exitSteps.map((i,n)=>'<button class="review-item" data-review="'+i+'"><span>'+['Complete the square','Find the inequality','Explain the boundary'][n]+'</span><b>'+(answers.get(i)===scenes[i].correct?'Correct ✓':first.has(i)?'Try again →':'Try it →')+'</b></button>').join('');
  const message=total===3?'You answered all three questions correctly.':total+' of 3 correct so far. Select a question to revisit it.';
- return '<div class="reading">'+tag('Lesson summary')+'<h2 tabindex="-1">Your exit ticket</h2><p class="summary-note">'+message+'</p><div class="review-links">'+links+'</div><p class="ticket-review"><a href="../projects/completing-the-square/#review-video">Watch the final minute of the video</a></p></div>'+board('Check your reasoning',eq('<i>x</i>² − 4<i>x</i> = <i>k</i>')+eq('(<i>x</i> − 2)² = <i>k</i> + 4')+eq('<mark><i>k</i> &lt; −4</mark>'),'Half of −4 is −2. Squaring −2 gives 4. There are no real solutions when k + 4 is negative. At k = −4 the square is zero, so x = 2 works.');
+ return '<div class="reading">'+tag('Lesson summary')+'<h2 tabindex="-1">Your exit ticket</h2><p class="summary-note">'+message+'</p><div class="review-links">'+links+'</div><p class="ticket-review"><a href="../projects/completing-the-square/#guided-review">Review the guided practice</a></p></div>'+board('Check your reasoning',eq('<i>x</i>² − 4<i>x</i> = <i>k</i>')+eq('(<i>x</i> − 2)² = <i>k</i> + 4')+eq('<mark><i>k</i> &lt; −4</mark>'),'Half of −4 is −2. Squaring −2 gives 4. There are no real solutions when k + 4 is negative. At k = −4 the square is zero, so x = 2 works.');
 }
 function givenFeedback(i,a){
  const s=scenes[i];
@@ -624,7 +630,7 @@ function show(feedback=false){
  $('next').hidden=done;
  $('resource-link').hidden=!done;
  $('next').disabled=takingTicket() && a==null;
- $('next').textContent=index===11?'See results →':index===8?'Start exit ticket →':index===0?'Explore →':'Next →';
+ $('next').textContent=index===11?'See results →':index===8?'Start exit ticket →':index===6?'Explore the graph →':index===0?'Explore →':'Next →';
  if(done){$('stage').innerHTML=summary();return;}
  const independent=takingTicket();
  if(independent)feedback=false;
@@ -744,7 +750,9 @@ window.addEventListener('beforeprint',()=>{original=[...document.querySelectorAl
 window.addEventListener('afterprint',()=>original.forEach(d=>d.open=false));
 seek(0);
 function openSection(){
- if(location.hash==='#graph'){
+ if(location.hash==='#practice'){
+   jump(1); // Begin with the first practice question after the prediction.
+ } else if(location.hash==='#graph'){
    jump(startPages[3]);
  } else if(location.hash==='#exit-ticket'){
    jump(startPages[4]);

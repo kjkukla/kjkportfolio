@@ -24,10 +24,10 @@ permalink: /projects/completing-the-square/
 
 <details id="start" class="square-start" open>
   <summary><h2 class="kicker">Before You Watch</h2><span id="square-count" role="status"></span></summary>
-  <p class="square-intro">Grab a pencil and paper. Make a prediction, then watch the video to check your reasoning. Use the checklist to track your progress as you go.</p>
-  <div class="square-prompt">
+  <p class="square-intro">Grab a pencil and paper. Make a prediction, then watch the video to check your reasoning. Use the checklist to track your progress.</p>
+  <div class="square-prompt" id="prediction" tabindex="-1" role="group" aria-labelledby="prediction-heading">
     <div>
-      <h3 class="kicker">Make a Prediction</h3>
+      <h3 class="kicker" id="prediction-heading">Make a Prediction</h3>
       <p>For which value of <i>t</i> does this equation have no real solutions?</p>
     </div>
     <div>
@@ -36,18 +36,48 @@ permalink: /projects/completing-the-square/
     </div>
     <p class="square-reason">Write down your answer and explain why you chose it.</p>
   </div>
-  <div class="square-check">
+  <div class="square-check" id="checklist" tabindex="-1">
     <h3>Lesson Checklist</h3>
-    <progress id="square-progress" aria-label="Lesson checklist progress" max="7" value="0" hidden></progress>
-    <ul id="square-tasks">
-      <li><label><input type="checkbox" value="predict">Make a prediction and explain it.</label></li>
-      <li><label><input type="checkbox" value="watch">Watch the first four minutes.</label><a href="#video">Video</a></li>
-      <li><label><input type="checkbox" value="guide">Work through the six steps.</label><a href="#guide">Guide</a></li>
-      <li><label><input type="checkbox" value="practice">Try the interactive questions.</label><a href="#practice">Practice</a></li>
-      <li><label><input type="checkbox" value="graph">Test −4, −3, and −1 on the graph.</label><a href="{{ page.lesson_url | relative_url }}#graph">Graph</a></li>
-      <li><label><input type="checkbox" value="exit">Complete the exit ticket on your own.</label><a href="#exit">Exit ticket</a></li>
-      <li><label><input type="checkbox" value="review">Review your answers and save the notes.</label><a href="#resources">Resources</a></li>
-    </ul>
+    <p>Select an activity to open it. Check the box when you finish.</p>
+    <progress id="square-progress" aria-label="Lesson checklist progress" max="9" value="0" hidden></progress>
+    <ol id="square-tasks">
+      <li>
+        <label><input type="checkbox" value="predict" aria-labelledby="task-predict"></label>
+        <a id="task-predict" href="#prediction"><span>Make a prediction and explain your reasoning.</span><span aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <label><input type="checkbox" value="watch" aria-labelledby="task-watch"></label>
+        <a id="task-watch" href="#video"><span>Watch the first four minutes of the video.</span><span aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <label><input type="checkbox" value="guide" aria-labelledby="task-guide"></label>
+        <a id="task-guide" href="#guide"><span>Work through the six steps of guided practice.</span><span aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <label><input type="checkbox" value="practice" aria-labelledby="task-practice"></label>
+        <a id="task-practice" href="{{ page.lesson_url | relative_url }}#practice"><span>Complete the interactive practice questions.</span><span aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <label><input type="checkbox" value="graph" aria-labelledby="task-graph"></label>
+        <a id="task-graph" href="{{ page.lesson_url | relative_url }}#graph"><span>Explore the graph at −4, −3, and −1.</span><span aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <label><input type="checkbox" value="exit" aria-labelledby="task-exit"></label>
+        <a id="task-exit" href="{{ page.lesson_url | relative_url }}#exit-ticket"><span>Complete the exit ticket independently.</span><span aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <label><input type="checkbox" value="final" aria-labelledby="task-final"></label>
+        <a id="task-final" href="#review-video"><span>Watch the final minute and check your answers.</span><span aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <label><input type="checkbox" value="review" aria-labelledby="task-review"></label>
+        <a id="task-review" href="#guided-review"><span>Review the guided practice.</span><span aria-hidden="true">→</span></a>
+      </li>
+      <li>
+        <label><input type="checkbox" value="downloads" aria-labelledby="task-downloads"></label>
+        <a id="task-downloads" href="#resources"><span>Download the lesson notes and exit ticket.</span><span aria-hidden="true">→</span></a>
+      </li>
+    </ol>
     <div class="square-row"><span id="square-save">Check each box as you go.</span><button id="square-reset" type="button" hidden>Reset checklist</button></div>
   </div>
 </details>
@@ -61,8 +91,8 @@ permalink: /projects/completing-the-square/
     <a href="{{ '/assets/portfolio/completing-the-square.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
   <figcaption id="film-caption"><span>5 min · On-screen text only</span><a href="#guide">Skip to guided practice ↓</a></figcaption>
-  <p id="square-timing">Pause at 4:00 to try the new equation. Save the final minute for after the exit ticket.</p>
-  <div id="square-stop" role="status" hidden>Paused at 4:00. <a href="#guide">Work through the six steps</a> or <a href="#exit">try the exit ticket</a> before watching the final minute.</div>
+  <p id="square-timing">Pause at 4:00 and work through the six steps below. Save the final minute for after the exit ticket.</p>
+  <div id="square-stop" role="status" hidden>Paused at 4:00. <a href="#guide">Continue to the six steps of guided practice</a>.</div>
 </figure>
 
 <section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
@@ -91,11 +121,11 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
   <h3 class="square-question">When are there no real solutions?</h3>
   <p>Start with <span class="square-math">3<i>x</i>² − 6<i>x</i> = <i>t</i></span>. Write each step on paper before you check the equation. Where does the 1 come from in step 3?</p>
   <ol>
-    <li>
+    <li id="guide-divide" tabindex="-1">
       <div><h3>Divide every term by 3.</h3><p>Make the coefficient of <i>x</i>² equal to 1. Divide the right side by 3, too.</p></div>
       <div class="square-math">3<i>x</i>²/3 − 6<i>x</i>/3 = <i>t</i>/3<br><i>x</i>² − 2<i>x</i> = <i>t</i>/3</div>
     </li>
-    <li>
+    <li id="guide-square" tabindex="-1">
       <div><h3>Halve −2, then square it.</h3><p>In (<i>x</i> + <i>a</i>)², the middle term is 2<i>ax</i>. To get −2<i>x</i>, use <i>a</i> = −1. Its square gives the missing term.</p></div>
       <div class="square-math">−2 ÷ 2 = −1<br>(−1)² = 1</div>
     </li>
@@ -107,7 +137,7 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
       <div><h3>Rewrite the left side as a square.</h3><p>Expand (<i>x</i> − 1)(<i>x</i> − 1) to check. The 1 is already in the square, so the right side stays the same.</p></div>
       <div class="square-math">(<i>x</i> − 1)² = <i>t</i>/3 + 1</div>
     </li>
-    <li>
+    <li id="guide-boundary" tabindex="-1">
       <div><h3>Look for a negative right side.</h3><p>A real square can equal zero or a positive number. Which values of <i>t</i> would force it to be negative?</p></div>
       <div class="square-math">(<i>x</i> − 1)² ≥ 0<br><i>t</i>/3 + 1 &lt; 0</div>
     </li>
@@ -124,15 +154,19 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
 
 <section id="practice" class="square-practice" aria-labelledby="practice-heading">
   <h2 id="practice-heading" class="kicker">Interactive Practice</h2>
+  <p>Try the six questions without looking at the worked example. After each answer, read the feedback. If a step still puzzles you, select <strong>Show explanation</strong> before moving on.</p>
+  <a class="text-link" href="{{ page.lesson_url | relative_url }}#practice">Start the practice questions →</a>
+</section>
+
+<section id="graph" class="square-practice" aria-labelledby="graph-heading">
+  <h2 id="graph-heading" class="kicker">Interactive Graph</h2>
   <p>Predict how many times the line <span class="square-math"><i>y</i> = <i>t</i></span> will meet the parabola at −4, −3, and −1. Move the line to check each prediction. How does the lowest point of the curve explain the change?</p>
-  <div class="actions">
-    <a class="text-link" href="{{ page.lesson_url | relative_url }}">Practice with feedback →</a>
-    <a class="text-link" href="{{ page.lesson_url | relative_url }}#graph">Explore the graph →</a>
-  </div>
+  <a class="text-link" href="{{ page.lesson_url | relative_url }}#graph">Explore the graph →</a>
 </section>
 
 <section id="exit" class="case-ticket square-ticket" aria-labelledby="exit-heading" tabindex="-1">
   <h2 id="exit-heading" class="kicker">Exit Ticket</h2>
+  <p id="square-reminder" role="status" hidden>Finish the exit ticket to watch the final minute. You can complete it online or on paper.</p>
   <p>Set your notes aside and try <span class="square-math"><i>x</i>² − 4<i>x</i> = <i>k</i></span> on your own. Complete the square, find the values of <i>k</i> that give no real solutions, and explain what happens at the boundary.</p>
   <div class="actions">
     <a class="button" href="{{ page.lesson_url | relative_url }}#exit-ticket">Take the exit ticket</a>
@@ -154,12 +188,26 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
   </div>
 </section>
 
+<section id="guided-review" class="square-practice" aria-labelledby="guided-review-heading" tabindex="-1">
+  <h2 class="kicker" id="guided-review-heading">Review the Guided Practice</h2>
+  <p>Compare your exit ticket with the original example. Choose one step you found difficult, try it again on paper, and explain why it works.</p>
+  <ul class="square-review-links">
+    <li><a href="#guide-divide">Step 1</a> · Why divide every term by 3?</li>
+    <li><a href="#guide-square">Steps 2–4</a> · Where does the 1 come from, and why add it only once?</li>
+    <li><a href="#guide-boundary">Steps 5–6</a> · What happens when the square equals zero?</li>
+  </ul>
+  <div class="actions">
+    <a class="text-link" href="#guide">Revisit all six steps ↑</a>
+    <a class="text-link" href="#resources">Go to downloads ↓</a>
+  </div>
+</section>
+
 <section id="resources" class="square-resources" aria-labelledby="resources-heading" tabindex="-1">
   <h2 class="kicker" id="resources-heading">Resources</h2>
   <div class="square-downloads">
     <div>
       <h3><a download href="{{ page.lesson_url | relative_url }}Completing-the-Square-Lesson-Notes.pdf">Download lesson notes <span aria-hidden="true">↓</span></a></h3>
-      <p>A checklist, six worked steps, and a graph of the original equation.</p>
+      <p>Nine linked activities, six worked steps, and a graph of the original equation.</p>
       <small>Fillable PDF · 2 pages</small>
     </div>
     <div id="square-questions-pdf">
@@ -174,7 +222,7 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
     </div>
   </div>
   <div class="actions">
-    <a class="text-link" href="#start">Return to your checklist ↑</a>
+    <a class="text-link" href="#checklist">Return to your checklist ↑</a>
     <a class="text-link" href="#case-study">Back to the case study ↑</a>
   </div>
 </section>

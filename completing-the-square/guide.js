@@ -41,7 +41,7 @@
   window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
 
   // Only completion travels between the lesson and its case study in this tab.
-  // The seven self-checks do not reveal the exit ticket answers.
+  // The checklist marks do not reveal the exit ticket answers.
   const ticketKey = 'kjkportfolio.square.ticket.v1';
   const film = byId('review-video');
   const plan = byId('start');
@@ -53,10 +53,11 @@
   let reviewing = false;
   let startingReview = false;
   const pauseMessage = stop.innerHTML;
-  byId('square-timing').textContent = 'The video pauses at 4:00. Try the exit ticket before you watch the final minute.';
+  byId('square-timing').textContent = 'The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.';
 
   function showReview(value) {
     complete = value;
+    byId('square-reminder').hidden = true;
     solution.hidden = !value;
     byId('square-key-pdf').hidden = !value;
     byId('square-pending').hidden = value;
@@ -113,8 +114,12 @@
 
   function playReview() {
     if (!complete) {
-      byId('square-pending').scrollIntoView({block: 'center'});
-      paper.focus({preventScroll: true});
+      film.pause();
+      // Keep the browser's initial fragment scroll on the reminder, even from the PDF.
+      history.replaceState(history.state, '', '#exit');
+      byId('square-reminder').hidden = false;
+      byId('exit').focus({preventScroll: true});
+      byId('exit').scrollIntoView({block: 'start'});
       return;
     }
     stop.hidden = true;
@@ -137,21 +142,25 @@
   function followLink() {
     if (location.hash === '#review-video') {
       playReview();
-    } else if (location.hash === '#start') {
+    } else if (['#start', '#prediction', '#checklist'].includes(location.hash)) {
       film.pause();
       plan.open = true;
-      plan.querySelector('summary').focus({preventScroll: true});
-      plan.scrollIntoView({block: 'start'});
+      const target = byId(location.hash.slice(1));
+      const focus = target === plan ? plan.querySelector('summary') : target;
+      focus.focus({preventScroll: true});
+      target.scrollIntoView({block: 'start'});
     } else if (location.hash === '#video') {
       // The checklist points directly to the player. Students start it themselves.
       film.pause();
       if (film.currentTime >= boundary) film.currentTime = 0;
       film.focus({preventScroll: true});
       byId('video').scrollIntoView({block: 'start'});
+    } else if (location.hash) {
+      film.pause();
     }
   }
   // Handle repeated links too, including a return to a collapsed checklist.
-  document.querySelectorAll('a[href$="#video"], a[href="#review-video"], a[href$="#start"]').forEach(link => {
+  document.querySelectorAll('a[href$="#video"], a[href="#review-video"], a[href$="#start"], a[href="#prediction"], a[href="#checklist"]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -163,7 +172,7 @@
   film.addEventListener('ended', () => {
     if (!reviewing || !complete) return;
     reviewing = false;
-    stop.innerHTML = 'Reviewed the solution? <a href="#resources">Download the notes</a> or <a href="#start">finish your checklist</a>.';
+    stop.innerHTML = 'Next, <a href="#guided-review">review the guided practice</a>. Then <a href="#resources">download the lesson notes and exit ticket</a>.';
     stop.hidden = false;
   });
   window.addEventListener('hashchange', followLink);

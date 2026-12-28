@@ -226,13 +226,31 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 #square-progress::-webkit-progress-bar { background: var(--soft); }
 #square-progress::-webkit-progress-value { background: #42654c; }
 #square-progress::-moz-progress-bar { background: #42654c; }
-#square-tasks { padding: 0; list-style: none; margin: .55rem 0; }
-#square-tasks li, #square-tasks label { display: flex; align-items: center; gap: .8rem; }
-#square-tasks li { justify-content: space-between; border-bottom: 1px solid var(--line); }
-#square-tasks label { cursor: pointer; padding: .7rem 0; flex: 1; line-height: 1.45; }
-#square-tasks input { cursor: pointer; flex: none; width: 1.17rem; height: 1.17rem; margin: 0; accent-color: var(--green); }
-#square-tasks a, #square-reset { color: var(--green); font: 600 .89rem/1.4 var(--sans); padding: .8rem 0; }
-#square-reset { border: 0; background: transparent; padding-block: .4rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+#checklist > p { margin-top: .4rem; font-size: .98rem; color: var(--muted); }
+#square-tasks { counter-reset: activity; padding: 0; list-style: none; margin: .55rem 0; }
+#square-tasks li {
+  display: grid; grid-template-columns: auto 1fr; align-items: stretch;
+  counter-increment: activity; border-bottom: 1px solid var(--line);
+}
+#square-tasks label { display: flex; align-items: center; padding-right: .95rem; cursor: pointer; }
+#square-tasks input { cursor: pointer; width: 1.18rem; height: 1.18rem; margin: 0; accent-color: var(--green); }
+#square-tasks a {
+  display: grid; grid-template-columns: 1.25rem 1fr auto; gap: .6rem; align-items: baseline;
+  padding-block: .78rem; min-height: 2.85rem; font-weight: 500; line-height: 1.45;
+  color: var(--green); text-decoration: none;
+}
+#square-tasks a::before {
+  content: counter(activity) "."; font-size: .93rem; text-align: right; font-weight: 600;
+  font-variant-numeric: tabular-nums; color: var(--muted);
+}
+#square-tasks a span:first-child { text-decoration: underline; text-decoration-color: #a1b2a6; text-underline-offset: .22em; }
+#square-tasks a:hover span:first-child { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+#square-tasks a span:last-child { color: #325d49; font-weight: 600; }
+#square-tasks li:has(input:checked) a { color: var(--muted); }
+#square-reset {
+  color: var(--green); font: 600 .89rem/1.4 var(--sans); border: 0; background: transparent;
+  padding: .4rem 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer;
+}
 #square-tasks input:focus-visible, #square-reset:focus-visible { outline: 3px solid #bd571c; outline-offset: 4px; }
 #square-timing, #square-stop { font-size: .98rem; margin-top: .65rem; }
 #square-stop { margin: 1rem 0 0; padding: 1rem 1.35rem; background: var(--soft); border-left: 3px solid #42654c; }
@@ -253,6 +271,14 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .square-result { background: var(--soft); padding: 1.5rem; border-radius: .4rem; }
 .square-result p { color: var(--ink); }
 .square-practice, .square-resources { margin-top: 2.3rem; }
+.square-practice > .text-link { margin-top: .65rem; }
+.square-review-links { margin: .75rem 0; padding-left: 1.25rem; font-size: 1.02rem; }
+.square-review-links li { padding-block: .35rem; }
+.square-review-links a { font-weight: 600; }
+#square-reminder {
+  margin-bottom: .85rem; padding: .75rem 1rem; background: var(--paper);
+  border-left: 3px solid #42654c; font-size: 1rem;
+}
 .square-practice .actions, .square-resources .actions { margin-top: .8rem; }
 .square-ticket .actions { margin: 1.25rem 0 1.6rem; }
 .square-ticket [hidden], .square-resources [hidden] { display: none; }
@@ -281,7 +307,8 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
   .square-guide li .square-math { grid-column: 2; text-align: left; font-size: 1.27rem; }
   .square-guide li h3 { font-size: 1.02rem; }
   .square-check, #square-tasks label { font-size: .96rem; }
-  #square-tasks li, #square-tasks label { gap: .65rem; }
+  #square-tasks label { padding-right: .4rem; }
+  #square-tasks a { gap: .5rem; grid-template-columns: 1.1rem 1fr auto; }
 }
 
 /* Video case studies with a learning objective and a proposed exit ticket. */
