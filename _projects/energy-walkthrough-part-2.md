@@ -6,6 +6,8 @@ card_description: "Why does a falling ball’s kinetic energy curve upward on a 
 title: "Energy Walkthrough, Part 2 of 2"
 description: "This focused review revisits the falling ball and the spring from Part 1 to show how doubling one quantity can quadruple the energy."
 category: "Instructional design"
+course: "AP Physics 1"
+case_study_first: true
 medium: "Camtasia video"
 asset: "energy-walkthrough-part-2.webp"
 alt: "A green kinetic energy curve rises as a blue potential energy curve falls. An orange line marks their constant total, and matching colors identify the terms in the equation."
@@ -18,6 +20,11 @@ video_caption: "Part 2 of 2 · 15 min 2 sec · On-screen text only"
 drive_id: "1i8O9UDvqGdeK5Z7gWfj4Z4Qgjdyxazin"
 permalink: /projects/energy-walkthrough-part-2/
 ---
+
+<section class="case-objective" id="case-study" aria-labelledby="objective" tabindex="-1">
+  <h2 class="kicker" id="objective">Learning objective</h2>
+  <p>Students will predict how doubling a spring’s stiffness or doubling its stretch changes the energy it stores and explain why the two changes have different effects.</p>
+</section>
 
 {% include lesson-video.html %}
 
@@ -34,3 +41,19 @@ I put a red box around the velocity in the kinetic energy equation. Then I use a
 I highlight two parts of the spring energy equation in turn. First, we compare two springs stretched the same distance. The spring with twice the stiffness stores twice as much energy.
 
 Then we keep the same spring and double the stretch. This time the energy quadruples. I highlight the exponent on the displacement term so students can see what this example has in common with the falling ball.
+
+<section class="case-ticket" aria-labelledby="exit-ticket">
+  <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>
+  <p>Start with a spring that stores 0.50 J. In one trial you double its stiffness and keep the stretch the same. In another you go back to the original spring and double the stretch. How much energy does the spring store in each trial? Explain the difference.</p>
+  <table aria-label="Spring stiffness and stretch for the starting setup and each new trial">
+    <tbody>
+      <tr><th scope="row">Stiffness (N/m)</th><td>100</td><td>200</td><td>100</td></tr>
+      <tr><th scope="row">Stretch (m)</th><td>0.10</td><td>0.10</td><td>0.20</td></tr>
+    </tbody>
+  </table>
+  <h3 class="kicker">What I’d look for</h3>
+  <p>In the spring energy equation, ½kx², doubling k doubles the energy to <strong>1.0 J</strong>. Doubling x multiplies the energy by 2², so the original spring now stores <strong>2.0 J</strong>.</p>
+  <p>I’d ask students to connect the last trial to the falling ball in the video. Which quantity in the kinetic energy equation plays the same role as stretch? A student who points to speed can show why doubling it also quadruples the energy.</p>
+</section>
+
+<a class="text-link case-review" href="#case-study">Back to the case study <span aria-hidden="true">↑</span></a>
