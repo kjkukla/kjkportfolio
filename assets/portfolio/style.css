@@ -259,3 +259,40 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
   .square-check, #square-tasks label { font-size: .96rem; }
   #square-tasks li, #square-tasks label { gap: .65rem; }
 }
+
+/* Video case studies with a learning objective and a proposed exit ticket. */
+.case-hero:has(.video-actions) h1 { text-wrap: balance; }
+.video-actions .button { margin-top: 0; gap: .6rem; }
+.video-actions .button::before {
+  content: ""; border-block: .33rem solid transparent; border-left: .52rem solid var(--mint);
+}
+.case-objective { padding-bottom: 1.65rem; border-bottom: 1px solid var(--line); }
+.case-objective p { font-size: 1.15em; line-height: 1.45; text-wrap: pretty; }
+.case-objective + h2 { margin-top: 1.65rem; }
+.case-ticket {
+  background: var(--soft); border-radius: .45rem; margin-block: 2rem 2.8rem;
+  padding: clamp(1rem, 3.2vw, 1.75rem); font-size: 1.05rem;
+}
+.case-objective h2.kicker, .case-ticket .kicker {
+  margin: 0 0 .55rem; font: 600 .81rem/1.45 var(--sans); letter-spacing: .075em;
+}
+.case-ticket .kicker { color: var(--green); }
+.case-ticket table {
+  width: 100%; margin: 1.25rem 0 1.55rem; border-spacing: 0; background: var(--paper);
+  font-size: .96rem; font-variant-numeric: tabular-nums; line-height: 1.4; border-radius: .3rem;
+}
+.case-ticket th, .case-ticket td { text-align: center; padding: .6rem .45rem; }
+.case-ticket th { text-align: left; font-weight: 600; padding-left: .9rem; border-right: 1px solid var(--line); }
+.case-ticket tr + tr > * { border-top: 1px solid var(--line); }
+.case-review { margin-top: 1rem; }
+@media (max-width: 36rem) {
+  /* Keep each measurement beside its time or phase on narrow screens. */
+  .case-ticket tbody { display: grid; grid-template-columns: 1fr auto; grid-auto-flow: row dense; }
+  .case-ticket tr { display: contents; }
+  .case-ticket tr:first-child > * { grid-column: 1; text-align: left; }
+  .case-ticket tr:last-child > * { grid-column: 2; text-align: right; }
+  .case-ticket tr:last-child th { border-top: 0; }
+  .case-ticket th, .case-ticket td { padding: .55rem .7rem; border-right: 0; align-content: center; }
+  .case-ticket td { border-top: 1px solid var(--line); }
+  .case-ticket tr:last-child td { white-space: nowrap; }
+}

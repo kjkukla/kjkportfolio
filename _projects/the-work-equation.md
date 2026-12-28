@@ -7,6 +7,8 @@ card_description: "When does a push take energy away from a bowling ball? I use 
 title: "The Work Equation"
 description: "I use an animated bowling ball to show how the angle between force and displacement determines whether a force does positive, zero, or negative work."
 category: "Instructional design"
+course: "AP Physics 1"
+case_study_first: true
 medium: "Camtasia video"
 asset: "the-work-equation.webp"
 alt: "Force and displacement point right as a finger pushes a bowling ball. At the wall, the force points left while displacement still points right."
@@ -20,16 +22,31 @@ drive_id: "1K8sQbJVBFeqjOeKLDcO7vk5QxMj0-y8c"
 permalink: /projects/the-work-equation/
 ---
 
+<section class="case-objective" id="case-study" aria-labelledby="objective" tabindex="-1">
+  <h2 class="kicker" id="objective">Learning objective</h2>
+  <p>Students will identify the displacement during which a force acts and use the angle between force and displacement to predict the sign of the work.</p>
+</section>
+
+## When does the push end?
+
+A finger pushes a bowling ball toward a wall. The finger lets go, but the ball keeps rolling. If a student uses the entire distance to the wall in **W = Fd cos θ**, the calculation credits the finger with work it never did.
+
+I pause over *d* to connect that symbol to the distance the ball travels during contact. Then I change only the angle so students can see its effect on work. At **90°**, the work drops to zero. At the wall, I reverse the force arrow while the ball still moves right. Students can predict **negative work** before they calculate it.
+
+<section class="case-ticket" aria-labelledby="exit-ticket">
+  <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>
+  <p>A hockey puck moves to the right. Which distance would you use to calculate the stick’s work? Explain the sign of the work done on the puck in each phase.</p>
+  <table aria-label="Distance the puck travels in each phase">
+    <tbody>
+      <tr><th scope="row">Phase</th><td>Stick pushes right</td><td>Puck glides freely</td><td>Goalie’s pad pushes left</td></tr>
+      <tr><th scope="row">Distance</th><td>0.20 m</td><td>4.00 m</td><td>0.10 m</td></tr>
+    </tbody>
+  </table>
+  <h3 class="kicker">What I’d look for</h3>
+  <p>The stick does <strong>positive work</strong> over the first <strong>0.20 m</strong> because it pushes in the direction of motion (0°). Once the stick loses contact, it does <strong>zero work</strong> during the 4.00 m glide. The goalie’s pad does <strong>negative work</strong> over the last 0.10 m because it pushes left while the puck still moves right (180°).</p>
+  <p>I chose a hockey puck to see whether students can identify when each force acts without relying on the arrows in the animation.</p>
+</section>
+
 {% include lesson-video.html %}
 
-## When does the finger stop doing work?
-
-I start with a finger pushing a bowling ball toward a brick wall. Two blue arrows point to the right. One shows the force of the finger on the ball. The other shows how far the ball moves while the finger is touching it.
-
-The ball keeps moving after the finger loses contact. That’s why I pause over the *d* in **W = Fd cos θ**. If we use the entire distance to the wall, we count distance the ball traveled after the finger stopped pushing.
-
-## What changes when the ball hits the wall?
-
-I keep the force at 1 newton and the displacement at 1 centimeter while I change the angle between them. At 60°, the force does half as much work as it does at 0°. At 90°, it does no work at all.
-
-When the ball reaches the wall, I turn the force arrow around and color it red. For the brief interval when the ball is still moving right and the wall pushes left, the angle is 180°. The wall does **negative work**, and the ball slows down.
+<a class="text-link case-review" href="#case-study">Back to the case study <span aria-hidden="true">↑</span></a>
