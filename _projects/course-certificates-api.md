@@ -3,7 +3,7 @@ layout: project-story
 order: 1.5
 wide: true
 card_title: "Course Certificates API"
-card_description: "A learner finishes every lesson. Should the training portal issue a certificate? In this interactive guide, developers can try three enrollments and see how the API handles each one."
+card_description: "A learner finishes every lesson. Should the training portal issue a certificate? Try the API with three sample enrollments, then preview and download a certificate."
 title: "Course Certificates API"
 description: "A developer guide for a sample training portal, with a request simulator, tested cURL and Python examples, and an OpenAPI definition."
 category: "Technical writing"
@@ -27,4 +27,8 @@ I built this example around a distinction that’s easy to miss. The status tell
 
 A request to issue a certificate can reach the server even if the response never reaches the app. To show developers how to recover, I put a repeatable example in the guide. They can send the same request twice and compare the certificate ID and issue time. Both stay the same.
 
-The browser simulator uses fictional records. Developers who want to test their own code can run the example service locally and compare its responses with the [OpenAPI definition]({{ '/course-certificates/openapi.json' | relative_url }}).
+## How does the record become a certificate?
+
+Choose **Issue certificate** in the [browser simulator]({{ '/course-certificates/' | relative_url }}#try). The preview uses the fictional learner’s name, the course title, and the ID and issue date from the response. Download a PDF in English or Spanish, or return in the same browser to retrieve the saved certificate.
+
+The local Python service stores certificates in SQLite and provides a separate PDF endpoint. Developers who want to test their own code can run the example service locally and compare its responses with the [OpenAPI definition]({{ '/course-certificates/openapi.json' | relative_url }}).

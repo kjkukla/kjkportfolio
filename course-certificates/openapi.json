@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Course Certificates API",
-    "version": "1.0.0",
-    "description": "Fictional course records for a local demonstration. Start server.py on your machine. Enter demo-token as the bearer token. Restart the server to reset all issued records."
+    "version": "1.1.0",
+    "description": "Fictional course records for a local demonstration. Start server.py on your machine. Enter demo-token as the bearer token. The server saves issued records in certificates.sqlite3 beside server.py. Download a PDF after issuance."
   },
   "servers": [
     {
@@ -400,13 +400,33 @@
                 }
               }
             }
+          },
+          "500": {
+            "description": "The local database or PDF template is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "storage_error": {
+                    "value": {
+                      "error": {
+                        "code": "storage_error",
+                        "message": "Check the local database and PDF templates."
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       },
       "get": {
         "summary": "Retrieve a certificate",
         "operationId": "getCertificate",
-        "description": "Read the stored JSON record for an enrollment. The service does not generate a PDF.",
+        "description": "Read the stored JSON record for an enrollment. Use the certificate.pdf path to download the PDF.",
         "responses": {
           "200": {
             "description": "Certificate found.",
@@ -479,6 +499,149 @@
                       "error": {
                         "code": "certificate_not_found",
                         "message": "No certificate has been issued."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The local database or PDF template is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "storage_error": {
+                    "value": {
+                      "error": {
+                        "code": "storage_error",
+                        "message": "Check the local database and PDF templates."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/enrollments/{enrollment_id}/certificate.pdf": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "enrollment_id",
+          "description": "Registration to check. The demo includes three enrollments.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "description": "One learner's registration in one course. Use enr_101, enr_102 or enr_103.",
+            "pattern": "^enr_[0-9]{3}$",
+            "examples": [
+              "enr_101"
+            ]
+          },
+          "example": "enr_101"
+        }
+      ],
+      "get": {
+        "summary": "Download the certificate PDF",
+        "operationId": "downloadCertificate",
+        "description": "Return the one-page sample for the issued record. The language and UTC issue date come from the first successful PUT. Downloading does not change the record.",
+        "responses": {
+          "200": {
+            "description": "PDF attachment of the issued certificate.",
+            "headers": {
+              "Content-Disposition": {
+                "description": "Suggested filename based on ID and language.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "attachment; filename=\"cert_101-en.pdf\""
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The bearer token is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unauthorized": {
+                    "value": {
+                      "error": {
+                        "code": "unauthorized",
+                        "message": "Use the demo bearer token."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Bearer authentication challenge.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Bearer realm=\"demo\""
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown enrollment ID, or no certificate for this enrollment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "enrollment_not_found": {
+                    "value": {
+                      "error": {
+                        "code": "enrollment_not_found",
+                        "message": "Choose a sample enrollment ID."
+                      }
+                    }
+                  },
+                  "certificate_not_found": {
+                    "value": {
+                      "error": {
+                        "code": "certificate_not_found",
+                        "message": "No certificate has been issued."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The local database or PDF template is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "storage_error": {
+                    "value": {
+                      "error": {
+                        "code": "storage_error",
+                        "message": "Check the local database and PDF templates."
                       }
                     }
                   }
@@ -650,6 +813,7 @@
                   "language_conflict",
                   "body_too_large",
                   "unsupported_media_type",
+                  "storage_error",
                   "invalid_body"
                 ]
               },
