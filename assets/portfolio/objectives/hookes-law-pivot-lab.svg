@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>A loaded spring at the ruler’s zero mark</title>
+  <desc>A spring supports 50 grams at the zero mark on a ruler. A graph of force against displacement starts at 0.49 newtons when displacement is zero.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="27" y="22" width="94" height="9" rx="4" fill="#17483b" stroke="#17483b" stroke-width="1"/>
+    <path d="M70 31L70 40.2L81 42.5L59 47.1L81 51.7L59 56.3L81 60.9L59 65.5L81 70.1L59 74.7L81 79.3L59 83.9L81 88.5L59 93.1L81 97.7L59 102.3L81 106.9L59 111.5L70 113.8L70 123" stroke="#17483b" stroke-width="3" fill="none"/>
+    <rect x="37" y="123" width="66" height="38" rx="4" fill="#ffe7c2" stroke="#80400d" stroke-width="2.5"/><text x="70" y="148.56" fill="#80400d" font-size="19" text-anchor="middle" font-weight="600">50 g</text>
+    <rect x="117" y="47" width="23" height="133" rx="2" fill="#f6ebd5" stroke="#48685a" stroke-width="1.7"/>
+    <path d="M117 53L125 53" stroke="#48685a" stroke-width="1.5" fill="none"/>
+    <path d="M117 63L131 63" stroke="#48685a" stroke-width="1.5" fill="none"/>
+    <path d="M117 73L125 73" stroke="#48685a" stroke-width="1.5" fill="none"/>
+    <path d="M117 83L125 83" stroke="#48685a" stroke-width="1.5" fill="none"/>
+    <path d="M117 93L131 93" stroke="#48685a" stroke-width="1.5" fill="none"/>
+    <path d="M117 103L125 103" stroke="#48685a" stroke-width="1.5" fill="none"/>
+    <path d="M117 113L125 113" stroke="#48685a" stroke-width="1.5" fill="none"/>
+    <path d="M117 123L131 123" stroke="#48685a" stroke-width="1.5" fill="none"/>
+    <path d="M117 133L125 133" stroke="#48685a" stroke-width="1.5" fill="none"/>
+    <path d="M117 143L125 143" stroke="#48685a" stroke-width="1.5" fill="none"/>
+    <path d="M117 153L131 153" stroke="#48685a" stroke-width="1.5" fill="none"/>
+    <path d="M117 163L125 163" stroke="#48685a" stroke-width="1.5" fill="none"/>
+    <path d="M117 173L125 173" stroke="#48685a" stroke-width="1.5" fill="none"/>
+    <path d="M103 123L117 123" stroke="#a3540f" stroke-width="2.4" stroke-dasharray="4 4" fill="none"/>
+    <text x="148" y="129" fill="#80400d" font-size="18" text-anchor="start">0</text>
+    <path d="M172 26L172 189" stroke="#b4c5b4" stroke-width="1.7" fill="none"/>
+    <path d="M231 157L371.98 157" stroke="#48685a" stroke-width="2.2" fill="none"/>
+    <path d="M379 157L370 161.77L370 152.23Z" stroke="#48685a" stroke-width="0.85" fill="#48685a"/>
+    <path d="M231 157L231 24.02" stroke="#48685a" stroke-width="2.2" fill="none"/>
+    <path d="M231 17L235.77 26L226.23 26Z" stroke="#48685a" stroke-width="0.85" fill="#48685a"/>
+    <path d="M231 119L362 46" stroke="#17483b" stroke-width="3.6" fill="none"/>
+    <circle cx="231" cy="119" r="6" fill="#ffcf87" stroke="#80400d" stroke-width="2.4"/>
+    <text x="243" y="29" fill="#17483b" font-size="18" text-anchor="start">Force (N)</text>
+    <text x="219" y="125" fill="#80400d" font-size="18" text-anchor="end">0.49</text>
+    <text x="222" y="175" fill="#48685a" font-size="17" text-anchor="end">0</text>
+    <text x="293" y="193" fill="#17483b" font-size="18" text-anchor="middle">Displacement (m)</text>
+  </g>
+</svg>

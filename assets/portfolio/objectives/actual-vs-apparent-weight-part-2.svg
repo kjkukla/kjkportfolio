@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>A Rotor ride experiment</title>
+  <desc>Inward force versus speed squared is a straight line through the origin. As speed squared increases from 4 to 16 square meters per square second, force rises from 40 to 160 newtons.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 159L370.98 159" stroke="#48685a" stroke-width="2.2" fill="none"/>
+    <path d="M378 159L369 163.77L369 154.23Z" stroke="#48685a" stroke-width="0.85" fill="#48685a"/>
+    <path d="M64 159L64 20.02" stroke="#48685a" stroke-width="2.2" fill="none"/>
+    <path d="M64 13L68.77 22L59.23 22Z" stroke="#48685a" stroke-width="0.85" fill="#48685a"/>
+    <text x="76" y="26" fill="#17483b" font-size="18" text-anchor="start">Inward force (N)</text>
+    <path d="M64 131H128V159M64 47H320V159" stroke="#71867a" stroke-width="1.8" fill="none" stroke-dasharray="5 5"/>
+    <path d="M64 159L361 29.06" stroke="#17483b" stroke-width="3.8" fill="none"/>
+    <circle cx="128" cy="131" r="6" fill="#ffcf87" stroke="#80400d" stroke-width="2.4"/>
+    <circle cx="320" cy="47" r="6" fill="#ffcf87" stroke="#80400d" stroke-width="2.4"/>
+    <text x="53" y="137" fill="#80400d" font-size="18" text-anchor="end">40</text>
+    <text x="53" y="53" fill="#80400d" font-size="18" text-anchor="end">160</text>
+    <text x="54" y="177" fill="#48685a" font-size="17" text-anchor="end">0</text>
+    <text x="128" y="181" fill="#80400d" font-size="18" text-anchor="middle">4</text>
+    <text x="320" y="181" fill="#80400d" font-size="18" text-anchor="middle">16</text>
+    <text x="220" y="205" fill="#17483b" font-size="19" text-anchor="middle">Speed squared (m²/s²)</text>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>Equal loads on two springs</title>
+  <desc>Identical 100-gram masses hang at rest from two springs. A dashed line marks the ends of the unloaded springs. Spring A stretches less than spring B.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 91L363 91" stroke="#71867a" stroke-width="1.9" stroke-dasharray="5 6" fill="none"/>
+    <text x="196" y="80" fill="#48685a" font-size="17.5" text-anchor="middle">Unloaded</text>
+    <rect x="40" y="21" width="108" height="9" rx="4" fill="#17483b" stroke="#17483b" stroke-width="1"/>
+    <path d="M94 30L94 39.3L105 41.62L83 46.28L105 50.92L83 55.58L105 60.23L83 64.88L105 69.53L83 74.17L105 78.83L83 83.48L105 88.12L83 92.78L105 97.42L83 102.08L105 106.73L83 111.38L94 113.7L94 123" stroke="#17483b" stroke-width="3" fill="none"/>
+    <rect x="58" y="123" width="72" height="37" rx="4" fill="#ffe7c2" stroke="#80400d" stroke-width="2.5"/><text x="94" y="148.06" fill="#80400d" font-size="19" text-anchor="middle" font-weight="600">100 g</text>
+    <rect x="243" y="21" width="108" height="9" rx="4" fill="#17483b" stroke="#17483b" stroke-width="1"/>
+    <path d="M297 30L297 43.4L308 46.75L286 53.45L308 60.15L286 66.85L308 73.55L286 80.25L308 86.95L286 93.65L308 100.35L286 107.05L308 113.75L286 120.45L308 127.15L286 133.85L308 140.55L286 147.25L297 150.6L297 164" stroke="#17483b" stroke-width="3" fill="none"/>
+    <rect x="261" y="164" width="72" height="37" rx="4" fill="#ffe7c2" stroke="#80400d" stroke-width="2.5"/><text x="297" y="189.06" fill="#80400d" font-size="19" text-anchor="middle" font-weight="600">100 g</text>
+    <path d="M144 91L144 123" stroke="#a3540f" stroke-width="2" fill="none"/>
+    <path d="M149 91L139 91" stroke="#a3540f" stroke-width="2" fill="none"/>
+    <path d="M149 123L139 123" stroke="#a3540f" stroke-width="2" fill="none"/>
+    <path d="M347 91L347 164" stroke="#a3540f" stroke-width="2" fill="none"/>
+    <path d="M352 91L342 91" stroke="#a3540f" stroke-width="2" fill="none"/>
+    <path d="M352 164L342 164" stroke="#a3540f" stroke-width="2" fill="none"/>
+    <text x="34" y="53" fill="#17483b" font-size="21" text-anchor="middle" font-weight="600">A</text>
+    <text x="238" y="53" fill="#17483b" font-size="21" text-anchor="middle" font-weight="600">B</text>
+  </g>
+</svg>

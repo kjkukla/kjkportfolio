@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>Two equal masses on a frictionless ramp</title>
+  <desc>Block A rests on a 20-degree incline. An ideal cord passes over a pulley to an equal mass B hanging vertically.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 184L284 90.82V184Z" stroke="#48685a" stroke-width="2.4" fill="#dce7d8"/>
+    <path d="M22 185L375 185" stroke="#48685a" stroke-width="3" fill="none"/>
+    <path d="M31 187L25 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M44 187L38 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M57 187L51 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M70 187L64 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M83 187L77 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M96 187L90 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M109 187L103 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M122 187L116 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M135 187L129 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M148 187L142 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M161 187L155 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M174 187L168 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M187 187L181 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M200 187L194 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M213 187L207 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M226 187L220 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M239 187L233 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M252 187L246 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M265 187L259 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M278 187L272 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M291 187L285 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M304 187L298 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M317 187L311 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M330 187L324 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M343 187L337 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M356 187L350 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M369 187L363 194" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M89 184A61 61 0 0 0 85.32 163.14" stroke="#48685a" stroke-width="1.9" fill="none"/>
+    <text x="118" y="177" fill="#17483b" font-size="20" text-anchor="middle">20°</text>
+    <path d="M279 97L307 76.07" stroke="#17483b" stroke-width="4" fill="none"/>
+    <circle cx="307" cy="76.07" r="16" fill="#d9e7d7" stroke="#17483b" stroke-width="3"/><circle cx="307" cy="76.07" r="11" fill="#fafbf6" stroke="#71867a" stroke-width="1.6"/><circle cx="307" cy="76.07" r="3.2" fill="#17483b" stroke="#17483b" stroke-width="1"/>
+    <path d="M150 116.18L301.53 61.03" stroke="#17483b" stroke-width="2.75" fill="none"/>
+    <path d="M323 76.07L323 117" stroke="#17483b" stroke-width="2.75" fill="none"/>
+    <g transform="translate(150 116.18) rotate(-20)"><rect x="-32" y="-22" width="64" height="44" rx="4" fill="#d3e7ed" stroke="#21596d" stroke-width="2.5"/><text x="0" y="7.24" fill="#21596d" font-size="21" text-anchor="middle" font-weight="600">A</text></g>
+    <rect x="291" y="117" width="64" height="44" rx="4" fill="#f6d7c8" stroke="#90432d" stroke-width="2.5"/><text x="323" y="146.25" fill="#90432d" font-size="21" text-anchor="middle" font-weight="600">B</text>
+    <text x="125" y="44" fill="#17483b" font-size="20" text-anchor="middle" font-weight="600">Equal masses</text>
+  </g>
+</svg>

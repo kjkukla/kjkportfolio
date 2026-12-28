@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>Two components of the string’s pull</title>
+  <desc>A string at an angle to the vertical holds a bob moving in a horizontal circle. A diagonal arrow follows the string toward its pivot. Dashed arrows point upward and inward from the bob.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="167" cy="163" rx="126" ry="29" fill="none" stroke="#71867a" stroke-width="2.1" stroke-dasharray="6 5"/>
+    <path d="M167 21L167 163" stroke="#71867a" stroke-width="1.9" stroke-dasharray="6 5" fill="none"/>
+    <path d="M119 22L215 22" stroke="#48685a" stroke-width="4" fill="none"/>
+    <path d="M167 22L293 163" stroke="#17483b" stroke-width="2.4" fill="none"/>
+    <circle cx="167" cy="22" r="7" fill="#fafbf6" stroke="#17483b" stroke-width="2.4"/><circle cx="167" cy="22" r="2" fill="#17483b" stroke="#17483b" stroke-width="2"/>
+    <path d="M167 58A36 36 0 0 0 191 49" stroke="#17483b" stroke-width="2" fill="none"/>
+    <text x="186" y="79" fill="#17483b" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">θ</text>
+    <path d="M222 163V83.55H293" stroke="#b4c5b4" stroke-width="1.9" fill="none" stroke-dasharray="4 4"/>
+    <path d="M293 163L228.24 90.53" stroke="#17483b" stroke-width="4.4" fill="none"/>
+    <path d="M222 83.55L234.74 88.26L225.25 96.74Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+    <path d="M293 163L293 91.35" stroke="#a3540f" stroke-width="3.2" stroke-dasharray="5 5" fill="none"/>
+    <path d="M293 83.55L298.3 93.55L287.7 93.55Z" stroke="#a3540f" stroke-width="0.85" fill="#a3540f"/>
+    <path d="M293 163L229.8 163" stroke="#a3540f" stroke-width="3.2" stroke-dasharray="5 5" fill="none"/>
+    <path d="M222 163L232 157.7L232 168.3Z" stroke="#a3540f" stroke-width="0.85" fill="#a3540f"/>
+    <circle cx="293" cy="163" r="11" fill="#ffcf87" stroke="#80400d" stroke-width="2.7"/>
+    <text x="270" y="58" fill="#17483b" font-size="19" text-anchor="middle" font-weight="600">Tension</text>
+    <text x="306" y="119" fill="#80400d" font-size="19" text-anchor="start">Up</text>
+    <text x="259" y="204" fill="#80400d" font-size="18" text-anchor="middle">Inward</text>
+    <circle cx="167" cy="163" r="7" fill="#fafbf6" stroke="#17483b" stroke-width="2.4"/><circle cx="167" cy="163" r="2" fill="#17483b" stroke="#17483b" stroke-width="2"/>
+    <path d="M75 183Q102 191 135 191" stroke="#17483b" stroke-width="3.2" fill="none"/>
+    <path d="M115 190L135.22 191.44" stroke="#17483b" stroke-width="3.2" fill="none"/>
+    <path d="M143 192L132.65 196.57L133.4 186Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+  </g>
+</svg>

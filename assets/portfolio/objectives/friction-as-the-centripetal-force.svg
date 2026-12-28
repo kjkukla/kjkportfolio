@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>Testing a coin at the threshold of slipping</title>
+  <desc>A coin sits at radius r on a rotating plate. Beside it, a straight line rises from the origin on a graph of period squared, T squared, against radius.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="103" cy="103" r="79" fill="#e4eadc" stroke="#17483b" stroke-width="2.6"/>
+    <circle cx="103" cy="103" r="57" fill="none" stroke="#71867a" stroke-width="2" stroke-dasharray="6 6"/>
+    <path d="M103 103L160 103" stroke="#17483b" stroke-width="2.4" fill="none"/>
+    <circle cx="103" cy="103" r="7" fill="#fafbf6" stroke="#17483b" stroke-width="2.4"/><circle cx="103" cy="103" r="2" fill="#17483b" stroke="#17483b" stroke-width="2"/>
+    <text x="128" y="92" fill="#17483b" font-size="21" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">r</text>
+    <circle cx="160" cy="103" r="13" fill="#ffcf87" stroke="#80400d" stroke-width="2.3"/>
+    <circle cx="160" cy="103" r="8" fill="#ffe7c2" stroke="#a3540f" stroke-width="1.4"/>
+    <path d="M47 111Q44 75 78 52" stroke="#17483b" stroke-width="3" fill="none"/>
+    <path d="M62 63L73.51 55.33" stroke="#17483b" stroke-width="3" fill="none"/>
+    <path d="M80 51L74.62 60.96L68.74 52.14Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+    <text x="103" y="205" fill="#17483b" font-size="18" text-anchor="middle">Spinning plate</text>
+    <path d="M201 24L201 187" stroke="#b4c5b4" stroke-width="1.5" fill="none"/>
+    <path d="M240 164L374.98 164" stroke="#48685a" stroke-width="2.2" fill="none"/>
+    <path d="M382 164L373 168.77L373 159.23Z" stroke="#48685a" stroke-width="0.85" fill="#48685a"/>
+    <path d="M240 164L240 32.02" stroke="#48685a" stroke-width="2.2" fill="none"/>
+    <path d="M240 25L244.77 34L235.23 34Z" stroke="#48685a" stroke-width="0.85" fill="#48685a"/>
+    <text x="231" y="31" fill="#17483b" font-size="23" text-anchor="end" font-family="Georgia, Times New Roman, serif" font-style="italic">T²</text>
+    <text x="375" y="189" fill="#17483b" font-size="22" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">r</text>
+    <path d="M240 164L364 40" stroke="#17483b" stroke-width="3.4" fill="none"/>
+    <circle cx="273" cy="131" r="5" fill="#ffcf87" stroke="#80400d" stroke-width="2.4"/>
+    <circle cx="306" cy="98" r="5" fill="#ffcf87" stroke="#80400d" stroke-width="2.4"/>
+    <circle cx="339" cy="65" r="5" fill="#ffcf87" stroke="#80400d" stroke-width="2.4"/>
+  </g>
+</svg>

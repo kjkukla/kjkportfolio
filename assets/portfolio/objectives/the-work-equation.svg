@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>A bowling ball meets a wall</title>
+  <desc>A bowling ball moves right. During contact with a wall, the force arrow points left and the displacement arrow points right.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 138L360 138" stroke="#48685a" stroke-width="3" fill="none"/>
+    <path d="M34 140L28 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M47 140L41 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M60 140L54 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M73 140L67 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M86 140L80 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M99 140L93 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M112 140L106 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M125 140L119 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M138 140L132 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M151 140L145 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M164 140L158 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M177 140L171 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M190 140L184 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M203 140L197 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M216 140L210 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M229 140L223 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M242 140L236 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M255 140L249 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M268 140L262 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M281 140L275 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M294 140L288 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M307 140L301 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M320 140L314 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M333 140L327 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M346 140L340 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M359 140L353 147" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <rect x="330" y="26" width="23" height="110" rx="1" fill="#d9e7d7" stroke="#48685a" stroke-width="2.5"/>
+    <path d="M332 38L352 30" stroke="#71867a" stroke-width="1.5" fill="none"/>
+    <path d="M332 52L352 44" stroke="#71867a" stroke-width="1.5" fill="none"/>
+    <path d="M332 66L352 58" stroke="#71867a" stroke-width="1.5" fill="none"/>
+    <path d="M332 80L352 72" stroke="#71867a" stroke-width="1.5" fill="none"/>
+    <path d="M332 94L352 86" stroke="#71867a" stroke-width="1.5" fill="none"/>
+    <path d="M332 108L352 100" stroke="#71867a" stroke-width="1.5" fill="none"/>
+    <path d="M332 122L352 114" stroke="#71867a" stroke-width="1.5" fill="none"/>
+    <path d="M332 136L352 128" stroke="#71867a" stroke-width="1.5" fill="none"/>
+    <circle cx="307" cy="114" r="23" fill="#17483b" stroke="#142c28" stroke-width="2.4"/><circle cx="298" cy="105" r="2.8" fill="#fafbf6" stroke="none" stroke-width="0"/><circle cx="308" cy="102" r="2.8" fill="#fafbf6" stroke="none" stroke-width="0"/><circle cx="305" cy="111" r="2.8" fill="#fafbf6" stroke="none" stroke-width="0"/>
+    <path d="M302 89L302 55" stroke="#71867a" stroke-width="1.9" stroke-dasharray="4 5" fill="none"/>
+    <path d="M302 55L155.92 55" stroke="#a3540f" stroke-width="4.3" fill="none"/>
+    <path d="M145 55L159 47.58L159 62.42Z" stroke="#a3540f" stroke-width="0.85" fill="#a3540f"/>
+    <text x="224" y="38" fill="#80400d" font-size="19" text-anchor="middle" font-weight="600">Force from wall</text>
+    <path d="M161 104L249 104" stroke="#71867a" stroke-width="2.4" stroke-dasharray="6 6" fill="none"/>
+    <path d="M184 118L263 118" stroke="#71867a" stroke-width="2.4" stroke-dasharray="6 6" fill="none"/>
+    <path d="M149 165L296.08 165" stroke="#17483b" stroke-width="4.3" fill="none"/>
+    <path d="M307 165L293 172.42L293 157.58Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+    <text x="228" y="193" fill="#17483b" font-size="19" text-anchor="middle" font-weight="600">Displacement</text>
+  </g>
+</svg>

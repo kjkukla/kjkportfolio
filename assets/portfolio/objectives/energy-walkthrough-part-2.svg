@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>Stiffness and stretch</title>
+  <desc>Three horizontal springs start at the same unloaded length. The first has stiffness k and stretch x, the second 2k and x, and the third k and 2x.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="55" y="25" fill="#48685a" font-size="18" text-anchor="middle">Stiffness</text>
+    <text x="323" y="25" fill="#80400d" font-size="18" text-anchor="middle">Stretch</text>
+    <path d="M172 34L172 198" stroke="#71867a" stroke-width="2.2" stroke-dasharray="5 5" fill="none"/>
+    <path d="M88 42L88 76" stroke="#17483b" stroke-width="4" fill="none"/>
+    <path d="M88 59L103.6 59L107.5 49L115.3 69L123.1 49L130.9 69L138.7 49L146.5 69L154.3 49L162.1 69L169.9 49L177.7 69L185.5 49L193.3 69L201.1 49L208.9 69L216.7 49L224.5 69L228.4 59L244 59" stroke="#17483b" stroke-width="2.8" fill="none"/>
+    <rect x="243" y="46" width="10" height="26" rx="2" fill="#ffcf87" stroke="#80400d" stroke-width="2.1"/>
+    <text x="48" y="66" fill="#17483b" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">k</text>
+    <text x="276" y="66" fill="#80400d" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">x</text>
+    <path d="M88 101L88 135" stroke="#17483b" stroke-width="4" fill="none"/>
+    <path d="M88 118L103.6 118L107.5 108L115.3 128L123.1 108L130.9 128L138.7 108L146.5 128L154.3 108L162.1 128L169.9 108L177.7 128L185.5 108L193.3 128L201.1 108L208.9 128L216.7 108L224.5 128L228.4 118L244 118" stroke="#17483b" stroke-width="4.6" fill="none"/>
+    <rect x="243" y="105" width="10" height="26" rx="2" fill="#ffcf87" stroke="#80400d" stroke-width="2.1"/>
+    <text x="48" y="125" fill="#17483b" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">2k</text>
+    <text x="276" y="125" fill="#80400d" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">x</text>
+    <path d="M88 160L88 194" stroke="#17483b" stroke-width="4" fill="none"/>
+    <path d="M88 177L110.8 177L116.5 167L127.9 187L139.3 167L150.7 187L162.1 167L173.5 187L184.9 167L196.3 187L207.7 167L219.1 187L230.5 167L241.9 187L253.3 167L264.7 187L276.1 167L287.5 187L293.2 177L316 177" stroke="#17483b" stroke-width="2.8" fill="none"/>
+    <rect x="315" y="164" width="10" height="26" rx="2" fill="#ffcf87" stroke="#80400d" stroke-width="2.1"/>
+    <text x="48" y="184" fill="#17483b" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">k</text>
+    <text x="348" y="184" fill="#80400d" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">2x</text>
+  </g>
+</svg>

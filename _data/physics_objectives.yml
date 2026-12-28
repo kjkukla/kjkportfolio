@@ -1,0 +1,94 @@
+welcome-to-ap-physics-1:
+  alt: "Overhead view of a car on a circular road. A dashed radius joins its path to the center. A stopwatch records one lap."
+  context: "A car takes a level turn as fast as it can without skidding."
+  question: "What could you measure in a video to estimate the grip of the tires?"
+
+motion-sensor-lab:
+  alt: "A position graph fluctuates at first, rises in a straight line from 5.60 to 7.25 seconds, then levels off."
+  context: "The sensor picks up motion during setup and during the car’s run."
+  question: "Which interval would you use to find the car’s velocity, and what sign would it have?"
+
+atwood-machine:
+  alt: "Block 3 sits on a table. Its string sags before passing over a pulley to block 2, which rests on block 1."
+  context: "Block 1 supports block 2. The string connecting blocks 2 and 3 hangs loose."
+  question: "Should you draw a tension arrow on block 2 before you remove block 1?"
+
+atwood-ramp-system:
+  alt: "Block A rests on a 20-degree incline. An ideal cord passes over a pulley to an equal mass B hanging vertically."
+  context: "Suppose A and B have equal mass. The ramp is frictionless and the string is taut."
+  question: "When you let go, which way will the blocks move, and why?"
+
+atwood-ramp-two-blocks:
+  alt: "For block A, tension points up the slope along the positive direction. For block B, tension points upward and the positive direction points down."
+  context: "The dashed arrows show the positive directions. T is the tension in the string."
+  question: "Which block gets a +T term in its force equation, and which gets −T?"
+
+dynamics-multiple-choice:
+  alt: "A leftward force pulls block 1. String A joins blocks 1 and 2. String B joins blocks 2 and 3."
+  context: "Three identical blocks accelerate together across a frictionless table."
+  question: "Which string must accelerate more blocks, and how does that affect its tension?"
+
+dynamics-exam-review:
+  alt: "Four arrows start at a block. The pull points up and right, friction left, the normal force up, and weight down. Dashed lines show the parts of the pull."
+  context: "A block speeds up to the right along a level floor."
+  question: "Which parts of the forces balance, and which give the block its acceleration?"
+
+actual-vs-apparent-weight:
+  alt: "An upward arrow marks the elevator’s motion. The rider stands on a scale that reads 400 newtons."
+  context: "The elevator is going up. The rider weighs 700 N, and the scale reads 400 N."
+  question: "Is the elevator speeding up, slowing down, or moving at a constant speed?"
+
+actual-vs-apparent-weight-part-2:
+  alt: "Inward force versus speed squared is a straight line through the origin. As speed squared increases from 4 to 16 square meters per square second, force rises from 40 to 160 newtons."
+  context: "Imagine a 50 kg rider on the Rotor. Each point represents a different speed."
+  question: "How could you use the slope of this line and the rider’s mass to find the radius?"
+
+centripetal-vs-linear-acceleration:
+  alt: "The left block slides down the straight side of a cone. The right block follows a horizontal circle at a fixed height."
+  context: "The same block follows two paths on the same smooth surface."
+  question: "In which direction is the acceleration zero for each path?"
+
+centripetal-acceleration:
+  alt: "A cart follows a dashed circle of radius r. An arrow labeled force points from the cart toward the axle. The time for a full turn is T."
+  context: "The same cart stays at the same radius as the turntable speeds up."
+  question: "If one turn takes half as long, how does the inward force change?"
+
+conical-pendulum:
+  alt: "A string at an angle to the vertical holds a bob moving in a horizontal circle. A diagonal arrow follows the string toward its pivot. Dashed arrows point upward and inward from the bob."
+  context: "The bob moves at a constant height. Keep the string length and angle fixed."
+  question: "If you double the bob’s mass, what happens to the tension and the speed?"
+
+friction-as-the-centripetal-force:
+  alt: "A coin sits at radius r on a rotating plate. Beside it, a straight line rises from the origin on a graph of period squared, T squared, against radius."
+  context: "At each radius, measure the period T just before the coin slips."
+  question: "How would more grip between the coin and the plate change the slope?"
+
+the-work-equation:
+  alt: "A bowling ball moves right. During contact with a wall, the force arrow points left and the displacement arrow points right."
+  context: "The ball is still moving to the right as the wall begins to stop it."
+  question: "What angle do the arrows make, and what sign does that give the wall’s work?"
+
+spring-force-and-hookes-law:
+  alt: "Identical 100-gram masses hang at rest from two springs. A dashed line marks the ends of the unloaded springs. Spring A stretches less than spring B."
+  context: "Both springs start at the same length. Each holds 100 g at rest."
+  question: "If the loads weigh the same, why does spring B stretch farther?"
+
+hookes-law-pivot-lab:
+  alt: "A spring supports 50 grams at the zero mark on a ruler. A graph of force against displacement starts at 0.49 newtons when displacement is zero."
+  context: "The ruler was set to zero with 50 g already hanging from the spring."
+  question: "Why does the graph start above zero, and how would you find the spring constant?"
+
+energy-walkthrough-part-1:
+  alt: "A ball starts at rest at height h. A second outline shows the same ball just before it reaches the ground, marked as zero height."
+  context: "The ball falls from rest. Ignore air resistance and use the ground as zero height."
+  question: "Which forms of energy would you compare to find the speed just before impact?"
+
+energy-walkthrough-part-2:
+  alt: "Three horizontal springs start at the same unloaded length. The first has stiffness k and stretch x, the second 2k and x, and the third k and 2x."
+  context: "Compare each change with the top spring. The dashed line marks the unloaded end."
+  question: "Which change stores more energy, doubling the stiffness or doubling the stretch?"
+
+momentum-and-impulse:
+  alt: "Before impact, a ball moves right at positive v. After it hits the wall, it moves left at negative v. The two arrows have equal length."
+  context: "The ball rebounds at the same speed. Take right as positive."
+  question: "Should the impulse from the wall be positive, negative, or zero?"

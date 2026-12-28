@@ -1,3 +1,12 @@
+{% assign lesson_key = page.permalink | remove: "/projects/" | remove: "/" %}
+{% assign visual = site.data.physics_objectives[lesson_key] %}
+{% if visual %}
+<link rel="stylesheet" href="{{ '/assets/portfolio/physics-objectives.css' | relative_url }}">
+<figure class="physics-objective">
+  <img width="400" height="216" src="{{ '/assets/portfolio/objectives/' | append: lesson_key | append: '.svg' | relative_url }}" alt="{{ visual.alt | escape }}">
+  <figcaption>{{ visual.context | escape }} <strong>{{ visual.question | escape }}</strong></figcaption>
+</figure>
+{% endif %}
 <figure id="video" class="lesson-video">
   <video controls playsinline preload="metadata" width="736" height="414"
          aria-label="{{ page.video_label | escape }}"
@@ -7,7 +16,6 @@
   </video>
   <figcaption><span>{{ page.video_caption | escape }}</span><a href="https://drive.google.com/file/d/{{ page.drive_id | escape }}/view">{{ page.drive_label | default: "Open in Google Drive" | escape }}</a></figcaption>
 </figure>
-{% assign lesson_key = page.permalink | remove: "/projects/" | remove: "/" %}
 {% assign sections = site.data.video_chapters[lesson_key] %}
 {% if sections %}
 <link rel="stylesheet" href="{{ '/assets/portfolio/video-chapters.css' | relative_url }}">

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>Two paths inside the same cone</title>
+  <desc>The left block slides down the straight side of a cone. The right block follows a horizontal circle at a fixed height.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 50L101 166L180 50" stroke="#17483b" stroke-width="3.3" fill="none"/>
+    <ellipse cx="101" cy="50" rx="79" ry="19" fill="none" stroke="#17483b" stroke-width="2.4"/>
+    <path d="M101 72L101 163" stroke="#b4c5b4" stroke-width="1.75" stroke-dasharray="5 5" fill="none"/>
+    <path d="M148 97L117.26 142.26" stroke="#a3540f" stroke-width="3.7" fill="none"/>
+    <path d="M112 150L113.48 136.5L124 143.65Z" stroke="#a3540f" stroke-width="0.85" fill="#a3540f"/>
+    <g transform="translate(142 92) rotate(-55.74)"><rect x="-10" y="-10" width="20" height="20" rx="4" fill="#ffcf87" stroke="#80400d" stroke-width="2.5"/><text x="0" y="7.24" fill="#80400d" font-size="21" text-anchor="middle" font-weight="600"></text></g>
+    <text x="101" y="197" fill="#17483b" font-size="19" text-anchor="middle" font-weight="600">Straight path</text>
+    <path d="M201 27L201 185" stroke="#b4c5b4" stroke-width="1.6" fill="none"/>
+    <g transform="translate(198 0)"><path d="M22 50L101 166L180 50" stroke="#17483b" stroke-width="3.3" fill="none"/><ellipse cx="101" cy="50" rx="79" ry="19" fill="none" stroke="#17483b" stroke-width="2.4"/>
+    <path d="M101 72L101 163" stroke="#b4c5b4" stroke-width="1.75" stroke-dasharray="5 5" fill="none"/><ellipse cx="101" cy="96.5" rx="47.3" ry="13.4" fill="none" stroke="#a3540f" stroke-width="2.9" stroke-dasharray="5 5"/>
+    <path d="M127 107Q105 113 83 109" stroke="#a3540f" stroke-width="2.9" fill="none"/>
+    <path d="M96 110L84.76 108.82" stroke="#a3540f" stroke-width="2.9" fill="none"/>
+    <path d="M77 108L87.5 103.78L86.39 114.32Z" stroke="#a3540f" stroke-width="0.85" fill="#a3540f"/><g transform="translate(142 92) rotate(-55.74)"><rect x="-10" y="-10" width="20" height="20" rx="4" fill="#ffcf87" stroke="#80400d" stroke-width="2.5"/><text x="0" y="7.24" fill="#80400d" font-size="21" text-anchor="middle" font-weight="600"></text></g><text x="101" y="197" fill="#17483b" font-size="19" text-anchor="middle" font-weight="600">Circular path</text></g>
+  </g>
+</svg>

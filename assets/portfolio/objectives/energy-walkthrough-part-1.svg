@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>A ball falling from rest</title>
+  <desc>A ball starts at rest at height h. A second outline shows the same ball just before it reaches the ground, marked as zero height.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35 176L369 176" stroke="#48685a" stroke-width="3" fill="none"/>
+    <path d="M44 178L38 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M57 178L51 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M70 178L64 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M83 178L77 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M96 178L90 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M109 178L103 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M122 178L116 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M135 178L129 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M148 178L142 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M161 178L155 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M174 178L168 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M187 178L181 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M200 178L194 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M213 178L207 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M226 178L220 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M239 178L233 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M252 178L246 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M265 178L259 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M278 178L272 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M291 178L285 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M304 178L298 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M317 178L311 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M330 178L324 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M343 178L337 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M356 178L350 185" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M76 44L188 44" stroke="#71867a" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+    <path d="M86 44L86 176" stroke="#48685a" stroke-width="2" fill="none"/>
+    <path d="M91 44L81 44" stroke="#48685a" stroke-width="2" fill="none"/>
+    <path d="M91 176L81 176" stroke="#48685a" stroke-width="2" fill="none"/>
+    <text x="67" y="116" fill="#17483b" font-size="25" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">h</text>
+    <circle cx="166" cy="44" r="17" fill="#ffcf87" stroke="#80400d" stroke-width="2.5"/>
+    <path d="M157 41Q159 36 164 35" stroke="#fafbf6" stroke-width="3.2" fill="none"/>
+    <path d="M166 74L166 121.42" stroke="#17483b" stroke-width="3.2" stroke-dasharray="6 5" fill="none"/>
+    <path d="M166 130L160.17 119L171.83 119Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+    <circle cx="166" cy="157" r="17" fill="#ffe7c2" stroke="#a3540f" stroke-width="2.4" stroke-dasharray="5 5"/>
+    <text x="203" y="51" fill="#17483b" font-size="19" text-anchor="start" font-weight="600">Released</text>
+    <text x="203" y="76" fill="#48685a" font-size="18" text-anchor="start">Speed = 0</text>
+    <text x="204" y="158" fill="#80400d" font-size="20" text-anchor="start">Speed = ?</text>
+    <text x="203" y="207" fill="#48685a" font-size="18" text-anchor="middle">Zero height</text>
+  </g>
+</svg>

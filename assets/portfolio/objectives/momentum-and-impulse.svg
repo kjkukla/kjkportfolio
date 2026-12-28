@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>A ball that reverses direction</title>
+  <desc>Before impact, a ball moves right at positive v. After it hits the wall, it moves left at negative v. The two arrows have equal length.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="350" y="25" width="22" height="166" rx="1" fill="#d9e7d7" stroke="#48685a" stroke-width="2.4"/>
+    <path d="M352 40L370 31" stroke="#71867a" stroke-width="1.55" fill="none"/>
+    <path d="M352 54L370 45" stroke="#71867a" stroke-width="1.55" fill="none"/>
+    <path d="M352 68L370 59" stroke="#71867a" stroke-width="1.55" fill="none"/>
+    <path d="M352 82L370 73" stroke="#71867a" stroke-width="1.55" fill="none"/>
+    <path d="M352 96L370 87" stroke="#71867a" stroke-width="1.55" fill="none"/>
+    <path d="M352 110L370 101" stroke="#71867a" stroke-width="1.55" fill="none"/>
+    <path d="M352 124L370 115" stroke="#71867a" stroke-width="1.55" fill="none"/>
+    <path d="M352 138L370 129" stroke="#71867a" stroke-width="1.55" fill="none"/>
+    <path d="M352 152L370 143" stroke="#71867a" stroke-width="1.55" fill="none"/>
+    <path d="M352 166L370 157" stroke="#71867a" stroke-width="1.55" fill="none"/>
+    <path d="M352 180L370 171" stroke="#71867a" stroke-width="1.55" fill="none"/>
+    <text x="31" y="70" fill="#17483b" font-size="19" text-anchor="start" font-weight="600">Before</text>
+    <text x="31" y="166" fill="#17483b" font-size="19" text-anchor="start" font-weight="600">After</text>
+    <circle cx="150" cy="64" r="21" fill="#fafbf6" stroke="#17483b" stroke-width="2.5"/>
+    <path d="M138 48q14 16 0 32M162 48q-14 16 0 32" stroke="#a3540f" stroke-width="2.2" fill="none" stroke-dasharray="3 3"/>
+    <path d="M179 64L302.86 64" stroke="#17483b" stroke-width="4" fill="none"/>
+    <path d="M313 64L300 70.89L300 57.11Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+    <text x="240" y="49" fill="#17483b" font-size="25" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">+v</text>
+    <circle cx="296" cy="159" r="21" fill="#fafbf6" stroke="#17483b" stroke-width="2.5"/>
+    <path d="M284 143q14 16 0 32M308 143q-14 16 0 32" stroke="#a3540f" stroke-width="2.2" fill="none" stroke-dasharray="3 3"/>
+    <path d="M267 159L143.14 159" stroke="#a3540f" stroke-width="4" fill="none"/>
+    <path d="M133 159L146 152.11L146 165.89Z" stroke="#a3540f" stroke-width="0.85" fill="#a3540f"/>
+    <text x="199" y="144" fill="#80400d" font-size="25" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">−v</text>
+    <path d="M27 110L326 110" stroke="#b4c5b4" stroke-width="1.6" stroke-dasharray="5 7" fill="none"/>
+  </g>
+</svg>

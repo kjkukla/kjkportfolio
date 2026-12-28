@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>A rising elevator and a scale</title>
+  <desc>An upward arrow marks the elevator’s motion. The rider stands on a scale that reads 400 newtons.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="43" y="20" width="158" height="175" rx="5" fill="#e4eadc" stroke="#17483b" stroke-width="3"/>
+    <path d="M52 187L192 187" stroke="#48685a" stroke-width="2.5" fill="none"/>
+    <path d="M122 9L122 20" stroke="#17483b" stroke-width="3.6" fill="none"/>
+    <circle cx="122" cy="48" r="12" fill="#ffe7c2" stroke="#17483b" stroke-width="2.2"/>
+    <path d="M110 46Q111 31 125 35Q135 36 134 47L126 42L119 46Z" stroke="#17483b" stroke-width="1.6" fill="#17483b"/>
+    <path d="M116 59V66H128V59" stroke="#17483b" stroke-width="1.8" fill="#ffe7c2"/>
+    <path d="M103 116L105 151L102 163H118L122 127L126 163H142L139 151L141 116Z" stroke="#17483b" stroke-width="2" fill="#17483b"/>
+    <path d="M107 68L95 108L97 119M137 68L149 108L147 119" stroke="#17483b" stroke-width="9" fill="none"/>
+    <path d="M107 68L95 108L97 119M137 68L149 108L147 119" stroke="#ffcf87" stroke-width="4.6" fill="none"/>
+    <path d="M106 66L116 63Q122 71 128 63L138 66L141 117Q122 120 103 117Z" stroke="#17483b" stroke-width="2.6" fill="#abc8b3"/>
+    <rect x="80" y="165" width="84" height="21" rx="4" fill="#ffcf87" stroke="#80400d" stroke-width="2.5"/>
+    <rect x="107" y="170" width="30" height="10" rx="2" fill="#fafbf6" stroke="#80400d" stroke-width="1.5"/>
+    <path d="M235 118L235 51.92" stroke="#17483b" stroke-width="4.6" fill="none"/>
+    <path d="M235 41L242.42 55L227.58 55Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+    <text x="254" y="85" fill="#17483b" font-size="20" text-anchor="start" font-weight="600">Rising</text>
+    <path d="M166 175L253 175" stroke="#a3540f" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+    <rect x="253" y="150" width="120" height="49" rx="6" fill="#ffe7c2" stroke="#80400d" stroke-width="2"/>
+    <text x="313" y="182" fill="#80400d" font-size="24" text-anchor="middle" font-weight="600">400 N</text>
+  </g>
+</svg>

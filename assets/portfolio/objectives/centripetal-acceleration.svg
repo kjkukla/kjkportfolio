@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>A cart on a turntable</title>
+  <desc>A cart follows a dashed circle of radius r. An arrow labeled force points from the cart toward the axle. The time for a full turn is T.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="141" cy="108" rx="95" ry="95" fill="#e4eadc" stroke="#17483b" stroke-width="2.5"/>
+    <circle cx="141" cy="108" r="73" fill="none" stroke="#71867a" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M141 108L141 181" stroke="#48685a" stroke-width="2.4" fill="none"/>
+    <text x="127" y="153" fill="#17483b" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">r</text>
+    <circle cx="141" cy="108" r="7" fill="#fafbf6" stroke="#17483b" stroke-width="2.4"/><circle cx="141" cy="108" r="2" fill="#17483b" stroke="#17483b" stroke-width="2"/>
+    <path d="M78 71A73 73 0 0 1 133 35" stroke="#17483b" stroke-width="3" fill="none"/>
+    <path d="M111 40L125.62 36.82" stroke="#17483b" stroke-width="3" fill="none"/>
+    <path d="M134 35L124.49 43.03L122.01 31.64Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+    <g transform="translate(214 108)"><rect x="-17" y="-23" width="34" height="46" rx="5" fill="#ffcf87" stroke="#80400d" stroke-width="2"/><rect x="-9" y="-13" width="18" height="26" rx="3" fill="#ffe7c2" stroke="#80400d" stroke-width="1.5"/><rect x="-20" y="-19" width="6" height="13" rx="1.5" fill="#17483b" stroke="#17483b" stroke-width="1.2"/><rect x="-20" y="6" width="6" height="13" rx="1.5" fill="#17483b" stroke="#17483b" stroke-width="1.2"/><rect x="14" y="-19" width="6" height="13" rx="1.5" fill="#17483b" stroke="#17483b" stroke-width="1.2"/><rect x="14" y="6" width="6" height="13" rx="1.5" fill="#17483b" stroke="#17483b" stroke-width="1.2"/></g>
+    <path d="M192 108L160.8 108" stroke="#17483b" stroke-width="3.6" fill="none"/>
+    <path d="M153 108L163 102.7L163 113.3Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+    <text x="162" y="85" fill="#17483b" font-size="18.5" text-anchor="middle">Force</text>
+    <path d="M182 31L258 31L258 64" stroke="#48685a" stroke-width="1.8" fill="none" stroke-dasharray="5 5"/>
+    <text x="309" y="83" fill="#17483b" font-size="19" text-anchor="middle" font-weight="600">One turn</text>
+    <text x="310" y="123" fill="#80400d" font-size="32" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">T</text>
+    <text x="309" y="152" fill="#48685a" font-size="18" text-anchor="middle">seconds</text>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>Three blocks pulled by two strings</title>
+  <desc>A leftward force pulls block 1. String A joins blocks 1 and 2. String B joins blocks 2 and 3.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 145L380 145" stroke="#48685a" stroke-width="3" fill="none"/>
+    <path d="M37 147L31 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M50 147L44 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M63 147L57 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M76 147L70 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M89 147L83 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M102 147L96 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M115 147L109 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M128 147L122 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M141 147L135 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M154 147L148 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M167 147L161 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M180 147L174 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M193 147L187 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M206 147L200 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M219 147L213 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M232 147L226 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M245 147L239 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M258 147L252 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M271 147L265 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M284 147L278 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M297 147L291 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M310 147L304 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M323 147L317 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M336 147L330 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M349 147L343 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M362 147L356 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M375 147L369 154" stroke="#71867a" stroke-width="1.65" fill="none"/>
+    <path d="M135 115L215 115" stroke="#17483b" stroke-width="3.5" fill="none"/>
+    <path d="M260 115L333 115" stroke="#17483b" stroke-width="3.5" fill="none"/>
+    <rect x="88" y="89" width="56" height="55" rx="4" fill="#d9e7d7" stroke="#17483b" stroke-width="2.5"/><text x="116" y="123.75" fill="#17483b" font-size="21" text-anchor="middle" font-weight="600">1</text>
+    <rect x="202" y="89" width="56" height="55" rx="4" fill="#d9e7d7" stroke="#17483b" stroke-width="2.5"/><text x="230" y="123.75" fill="#17483b" font-size="21" text-anchor="middle" font-weight="600">2</text>
+    <rect x="316" y="89" width="56" height="55" rx="4" fill="#d9e7d7" stroke="#17483b" stroke-width="2.5"/><text x="344" y="123.75" fill="#17483b" font-size="21" text-anchor="middle" font-weight="600">3</text>
+    <path d="M88 115L30.92 115" stroke="#a3540f" stroke-width="4.2" fill="none"/>
+    <path d="M20 115L34 107.58L34 122.42Z" stroke="#a3540f" stroke-width="0.85" fill="#a3540f"/>
+    <text x="52" y="94" fill="#80400d" font-size="20" text-anchor="middle" font-weight="600">Pull</text>
+    <text x="173" y="91" fill="#17483b" font-size="24" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">A</text>
+    <text x="287" y="91" fill="#17483b" font-size="24" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">B</text>
+    <path d="M173 97L173 108" stroke="#71867a" stroke-width="1.6" fill="none"/>
+    <path d="M287 97L287 108" stroke="#71867a" stroke-width="1.6" fill="none"/>
+    <text x="201" y="185" fill="#48685a" font-size="19" text-anchor="middle">Frictionless table</text>
+  </g>
+</svg>

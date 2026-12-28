@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>Tension and the positive directions for two blocks</title>
+  <desc>For block A, tension points up the slope along the positive direction. For block B, tension points upward and the positive direction points down.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M204 22L204 195" stroke="#b4c5b4" stroke-width="1.5" fill="none"/>
+    <path d="M22 168L181 110V168Z" stroke="#48685a" stroke-width="2" fill="#d9e7d7"/>
+    <g transform="translate(84 122.03) rotate(-20)"><rect x="-24" y="-22" width="48" height="44" rx="4" fill="#d3e7ed" stroke="#21596d" stroke-width="2.5"/><text x="0" y="7.24" fill="#21596d" font-size="21" text-anchor="middle" font-weight="600">A</text></g>
+    <path d="M106.55 113.82L169.17 91.02" stroke="#17483b" stroke-width="3.8" fill="none"/>
+    <path d="M177.97 87.82L168.87 97.9L164.52 85.95Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+    <text x="169" y="76" fill="#17483b" font-size="24" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">T</text>
+    <path d="M48 77L110.62 54.2" stroke="#a3540f" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+    <path d="M119.42 51L110.32 61.08L105.97 49.13Z" stroke="#a3540f" stroke-width="0.85" fill="#a3540f"/>
+    <text x="135" y="55" fill="#80400d" font-size="25" text-anchor="middle" font-weight="600">+</text>
+    <rect x="282" y="112" width="45" height="44" rx="4" fill="#f6d7c8" stroke="#90432d" stroke-width="2.5"/><text x="304.5" y="141.25" fill="#90432d" font-size="21" text-anchor="middle" font-weight="600">B</text>
+    <path d="M304.5 112L304.5 45.36" stroke="#17483b" stroke-width="3.8" fill="none"/>
+    <path d="M304.5 36L310.86 48L298.14 48Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+    <text x="285" y="58" fill="#17483b" font-size="24" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">T</text>
+    <path d="M355 80L355 146.64" stroke="#a3540f" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+    <path d="M355 156L348.64 144L361.36 144Z" stroke="#a3540f" stroke-width="0.85" fill="#a3540f"/>
+    <text x="355" y="68" fill="#80400d" font-size="25" text-anchor="middle" font-weight="600">+</text>
+    <text x="102" y="199" fill="#17483b" font-size="19" text-anchor="middle">On the ramp</text>
+    <text x="302" y="199" fill="#17483b" font-size="19" text-anchor="middle">Hanging</text>
+  </g>
+</svg>

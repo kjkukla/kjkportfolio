@@ -1,0 +1,31 @@
+/* Keep the visual and question next to the objective, above the video. */
+.case-objective:has(~ .physics-objective) { margin-bottom: 1.05rem; }
+.case-objective:has(~ .physics-objective):focus-visible {
+  outline: 2px solid #42654c;
+  outline-offset: .4rem;
+}
+.physics-objective {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  background: #eff2e9;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  break-inside: avoid;
+}
+.physics-objective img { display: block; width: 100%; height: auto; }
+.physics-objective figcaption {
+  padding: 1.15rem 1.25rem 1.15rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.physics-objective strong { display: block; margin-top: .6rem; font-weight: 600; }
+@media (max-width: 42rem) {
+  .physics-objective { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .physics-objective img { max-width: 25rem; margin-inline: auto; }
+  .physics-objective figcaption { border-top: 1px solid var(--line); padding: .85rem 1rem 1rem; }
+  .physics-objective strong { margin-top: .35rem; }
+}

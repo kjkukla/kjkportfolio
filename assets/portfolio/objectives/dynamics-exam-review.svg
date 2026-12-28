@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 216" width="400" height="216" role="img" aria-labelledby="title desc">
+  <title>Testing a free-body diagram against the motion</title>
+  <desc>Four arrows start at a block. The pull points up and right, friction left, the normal force up, and weight down. Dashed lines show the parts of the pull.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="170" y="74" width="52" height="49" rx="5" fill="#d9e7d7" stroke="#b4c5b4" stroke-width="1.8"/>
+    <path d="M196 55H303V98H196" stroke="#71867a" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+    <path d="M196 98L196 62.36" stroke="#17483b" stroke-width="3.5" fill="none"/>
+    <path d="M196 53L202.36 65L189.64 65Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+    <path d="M196 98L196 176.64" stroke="#17483b" stroke-width="3.5" fill="none"/>
+    <path d="M196 186L189.64 174L202.36 174Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+    <path d="M196 98L131.36 98" stroke="#17483b" stroke-width="3.5" fill="none"/>
+    <path d="M122 98L134 91.64L134 104.36Z" stroke="#17483b" stroke-width="0.85" fill="#17483b"/>
+    <path d="M196 98L294.32 58.49" stroke="#a3540f" stroke-width="4" fill="none"/>
+    <path d="M303 55L294.24 65.38L289.49 53.57Z" stroke="#a3540f" stroke-width="0.85" fill="#a3540f"/>
+    <circle cx="196" cy="98" r="4.7" fill="#ffcf87" stroke="#80400d" stroke-width="2.4"/>
+    <text x="181" y="31" fill="#17483b" font-size="19" text-anchor="middle">Normal force</text>
+    <text x="195" y="208" fill="#17483b" font-size="19" text-anchor="middle">Weight</text>
+    <text x="104" y="104" fill="#17483b" font-size="19" text-anchor="end">Friction</text>
+    <text x="313" y="56" fill="#80400d" font-size="20" text-anchor="start" font-weight="600">Pull</text>
+  </g>
+</svg>
