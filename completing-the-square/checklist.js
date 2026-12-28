@@ -179,8 +179,6 @@
   document.body.append(message);
 
   const shared = panels.find(view => view.host?.dataset.activity === (lesson ? 'predict' : 'watch'));
-  const entry = document.querySelector('.lesson-secondary');
-  const entryURL = entry?.getAttribute('href');
   const viewFor = id => panels.find(view => view.host?.dataset.activity === id);
   function draw(view) {
     const {host, panel, total, meter, rows, mark: button, next} = view;
@@ -259,10 +257,6 @@
     if (!count) help.textContent = 'Select Step 1 to make your prediction. Mark it complete to unlock Step 2.';
     else if (done) help.textContent = 'Lesson complete. You can revisit any activity below.';
     else help.textContent = 'Select Step ' + (count+1) + ' to continue. You can review any checked step.';
-    if (entry) {
-      entry.textContent = canOpen('practice') ? 'Try the Interactive Lesson' : 'Interactive practice · Step 4';
-      entry.setAttribute('href', canOpen('practice') ? entryURL + '#practice' : '#checklist');
-    }
     if (finish) {
       finish.hidden = done;
       report.hidden = !done;

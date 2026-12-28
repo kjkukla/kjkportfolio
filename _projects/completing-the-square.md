@@ -268,7 +268,7 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
   </form>
 </section>
 
-<script src="{{ page.lesson_url | relative_url }}checklist.js?v=6" defer></script>
+<script src="{{ page.lesson_url | relative_url }}checklist.js?v=7" defer></script>
 <script src="{{ page.lesson_url | relative_url }}guide.js?v=7" defer></script>
 
 <script src="{{ page.lesson_url | relative_url }}report.js?v=6" defer></script>

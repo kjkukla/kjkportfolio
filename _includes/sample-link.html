@@ -2,7 +2,9 @@
 {% if include.item.lesson_url %}
   <div class="actions lesson-actions">
     <a class="button" href="{{ sample }}">{{ include.item.sample_label }}</a>
-    <a class="button lesson-secondary" href="{{ include.item.lesson_url | relative_url }}">Try the Interactive Lesson</a>
+    {% if include.show_practice %}
+      <a class="button lesson-secondary" href="{{ include.item.lesson_url | relative_url }}">Try the Interactive Lesson</a>
+    {% endif %}
   </div>
 {% else %}
   <a class="button" href="{{ sample }}">{{ include.item.sample_label }}</a>
