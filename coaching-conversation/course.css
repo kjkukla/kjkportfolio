@@ -169,7 +169,7 @@ dialog::backdrop{background:#0a241ed1}
  .result{display:block}.result details:not([open]){display:none}
  .result details[open] summary{display:none}.score{color:#112e2a}
  .answer,.quote,.record,.score{break-inside:avoid}
- #screen:before{display:block;content:"THE COACHING CONVERSATION   /   SUPERVISOR TRAINING";font-size:10pt;font-weight:700}
+ #screen:before{display:block;content:"THE COACHING CONVERSATION   /   AI-GENERATED PROTOTYPE";font-size:10pt;font-weight:700}
  .score strong{font-size:24pt}.score .eyebrow{color:#112e2a}
  .review{break-before:page}
  .answer p+p{margin-top:.2rem}

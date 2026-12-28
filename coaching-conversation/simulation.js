@@ -34,11 +34,11 @@ function log(full=false){
  return `<div class="record">${tag('Register 4 · This week')}<table><caption>${full?'Verified coverage and return times':'Lunch schedule and return log'}</caption><thead><tr><th scope="col">Shift</th><th scope="col">${full?'Relieved':'Due back'}</th><th scope="col">Returned</th>${full?'<th scope="col">Lunch</th>':''}</tr></thead><tbody>${records.map(([day,r,a])=>`<tr><th scope="row">${day}</th><td>${full?a:'12:30'}</td><td>${r}</td>${full?'<td>30 min</td>':''}</tr>`).join('')}</tbody></table><p class="small">All times are p.m. Alex’s scheduled lunch is noon to 12:30.</p></div>`;
 }
 function intro(){
- return `<div class="welcome"><div>${tag('Supervisor training &nbsp; / &nbsp; 10–15 minutes')}${heading('The Coaching <em>Conversation</em>','Three late returns. One frustrated coworker. What would you say to Alex?')}
- <p>You’re the new supervisor at Cedar Market. Review the shift records, hear Alex’s side and agree on a plan you can check.</p>
+ return `<div class="welcome"><div>${tag('AI-generated prototype &nbsp; / &nbsp; 10–15 minutes')}${heading('The Coaching <em>Conversation</em>','Three late returns. One frustrated coworker. What would you say to Alex?')}
+ <p>You’re the new supervisor at Cedar Market, a fictional grocery store. Review the shift records, hear Alex’s side and agree on a plan you can check.</p>
  <div class="actions">${next('Start the simulation')}</div></div>
  <figure><img src="../assets/portfolio/coaching-conversation.webp" width="1672" height="941" alt="The front-end supervisor listens as Alex describes his shift in a private meeting."><figcaption>Wednesday afternoon &nbsp; · &nbsp; Cedar Market</figcaption></figure></div>
- <div class="brief"><div>${tag('Learning objective')}<p>By the end, you’ll be able to separate facts from assumptions, conduct a private coaching conversation and document who will do what by when.</p></div><div>${tag('How it works')}<p>Complete ten stages in order. Your decisions change Alex’s response. Earn a certificate by answering at least four of five questions correctly in a new situation. You can retry.</p></div></div>`;
+ <div class="brief"><div>${tag('Learning objective')}<p>By the end, you’ll be able to separate facts from assumptions, conduct a private coaching conversation and document who will do what by when.</p></div><div>${tag('How it works')}<p>Complete ten stages in order. Your decisions change Alex’s response. Earn a practice certificate by answering at least four of five questions correctly in a new situation. You can retry.</p></div></div>`;
 }
 function team(){
  return heading('Meet the team','Open all three profiles to see how the lunch schedule connects your roles.')+
@@ -73,7 +73,7 @@ function resistance(){
  const line=s.setting===0?'“Now everyone out there thinks I’m taking extra time. Are you going to set that straight?”':s.setting===2?'“Does the team think I’ve been taking extra time? Is that warning already on my record?”':s.start===2?'“I don’t want June thinking I’m taking extra time. Who was supposed to cover me?”':'“Is that what everyone thinks? I waited for relief every day.”';
  const opts=choices6();
  if(!valid(s.reply))return heading('How will you respond?','Alex looks uneasy. Choose the words you would actually use.')+`<div class="split"><div>${quote(3,'Alex',line)}<p>Earlier, you said ${opening[s.start][0]}</p></div><div>${options(opts,'reply')}</div></div>`;
- return heading('The missing half of the record','You check the relief log against the returns. Every lunch began late. Each one lasted exactly 30 minutes.')+`<div class="split"><div>${quote(s.reply===0?4:3,'Alex',opts[s.reply][1])}${callout('Your response',opts[s.reply][2],s.reply!==0)}</div><div>${log(true)}<p>${s.setting===2?'You withdraw the unsupported warning and tell Alex you will correct the record. ':s.setting===0?'You apologize for raising a private matter at the register. ':''}Your next task is to make coverage reliable.</p>${next()}</div></div>`;
+ return heading('The missing half of the record','You check the relief log against the returns. Every lunch began late. Each one lasted exactly 30 minutes.')+`<div class="split"><div>${quote(s.reply===0?4:3,'Alex',opts[s.reply][1])}${callout('Your response',opts[s.reply][2],s.reply!==0)}</div><div>${log(true)}<details class="worked-example"><summary>How can both be true on Tuesday?</summary><p><strong>June waited 12 minutes.</strong> Alex was due back at 12:30 and returned at 12:42.</p><p><strong>Alex took 30 minutes.</strong> His relief arrived at 12:12. He returned at 12:42.</p><p>The delay began before Alex left for lunch. What could you change before noon tomorrow?</p></details><p>${s.setting===2?'You withdraw the unsupported warning and tell Alex you will correct the record. ':s.setting===0?'You apologize for raising a private matter at the register. ':''}Your next task is to make coverage reliable.</p>${next()}</div></div>`;
 }
 function fields(r,kind){
  return r.map((x,i)=>`<fieldset class="decisions"><legend>${x.label}</legend>${x.options.map((a,j)=>`<label class="radio"><input type="radio" id="${kind}${i}${j?'-'+j:''}" name="${kind}${i}" data-group="${kind}" data-row="${i}" value="${j}" ${s[kind][i]===j?'checked':''}><span>${a}</span></label>`).join('')}</fieldset>`).join('');
@@ -105,7 +105,7 @@ function documentPlan(){
 function assessment(){
  const n=s.answers.length,q=test[n];
  const choices=[0,1,2].map((_,i)=>(i+s.attempt-1)%3);
- return heading('A different handoff','At the end of the shift, Sam sends a stock count to the night desk. The desk needs it by 5 p.m. to release the crew.')+`<div class="split"><div>${quote(5,'Sam · Stock associate','“I thought I sent both counts on time.”')}<div class="record">${tag('Night desk · Received')}<p>Monday &nbsp; <strong>5:14 p.m.</strong><br>Tuesday &nbsp; <strong>5:11 p.m.</strong></p></div><p class="small">Answer all five questions. Each answer is final for this attempt. Four correct answers earn a certificate. Feedback follows the last question.</p></div>
+ return heading('A different handoff','At the end of the shift, Sam sends a stock count to the night desk. The desk needs it by 5 p.m. to release the crew.')+`<div class="split"><div>${quote(5,'Sam · Stock associate','“I thought I sent both counts on time.”')}<div class="record">${tag('Night desk · Received')}<p>Monday &nbsp; <strong>5:14 p.m.</strong><br>Tuesday &nbsp; <strong>5:11 p.m.</strong></p></div><p class="small">Answer all five questions. Each answer is final for this attempt. Four correct answers earn a practice certificate. Feedback follows the last question.</p></div>
  <form id="quiz">${tag(`Question ${n+1} of 5 &nbsp; / &nbsp; Attempt ${s.attempt}`)}<fieldset><legend>${q.q}</legend>${choices.map(i=>`<label class="radio"><input type="radio" name="answer" value="${i}" required>${q.options[i]}</label>`).join('')}</fieldset><button class="primary" type="submit">${n===4?'Submit assessment':'Submit answer'} →</button></form></div>`;
 }
 function report(){
@@ -116,7 +116,7 @@ function report(){
  <details><summary>Review your decisions and note</summary>${recap(8)}</details></div>
  <div class="record"><h2>Performance report</h2><p>Your report includes the conversation, plan and feedback for each answer.</p>
  <div class="actions">${btn('Download report (.txt)','report','secondary')}${btn('Print or save as PDF','print','plain')}</div>
- ${passed?`<hr><h2>Certificate of completion</h2><p>${esc(s.date)} · Training simulation</p><label class="field" for="name">Name to display on your certificate</label><input type="text" id="name" maxlength="70" autocomplete="off" placeholder="Your name"><p class="small">The name stays on this screen and your PDF. It is never stored in your progress or sent to a server.</p>${btn('Download certificate (PDF)','certificate')}<p id="err" class="error" role="alert"></p>`:`<hr>${btn('Retry the assessment','retry')}<p class="small">Keeps your practice choices and starts a new attempt.</p>`}
+ ${passed?`<hr><h2>Certificate of completion</h2><p>${esc(s.date)} · Practice prototype</p><label class="field" for="name">Name to display on your certificate</label><input type="text" id="name" maxlength="70" autocomplete="off" placeholder="Your name"><p class="small">The name stays on this screen and your PDF. It is never stored in your progress or sent to a server.</p>${btn('Download certificate (PDF)','certificate')}<p id="err" class="error" role="alert"></p>`:`<hr>${btn('Retry the assessment','retry')}<p class="small">Keeps your practice choices and starts a new attempt.</p>`}
  </div></div>
  <div class="review"><h2>Feedback on your answers</h2>${test.map((q,i)=>`<div class="answer"><p class="eyebrow">${i+1} · ${s.answers[i]===q.best?'Correct':'Review'} &nbsp; / &nbsp; ${q.skill}</p><p>${q.q}</p><p><strong>You chose</strong> &nbsp; ${q.options[s.answers[i]]}</p>${s.answers[i]!==q.best?'<p><strong>Better choice</strong> &nbsp; '+q.options[q.best]+'</p>':''}<p>${q.why}</p></div>`).join('')}</div>
  <div class="actions">${btn('Practice from the beginning','reset','secondary')}<a href="../projects/coaching-conversation/">Read the case study</a></div>`;
@@ -148,8 +148,8 @@ function render(focus=true){
  stopAudio();
  $('#tools').innerHTML=tools();
  $('#screen').innerHTML=screens[s.stage-1]();
- $('#bottom').innerHTML=`<div><span id="save"></span> ${s.stage>1&&s.stage<10?btn('Start over','reset','plain'):''}</div><a href="../projects/coaching-conversation/">About this project</a>`;
- save();document.title='KjK · '+stages[s.stage-1]+' · The Coaching Conversation';
+ $('#bottom').innerHTML=`<div><span id="save"></span> ${s.stage>1&&s.stage<10?btn('Start over','reset','plain'):''}</div><a href="../projects/coaching-conversation/">About this AI-generated prototype</a>`;
+ save();document.title='KjK · '+stages[s.stage-1]+' · The Coaching Conversation · Prototype';
  if(focus){window.scrollTo(0,0);$('#title').focus({preventScroll:true})}
 }
 function sound(){

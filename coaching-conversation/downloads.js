@@ -6,7 +6,7 @@ function saveFile(blob,filename){
 }
 function downloadReport(){
  if(s.stage!==10)return;
- const lines=['THE COACHING CONVERSATION','Performance report   /   '+s.date,'Cedar Market · Fictional supervisor simulation','',
+ const lines=['THE COACHING CONVERSATION','Performance report   /   '+s.date,'Cedar Market · AI-generated training prototype · Fictional scenario','',
  'ASSESSMENT','Attempt '+s.attempt+'   ·   '+score()+' out of 5   ·   '+(pass()?'Passed':'Retry recommended'),'Pass mark   ·   4 of 5 correct','',
  'GUIDED PRACTICE','Outcome   ·   '+ending()[0],ending()[1],feedback(),'',
  'Evidence check   ·   '+s.misses+' incorrect selections before identifying the supported claim.',
@@ -39,7 +39,7 @@ function pdfForCanvas(canvas){
  put(img);put('\nendstream\nendobj\n');
  const cmd='q 792 0 0 612 0 0 cm /Im0 Do Q\n';
  start(5);put(`<< /Length ${cmd.length} >>\nstream\n${cmd}endstream\nendobj\n`);
- start(6);put('<< /Title (The Coaching Conversation - Certificate of completion) /Author (Kevin J. Kukla, PhD) >>\nendobj\n');
+ start(6);put('<< /Title (The Coaching Conversation - Prototype completion) /Author (AI-generated portfolio prototype) >>\nendobj\n');
  const x=size;put('xref\n0 7\n0000000000 65535 f \n');
  offsets.slice(1).forEach(v=>put(String(v).padStart(10,'0')+' 00000 n \n'));
  put(`trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n${x}\n%%EOF\n`);
@@ -68,7 +68,7 @@ async function certificate(){
  line('The Coaching Conversation',419,'36px Display, serif');
  line('Independent assessment   ·   '+mark+' of 5 correct   ·   '+when,470,'bold 15px DM, sans-serif');
  line('Kevin J. Kukla, PhD    /    Instructional Design',531,'bold 13px DM, sans-serif');
- line('Portfolio simulation   ·   Self-directed practice',553,'12px DM, sans-serif');
+ line('AI-generated prototype   ·   Self-directed practice',553,'12px DM, sans-serif');
  saveFile(pdfForCanvas(cv),'Coaching-certificate.pdf');
  $('#status').textContent='Certificate created.'
 }
