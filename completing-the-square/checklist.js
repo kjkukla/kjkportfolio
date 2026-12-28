@@ -92,6 +92,7 @@
   const overview = byId('checklist') || document.createElement('details');
   if (lesson) {
     overview.id = 'checklist';
+    overview.hidden = true;
     lesson.before(overview);
   }
   const panels = [];
@@ -146,6 +147,14 @@
       panel.querySelector('ol').id = 'sq-list';
     }
     panels.push(view);
+    // A disabled checkbox normally swallows taps. Its label offers the same
+    // explanation or navigation as the activity title beside it.
+    panel.addEventListener('click', e => {
+      const label = e.target.closest('label');
+      if (!label || !label.querySelector('input:disabled')) return;
+      e.preventDefault();
+      label.nextElementSibling.click();
+    });
     panel.addEventListener('change', e => {
       if (!host || e.target.value !== host.dataset.activity || !e.target.checked) return draw(view);
       completeHere(view);
@@ -202,30 +211,16 @@
       if (locked) {
         link.removeAttribute('href');
         link.setAttribute('aria-label', 'Step ' + (n+1) + ', ' + items[n][2] +
-          (prompt ? '. Mark Step ' + (count + 1) + ' complete to continue.' : ', locked'));
-        if (prompt) {
-          link.setAttribute('role','button');
-          link.tabIndex = 0;
-          link.removeAttribute('aria-disabled');
-          link.dataset.advance = items[n][0];
-        } else {
-          link.removeAttribute('role');
-          link.removeAttribute('tabindex');
-          link.setAttribute('aria-disabled','true');
-          delete link.dataset.advance;
-        }
+          (prompt ? '. Mark Step ' + (count+1) + ' complete to continue.' : '. Locked. Complete Step ' + (count+1) + ' first.'));
+        link.setAttribute('role','button');
+        link.tabIndex = 0;
+        link.dataset.advance = items[n][0];
       } else {
         link.setAttribute('href',items[n][3]);
         for (const attribute of ['aria-disabled','aria-label','role','tabindex','data-advance']) link.removeAttribute(attribute);
       }
     });
     if (!host) return;
-    if (!lesson) {
-      // The two video segments share a single player.
-      const accessible = canOpen(host === shared ? 'watch' : id);
-      host.hidden = !accessible;
-      host.previousElementSibling.hidden = !accessible;
-    }
     const done = i < count;
     const step = 'Step ' + (i + 1);
     const title = items[i][1];
@@ -241,6 +236,11 @@
       next.textContent = 'Continue to Step ' + (count + 1) + ' →';
       next.setAttribute('aria-label','Continue to Step ' + (count + 1) + ', ' + items[count][1]);
       next.hidden = false;
+    } else if (done && count === items.length) {
+      next.href = reportURL;
+      next.textContent = 'View report →';
+      next.setAttribute('aria-label','View completion report');
+      next.hidden = false;
     } else if (here && !allowed && (id === 'practice' || id === 'graph')) {
       next.href = items[i][3];
       next.textContent = id === 'practice' ? 'Open practice →' : 'Open graph →';
@@ -250,7 +250,7 @@
   }
   function redraw() {
     panels.forEach(draw);
-    reset.disabled = count === 0;
+    reset.disabled = reset.hidden = count === 0;
     const done = count === items.length;
     byId('sq-report-link').hidden = !done;
     const help = byId('sq-help');
@@ -259,7 +259,7 @@
     else help.textContent = 'Select Step ' + (count+1) + ' to continue. You can review any checked step.';
     if (finish) {
       finish.hidden = done;
-      report.hidden = !done;
+      if (!done) report.hidden = true;
       if (!done) {
         byId('sq-name').value = '';
         byId('sq-report-status').textContent = '';
@@ -272,6 +272,7 @@
     shared.host.dataset.activity = id;
     shared.panel.open = true;
     draw(shared);
+    if (!lesson && !shared.host.hidden) byId('sq-position').textContent = 'Step ' + (indexOf(id)+1) + ' of 9 · ' + items[indexOf(id)][1];
   }
   function confirmTicket(ready) {
     ticketReady = ready && canOpen('exit');
@@ -279,18 +280,15 @@
     if (view) draw(view);
   }
   function openChecklist(fromStart = false) {
-    document.dispatchEvent(new Event('square:overview'));
-    overview.open = true;
-    const target = (fromStart && byId('start')) || overview;
-    target.scrollIntoView({block:'start'});
-    (target === overview ? byId('sq-toggle') : target).focus({preventScroll:true});
+    const hash = fromStart ? '#start' : '#checklist';
+    if (lesson) location.href = guide + hash;
+    else if (location.hash === hash) checkAddress();
+    else location.hash = hash;
   }
   function showReport() {
     if (!report || count !== items.length) return;
-    viewFor('downloads').panel.open = true;
-    report.hidden = false;
-    report.focus({preventScroll:true});
-    report.scrollIntoView({block:'start'});
+    if (location.hash === '#completion-report') checkAddress();
+    else location.hash = '#completion-report';
   }
   function goCurrent() {
     if (current()) location.href = items[count][3];
@@ -347,7 +345,7 @@
     const button = byId('sq-confirm');
     button.hidden = !confirm;
     button.textContent = finishing ? 'Mark complete and finish' : 'Mark complete and continue to Step ' + (count + 2);
-    byId('sq-return').textContent = 'Return to ' + name;
+    byId('sq-return').textContent = from === id ? 'Return to ' + name : 'Go to ' + step;
     dialog.showModal();
     return true;
   }
@@ -377,24 +375,125 @@
   destinations.set('#exit', 'exit');
   destinations.set('#completion-report','finish');
   for (const hash of ['#guide-square','#guide-divide','#guide-boundary']) destinations.set(hash,'guide');
-  for (const hash of ['#square-pending','#square-solution','#look-for']) destinations.set(hash,'exit');
-  let active = destinations.get(location.hash);
+  for (const hash of ['#square-pending','#square-solution']) destinations.set(hash,'exit');
+  let active;
   function visit(id) { active = id; }
+
+  // The cover and case study are outside the nine-step student sequence.
+  // The Start link from either gallery opens the same first screen as the cover.
+  const intro = ['#start', '#objective', '#success-criteria'];
+  const startKey = 'kjkportfolio.square.started';
+  let started = false;
+  try { started = sessionStorage.getItem(startKey) === 'yes'; } catch {}
+  function begin() {
+    started = true;
+    try { sessionStorage.setItem(startKey,'yes'); } catch {}
+  }
+  const cover = document.querySelector('.project-lead');
+  const bar = byId('sq-bar');
+  if (!lesson) {
+    // A Start click on either gallery already counts. A pasted activity link
+    // in a fresh browser should show the cover first.
+    const source = document.referrer && new URL(document.referrer);
+    const galleries = ['../','../../'].map(path => new URL(path, location.href).pathname);
+    if (location.hash === '#start' && source.origin === location.origin && galleries.includes(source.pathname)) begin();
+    document.querySelectorAll('a[href$="#start"]').forEach(link => link.addEventListener('click',begin));
+  }
+  function showScreen(hash, id) {
+    const page = intro.indexOf(hash);
+    const study = ['#case-study','#design-rationale','#look-for'].includes(hash);
+    const list = hash === '#checklist';
+    const home = !id && !study && !list && page < 0;
+    const onIntro = page >= 0;
+    const position = byId('sq-position');
+    const nav = byId('sq-overview-link');
+    const sections = document.querySelectorAll('.sq-opening > section');
+    cover.hidden = !home;
+    bar.hidden = home;
+    byId('start').hidden = !(onIntro || list);
+    byId('case-study').hidden = !study;
+    report.hidden = id !== 'finish';
+    document.querySelector('.sq-opening').hidden = !onIntro;
+    sections.forEach((section, n) => section.hidden = n !== page);
+    byId('sq-intro-nav').hidden = !onIntro;
+    overview.hidden = !list;
+    nav.hidden = study || (onIntro && !count);
+    nav.href = list ? '#start' : '#checklist';
+    nav.textContent = list ? 'Instructions' : onIntro ? 'Resume checklist' : 'Lesson checklist';
+    // Steps 2 and 7 use the same video player.
+    const video = id === 'watch' || id === 'final';
+    if (video) select(id);
+    const view = video ? shared : id ? viewFor(id) : null;
+    for (const item of panels) {
+      if (!item.host) continue;
+      item.host.hidden = item !== view;
+      item.host.previousElementSibling.hidden = item !== view;
+      if (item === view) item.panel.open = true;
+    }
+    if (!video) document.dispatchEvent(new Event('square:overview'));
+    if (home) {
+      if (!hash) window.scrollTo(0,0);
+      return;
+    }
+    if (study) {
+      position.textContent = 'Instructional design · Case study';
+    } else if (onIntro) {
+      position.textContent = 'Before you begin · ' + (page+1) + ' of 3';
+      const back = byId('sq-intro-back');
+      const next = byId('sq-intro-next');
+      back.href = intro[page-1] || location.pathname;
+      back.textContent = page === 0 ? '← Lesson cover' : '← Back';
+      next.href = intro[page+1] || '#checklist';
+      next.textContent = ['Learning objective →','Success criteria →','Open checklist →'][page];
+    } else if (list) {
+      position.textContent = 'Lesson checklist';
+      overview.open = true;
+    } else if (id === 'finish') {
+      position.textContent = 'Lesson complete';
+    } else {
+      position.textContent = 'Step ' + (indexOf(id)+1) + ' of 9 · ' + items[indexOf(id)][1];
+    }
+    const anchor = byId(hash.slice(1));
+    const target = (hash.startsWith('#guide-') || hash === '#look-for' || hash.startsWith('#square-')) &&
+      anchor && !anchor.hidden ? anchor : bar;
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+    if (target === bar) window.scrollTo(0,0);
+    else target.scrollIntoView({block:'start'});
+  }
   function checkAddress() {
     close();
-    const id = destinations.get(location.hash);
-    if (lesson && !canOpen('practice')) {
-      location.replace(guide + (count ? '#checklist' : '#start'));
+    let hash = location.hash;
+    let id = destinations.get(hash);
+    if (lesson) {
+      if (!canOpen('practice') || (id && !canOpen(id)) || hash === '#checklist') {
+        location.replace(guide + (count ? '#checklist' : ''));
+      }
       return;
     }
-    if (id && !canOpen(id)) {
-      history.replaceState(history.state,'','#checklist');
-      openChecklist();
-      return;
+    if (hash === '#start' && count) begin();
+    if (!count && !started && (id || hash === '#checklist' || intro.includes(hash))) {
+      history.replaceState(null,'',location.pathname);
+      hash = '';
+      id = null;
     }
-    if (id) visit(id);
+    const blocked = id && !canOpen(id) ? id : null;
+    if (blocked) {
+      history.replaceState(null,'','#checklist');
+      hash = '#checklist';
+      id = null;
+    }
+    visit(id);
+    showScreen(hash,id);
+    if (blocked) ask(null,blocked,null,goCurrent);
   }
   window.addEventListener('hashchange',checkAddress);
+  // On a new page, the browser's initial anchor scroll can hide the step title.
+  if (!lesson && location.hash && !location.hash.startsWith('#guide-') && location.hash !== '#look-for') {
+    window.addEventListener('load', () => requestAnimationFrame(() => {
+      if (!bar.hidden && document.activeElement === bar) window.scrollTo(0,0);
+    }), {once:true});
+  }
   dialog.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   document.addEventListener('keydown',event => {
     const action = event.target.closest('[data-advance]');
@@ -406,14 +505,29 @@
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href], a[data-advance]');
     if (!link || event.defaultPrevented || event.button !== 0 || link.hasAttribute('download')) return;
-    const leaving = !lesson && current() === 'downloads' && link.closest('.return');
+    if (['#top','#main','#lesson','#contact'].includes(link.hash) && link.pathname === location.pathname &&
+        !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      const target = byId(link.hash.slice(1));
+      if (target) {
+        event.preventDefault();
+        target.tabIndex = -1;
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
+      }
+      return;
+    }
+    const leaving = !lesson && active === 'downloads' && current() === 'downloads' && link.closest('.return');
     const to = leaving ? 'finish' : link.dataset.advance || destinations.get(link.hash);
     if (!to) return;
-    if (canOpen(to)) { visit(to); return; }
+    if (canOpen(to)) {
+      if (!lesson && link.pathname === location.pathname && link.hash === location.hash && !event.metaKey && !event.ctrlKey) {
+        event.preventDefault();
+        checkAddress();
+      }
+      return;
+    }
     event.preventDefault();
     event.stopImmediatePropagation();
-    // Scrolling to an activity does not update the URL. Use the checklist
-    // beside the link to identify the student's actual point of departure.
     const local = link.closest('.sq-local') || link.closest('figure, section')?.nextElementSibling;
     const from = local?.dataset.activity || (lesson ? shared.host.dataset.activity : leaving ? 'downloads' : active);
     const id = current();
@@ -424,13 +538,6 @@
     };
     ask(from, to, proceed, () => returnToActivity(id));
   }, true);
-  if (lesson) {
-    document.querySelectorAll('a[href$="#checklist"]').forEach(a => a.addEventListener('click', e => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      openChecklist();
-    }));
-  }
   if (finish) {
     finish.onclick = () => {
       if (!ask('downloads','finish',showReport,() => returnToActivity('downloads'))) showReport();
@@ -446,6 +553,7 @@
   reset.addEventListener('click', () => {
     if (!window.confirm('Reset this lesson? This clears your checkmarks and completion date in this browser.')) return;
     close();
+    begin();
     count = 0;
     completedOn = '';
     ticketReady = false;

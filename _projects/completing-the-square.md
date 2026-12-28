@@ -3,26 +3,37 @@ layout: project-story
 order: 1.6
 wide: true
 card_title: "Completing the square"
-card_description: "Why can 3x² − 6x equal −3 but never −4? Watch the example, test your prediction on a graph, and try a new equation on your own."
+card_description: "When does a quadratic equation have no real solutions? Make a prediction, complete the square, and use a graph to test your reasoning."
 title: "Completing the Square"
-description: "Why can 3x² − 6x equal −3 but never −4? I pair a worked example with an interactive graph so students can see how completing the square reveals the lowest point of a parabola."
+description: "Which values of t make 3x² − 6x = t have no real solutions? Work through an example, test your prediction on an interactive graph, and try a new equation on your own."
 category: "Instructional design"
 course: "High school algebra"
 medium: "Video and interactive lesson"
-asset: "completing-the-square.webp"
-alt: "The equation 3x² − 6x = t beside a parabola with vertex (1, −3). The line t = −4 lies below it."
+asset: "completing-the-square-cover.svg"
+alt: "The equation 3x² − 6x = t beside a parabola and a horizontal line that intersect twice."
 sample_url: "/projects/completing-the-square/#start"
 sample_label: "Start the Lesson"
 lesson_url: "/completing-the-square/"
 permalink: /projects/completing-the-square/
 ---
 
-<link rel="stylesheet" href="{{ page.lesson_url | relative_url }}checklist.css?v=7">
+<link rel="stylesheet" href="{{ page.lesson_url | relative_url }}checklist.css?v=8">
 
-<div id="start" tabindex="-1">
+<noscript><p>Turn on JavaScript to start the lesson and save your checkmarks.</p></noscript>
+<div id="sq-bar" tabindex="-1" hidden>
+  <div>
+    <p id="sq-position" class="kicker"></p>
+    <h1>Completing the Square</h1>
+  </div>
+  <a id="sq-overview-link" class="text-link" href="#checklist">Lesson checklist</a>
+</div>
+<div id="start" tabindex="-1" hidden>
 {% include square-opening.html %}
 
-<noscript><p>Turn on JavaScript to follow the nine activities, save your checkmarks and download your completion report.</p></noscript>
+<nav id="sq-intro-nav" aria-label="Lesson introduction">
+  <a id="sq-intro-back" class="text-link" href="#start">Back</a>
+  <a id="sq-intro-next" class="button" href="#objective">Learning objective →</a>
+</nav>
 <details class="square-check" id="checklist" open>
     <summary>Lesson Checklist</summary>
     <p>Start with Step 1. Mark each activity complete to unlock the next one.</p>
@@ -69,7 +80,7 @@ permalink: /projects/completing-the-square/
 </details>
 </div>
 
-<section class="sq-prediction" aria-labelledby="prediction-heading">
+<section hidden class="sq-prediction" aria-labelledby="prediction-heading">
   <div class="square-prompt" id="prediction" tabindex="-1" role="group" aria-labelledby="prediction-heading">
     <div>
       <h3 class="kicker" id="prediction-heading">Make a Prediction</h3>
@@ -82,7 +93,7 @@ permalink: /projects/completing-the-square/
     <p class="square-reason">Write down your choice and one reason for it. Then mark your prediction complete.</p>
   </div>
 </section>
-<div class="sq-local" data-activity="predict"></div>
+<div hidden class="sq-local" data-activity="predict"></div>
 
 <figure id="video" hidden class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
   <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
@@ -116,9 +127,9 @@ permalink: /projects/completing-the-square/
     <p id="chapter-lock">Mark the exit ticket complete in Step 6 to unlock the final minute.</p>
   </details>
 </figure>
-<div class="sq-local" data-activity="watch"></div>
+<div hidden class="sq-local" data-activity="watch"></div>
 
-<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+<section hidden id="case-study" class="case-rationale" aria-labelledby="design-rationale" markdown="1">
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 
 ### What makes −3 different from −4?
@@ -137,6 +148,12 @@ I use the graph as a **formative assessment**. Students predict how many times a
 
 I gradually remove the **scaffolding** as students practice. At four minutes, I pause before showing my solution to the exit ticket. Students try a new equation and commit to all three answers before they see feedback. To check for **transfer of learning**, I change the sign of the middle term in the follow-up problem. Can students still find the boundary?
 
+  <h3 class="kicker">Exit Ticket</h3>
+  <p>Students complete the square for <span class="square-math"><i>x</i>² − 4<i>x</i> = <i>k</i></span>, find the values of <i>k</i> that give no real solutions, and explain what happens at the boundary. They can respond online, on paper, or in a fillable PDF.</p>
+  <h3 id="look-for" class="kicker">What I’d Look For</h3>
+  <p>I’d check whether the student adds the same amount to both sides and explains how they chose it. I’d also look for a substitution in the original equation that shows whether the boundary belongs in the inequality.</p>
+  <p>If the graph and the inequality disagree, I’d ask the student to draw a horizontal line through the vertex. How many times does it meet the curve? Which step in the calculation tells the same story?</p>
+  <div class="actions"><a class="button" href="#start">Start the Lesson</a></div>
 </section>
 
 <section id="guide" hidden class="square-guide" aria-labelledby="guide-heading" tabindex="-1">
@@ -174,21 +191,21 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
     <p><strong>A) −4</strong> is the only choice below −3. It would make the square equal −⅓. At <i>t</i> = −3, the square equals zero and <i>x</i> = 1 works. That’s why the inequality is strict.</p>
   </div>
 </section>
-<div class="sq-local" data-activity="guide"></div>
+<div hidden class="sq-local" data-activity="guide"></div>
 
 <section id="practice" hidden class="square-practice" aria-labelledby="practice-heading">
   <h2 id="practice-heading" class="kicker">Interactive Practice</h2>
   <p>Try the six questions without looking at the worked example. After each answer, read the feedback. If a step still puzzles you, select <strong>Show explanation</strong> before moving on.</p>
   <a class="text-link" href="{{ page.lesson_url | relative_url }}#practice">Start the practice questions →</a>
 </section>
-<div class="sq-local" data-activity="practice"></div>
+<div hidden class="sq-local" data-activity="practice"></div>
 
 <section id="graph" hidden class="square-practice" aria-labelledby="graph-heading">
   <h2 id="graph-heading" class="kicker">Interactive Graph</h2>
   <p>Predict how many times the line <span class="square-math"><i>y</i> = <i>t</i></span> will meet the parabola at −4, −3, and −1. Move the line to check each prediction. How does the lowest point of the curve explain the change?</p>
   <a class="text-link" href="{{ page.lesson_url | relative_url }}#graph">Explore the graph →</a>
 </section>
-<div class="sq-local" data-activity="graph"></div>
+<div hidden class="sq-local" data-activity="graph"></div>
 
 <section id="exit" hidden class="case-ticket square-ticket" aria-labelledby="exit-heading" tabindex="-1">
   <h2 id="exit-heading" class="kicker">Exit Ticket</h2>
@@ -198,9 +215,6 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
     <a class="button" href="{{ page.lesson_url | relative_url }}#exit-ticket">Take the exit ticket</a>
     <a class="text-link" download href="{{ page.lesson_url | relative_url }}Completing-the-Square-Questions.pdf">Download questions (PDF)</a>
   </div>
-  <h3 id="look-for" class="kicker">What I’d Look For</h3>
-  <p>I’d check whether the student adds the same amount to both sides and explains how they chose it. I’d also look for a substitution in the original equation that shows whether the boundary belongs in the inequality.</p>
-  <p>If the graph and the inequality disagree, I’d ask the student to draw a horizontal line through the vertex. How many times does it meet the curve? Which step in the calculation tells the same story?</p>
   <div id="square-pending">
     <p>Online, select <strong>See results</strong> after answering all three questions. If you worked on paper or in the PDF, confirm below. You can mark Step 6 complete regardless of your score.</p>
     <noscript><p>After you finish, <a href="{{ page.lesson_url | relative_url }}Completing-the-Square-Exit-Ticket.pdf#page=2">review the worked answers on page two</a>.</p></noscript>
@@ -213,7 +227,7 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
     <a id="square-review" class="button" href="#review-video">Watch the final minute</a>
   </div>
 </section>
-<div class="sq-local" data-activity="exit"></div>
+<div hidden class="sq-local" data-activity="exit"></div>
 
 <section id="guided-review" hidden class="square-practice" aria-labelledby="guided-review-heading" tabindex="-1">
   <h2 class="kicker" id="guided-review-heading">Review the Guided Practice</h2>
@@ -224,11 +238,11 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
     <li><a href="#guide-boundary">Steps 5–6</a> · What happens when the square equals zero?</li>
   </ul>
   <div class="actions">
-    <a class="text-link" href="#guide">Revisit all six steps ↑</a>
-    <a class="text-link" href="#resources">Go to downloads ↓</a>
+    <a class="text-link" href="#guide">Revisit all six steps</a>
+    <a class="text-link" href="#resources">Go to downloads →</a>
   </div>
 </section>
-<div class="sq-local" data-activity="review"></div>
+<div hidden class="sq-local" data-activity="review"></div>
 
 <section id="resources" hidden class="square-resources" aria-labelledby="resources-heading" tabindex="-1">
   <h2 class="kicker" id="resources-heading">Resources</h2>
@@ -252,7 +266,7 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
   <button class="button" type="button" id="sq-finish" hidden>Finish lesson</button>
 
 </section>
-<div class="sq-local" data-activity="downloads"></div>
+<div hidden class="sq-local" data-activity="downloads"></div>
 
 <section class="sq-report" id="completion-report" hidden tabindex="-1" aria-labelledby="sq-report-title">
   <p class="kicker">9 of 9 activities complete</p>
@@ -268,7 +282,7 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
   </form>
 </section>
 
-<script src="{{ page.lesson_url | relative_url }}checklist.js?v=7" defer></script>
-<script src="{{ page.lesson_url | relative_url }}guide.js?v=7" defer></script>
+<script src="{{ page.lesson_url | relative_url }}checklist.js?v=8" defer></script>
+<script src="{{ page.lesson_url | relative_url }}guide.js?v=8" defer></script>
 
 <script src="{{ page.lesson_url | relative_url }}report.js?v=6" defer></script>

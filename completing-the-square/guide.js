@@ -74,7 +74,7 @@
     if (startingReview) return;
     if (film.currentTime < boundary) {
       stop.hidden = true;
-      if (film.currentTime < boundary - 0.5) {
+      if (film.currentTime < boundary - 0.5 && !byId('video').hidden) {
         reviewing = false;
         videoActivity('watch');
       }
@@ -92,7 +92,7 @@
     stop.hidden = false;
   }
   film.addEventListener('play', () => {
-    if (!list.canOpen('watch')) { film.pause(); return; }
+    if (byId('video').hidden || !list.canOpen('watch')) { film.pause(); return; }
     if (!reviewing && !startingReview) list.visit('watch');
   });
   ['timeupdate', 'seeking', 'play'].forEach(name => film.addEventListener(name, checkTime));
@@ -121,7 +121,7 @@
     if (film.readyState) positionFilm();
     else film.addEventListener('loadedmetadata', positionFilm, {once: true});
     film.focus({preventScroll: true});
-    byId('video').scrollIntoView({block: 'start'});
+    window.scrollTo(0,0);
     film.play().catch(() => {
       stop.textContent = 'Select Play to watch the final minute.';
       stop.hidden = false;
@@ -166,7 +166,7 @@
     stop.hidden = true;
     film.currentTime = time;
     film.focus({preventScroll: true});
-    byId('video').scrollIntoView({block: 'start'});
+    window.scrollTo(0,0);
     film.play().catch(error => {
       if (error.name === 'AbortError') return;
       stop.textContent = 'Select Play to start this chapter.';
@@ -176,19 +176,6 @@
   function followLink() {
     if (location.hash === '#review-video') {
       playReview();
-    } else if (location.hash === '#start' || location.hash === '#checklist') {
-      film.pause();
-      const fromStart = location.hash === '#start';
-      if (fromStart) window.squareChecklist?.visit(null);
-      if (window.squareChecklist) window.squareChecklist.open(fromStart);
-      else {
-        byId('checklist').open = true;
-        byId(fromStart ? 'start' : 'checklist').scrollIntoView({block: 'start'});
-      }
-    } else if (location.hash === '#prediction') {
-      film.pause();
-      byId('prediction').focus({preventScroll: true});
-      byId('prediction').scrollIntoView({block: 'start'});
     } else if (location.hash === '#video') {
       // The checklist points directly to the player. Students start it themselves.
       film.pause();
@@ -196,19 +183,11 @@
       videoActivity('watch');
       if (film.currentTime >= boundary) film.currentTime = 0;
       film.focus({preventScroll: true});
-      byId('video').scrollIntoView({block: 'start'});
+      window.scrollTo(0,0);
     } else if (location.hash) {
       film.pause();
     }
   }
-  // The local Continue links change as students check off each activity.
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href$="#video"], a[href="#review-video"], a[href$="#start"], a[href="#prediction"], a[href="#checklist"]');
-    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    followLink();
-  });
   film.addEventListener('ended', () => {
     if (!reviewing || !complete) return;
     reviewing = false;

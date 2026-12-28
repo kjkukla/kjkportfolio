@@ -127,8 +127,6 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 /* Projects with both a video and an interactive lesson. */
 .lesson-actions { gap: .75rem; }
 .lesson-actions .button { margin-top: 0; text-align: center; }
-.lesson-actions .lesson-secondary { background: transparent; color: var(--green); }
-.lesson-actions .lesson-secondary:hover { background: var(--paper); }
 .lesson-case-link { margin-top: .65rem; font-weight: 400; }
 @media (max-width: 30rem) {
   .lesson-actions .button { width: 100%; }
