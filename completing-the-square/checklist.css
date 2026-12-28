@@ -193,6 +193,71 @@ body > .sq-opening { width: calc(100% - 2.4rem); max-width: 46rem; margin: 1.8re
 body > #checklist, #activity-checklist { max-width: 46rem; margin-inline: auto; }
 body > #checklist { width: calc(100% - 2.4rem); margin-top: 1.8rem; }
 #activity-checklist { margin-top: 0; }
+
+/* A single reminder for the activity the student is leaving. */
+html:has(#sq-prompt[open]) { overflow: hidden; }
+#sq-prompt {
+  width: min(28rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1.2rem, 5vw, 1.8rem);
+  border: 0;
+  border-radius: .85rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.48 var(--sans);
+  box-shadow: 0 1rem 4rem #09211c45;
+  overscroll-behavior: contain;
+}
+#sq-prompt::backdrop { background: rgb(5 25 22 / .60); }
+#sq-prompt-activity {
+  color: #42654c;
+  font: 650 .77rem/1.45 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .075em;
+}
+#sq-prompt-title {
+  margin: .5rem 0 .75rem;
+  font: 400 clamp(2rem, 7.5vw, 2.45rem)/1.09 var(--serif);
+  letter-spacing: -.015em;
+  text-wrap: balance;
+  outline: 0;
+}
+#sq-prompt-note { margin-bottom: 1.15rem; }
+#sq-prompt button {
+  display: block;
+  width: 100%;
+  min-height: 2.85rem;
+  background: none;
+  color: var(--green);
+  border: 1px solid #819680;
+  border-radius: .4rem;
+  padding: .65rem .75rem;
+  font: 600 .94rem/1.38 var(--sans);
+  cursor: pointer;
+  text-wrap: balance;
+}
+#sq-prompt button + button { margin-top: .55rem; }
+#sq-prompt button:hover { background: var(--soft); }
+#sq-prompt #sq-confirm { color: var(--paper); background: var(--green); border-color: var(--green); }
+#sq-prompt #sq-confirm:hover { background: #274e43; }
+#sq-prompt #sq-skip {
+  border: 0;
+  margin: .35rem 0 -.55rem;
+  font-weight: 500;
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#sq-finish { margin-top: 1.2rem; cursor: pointer; }
+#sq-finish[hidden], #sq-finished[hidden] { display: none; }
+#sq-finished { margin-top: 1.2rem; font-weight: 600; }
+#sq-prompt button:focus-visible, #sq-finish:focus-visible, #sq-finished:focus-visible {
+  outline: 3px solid #bb571f;
+  outline-offset: 2px;
+}
 @media screen and (max-width: 34rem) {
   .sq-panel summary { font-size: .92rem; padding-inline: .82rem; gap: .4rem; }
   .sq-total, .sq-meta { font-size: .78rem; }
@@ -215,5 +280,5 @@ body > #checklist { width: calc(100% - 2.4rem); margin-top: 1.8rem; }
   .sq-step .sq-mark, .sq-step .sq-continue { font-size: .79rem; }
 }
 @media print {
-  .sq-local, body > #checklist, .sq-meta { display: none !important; }
+  .sq-local, body > #checklist, .sq-meta, #sq-prompt, #sq-finish, #sq-finished { display: none !important; }
 }

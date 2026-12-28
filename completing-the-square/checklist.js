@@ -24,6 +24,8 @@
   }
   const panels = [];
   let saved = new Set();
+  const finish = byId('sq-finish');
+  const result = byId('sq-finished');
 
   function makeChecklist(host, prefix) {
     const local = !!host;
@@ -137,6 +139,7 @@
     if (!saved.size) help.textContent = 'Select Step 1 to make your prediction.';
     else if (saved.size === items.length) help.textContent = 'Lesson complete. You can revisit any activity below.';
     else help.textContent = 'Select the highlighted step to continue where you left off.';
+    if (result && !result.hidden) showResult();
   }
   function storageWarning() {
     byId('sq-save').textContent = 'Checkmarks last until you leave this page.';
@@ -163,6 +166,10 @@
   }
   reset.addEventListener('click', () => {
     saved.clear();
+    if (finish) {
+      result.hidden = true;
+      finish.hidden = false;
+    }
     save();
     document.dispatchEvent(new Event('square:reset'));
     byId('sq-toggle').focus({preventScroll: true});
@@ -193,6 +200,147 @@
     shared.panel.open = true;
     draw(shared);
   }
+
+  // Prompt only at a forward transition. The checklist and the exit ticket
+  // have separate state, so a checkmark never grants access to the answer key.
+  const reminders = {
+    predict: ['your prediction', 'Check that you’ve written down your prediction and one reason for it.'],
+    watch: ['the video', 'Watch the example up to the pause at 4:00 before checking it off.'],
+    guide: ['guided practice', 'Make sure you’ve worked through all six steps and checked your prediction.'],
+    practice: ['interactive practice', 'Check that you’ve answered all six questions and read the feedback.'],
+    graph: ['the graph', 'Check that you’ve compared the number of intersections at −4, −3, and −1.'],
+    exit: ['the exit ticket', 'Check that you’ve answered all three questions on your own.'],
+    final: ['the final minute', 'Compare your work with the solution in the final minute before checking it off.'],
+    review: ['the guided review', 'Make sure you’ve tried a difficult step again and explained why it works.'],
+    downloads: ['the downloads', 'Make sure you’ve saved the lesson notes and the exit ticket.']
+  };
+  const dialog = document.createElement('dialog');
+  dialog.id = 'sq-prompt';
+  dialog.setAttribute('aria-labelledby', 'sq-prompt-title');
+  dialog.setAttribute('aria-describedby', 'sq-prompt-note');
+  dialog.innerHTML = `
+    <p id="sq-prompt-activity"></p>
+    <h2 id="sq-prompt-title" tabindex="-1" autofocus></h2>
+    <p id="sq-prompt-note"></p>
+    <button id="sq-confirm" type="button"></button>
+    <button id="sq-return" type="button"></button>
+    <button id="sq-skip" type="button"></button>`;
+  document.body.append(dialog);
+  let pending = null;
+  const stepIndex = id => items.findIndex(item => item[0] === id);
+  function ask(from, to, proceed, onReturn) {
+    const current = stepIndex(from);
+    const finishing = to === 'finish';
+    const next = finishing ? items.length : stepIndex(to);
+    if (current < 0 || next <= current || saved.has(from)) return false;
+    if (pending) return true;
+    document.dispatchEvent(new Event('square:prompt'));
+    pending = {from, proceed, onReturn};
+    const [name, note] = reminders[from];
+    byId('sq-prompt-activity').textContent = items[current][2];
+    byId('sq-prompt-title').textContent = 'Have you completed Step ' + (current + 1) + '?';
+    byId('sq-prompt-note').textContent = note;
+    byId('sq-confirm').textContent = finishing
+      ? 'Mark complete and finish' : 'Mark complete and continue to Step ' + (next + 1);
+    byId('sq-return').textContent = 'Return to ' + name;
+    byId('sq-skip').textContent = finishing
+      ? 'Finish without marking complete' : 'Continue without marking complete';
+    dialog.showModal();
+    return true;
+  }
+  const viewFor = id => panels.find(view => view.host?.dataset.activity === id);
+  function returnToActivity(id) {
+    const target = lesson || viewFor(id)?.host.previousElementSibling;
+    if (!target) return;
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+    target.focus({preventScroll: true});
+    target.scrollIntoView({block: 'start'});
+  }
+  function resolve(choice) {
+    if (!pending) return;
+    const {from, proceed, onReturn} = pending;
+    pending = null;
+    dialog.close();
+    if (choice === 'return' || choice === 'cancel') {
+      if (choice === 'return') onReturn?.();
+      return;
+    }
+    if (choice === 'mark') {
+      const view = viewFor(from);
+      if (view) view.panel.open = true;
+      update(from, true);
+    }
+    proceed();
+  }
+  byId('sq-confirm').onclick = () => resolve('mark');
+  byId('sq-return').onclick = () => resolve('return');
+  byId('sq-skip').onclick = () => resolve('skip');
+  dialog.oncancel = event => { event.preventDefault(); resolve('cancel'); };
+  window.addEventListener('pagehide', () => { pending = null; dialog.close(); });
+
+  // Links in each copy of the checklist belong to the activity above it.
+  // The opening list has no previous activity on a fresh visit.
+  const destinations = new Map(items.map(([id, , , url]) => [new URL(url, location.href).hash, id]));
+  destinations.set('#exit', 'exit');
+  let active = destinations.get(location.hash);
+  function visit(id) { active = id; }
+  window.addEventListener('hashchange', () => {
+    if (pending) resolve('cancel');
+    if (destinations.has(location.hash)) visit(destinations.get(location.hash));
+  });
+  function origin(link) {
+    const host = link.closest('.sq-local');
+    if (host) return host.dataset.activity;
+    if (lesson) return link.closest('#checklist') && !active ? null : shared.host.dataset.activity;
+    if (link.closest('#video')) return shared.host.dataset.activity;
+    if (link.closest('#exit')) return 'exit';
+    if (link.closest('#guided-review')) return 'review';
+    return active;
+  }
+  let resuming = null;
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || link === resuming || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        link.hasAttribute('download') || link.target === '_blank') return;
+    const from = origin(link);
+    const leaving = from === 'downloads' && link.closest('.return') && result?.hidden;
+    const to = leaving ? 'finish' : destinations.get(link.hash);
+    if (!to) return;
+    const proceed = () => {
+      visit(to);
+      // Keep the original fragment, player and cross-page navigation behavior.
+      resuming = link;
+      try { link.click(); } finally { resuming = null; }
+    };
+    const onReturn = () => {
+      if (link.closest('.sq-list, .study-links, #practice, #graph') || leaving) returnToActivity(from);
+    };
+    if (ask(from, to, proceed, onReturn)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    } else visit(to);
+  }, true);
+
+  function showResult() {
+    finish.hidden = true;
+    result.hidden = false;
+    result.textContent = saved.size === items.length
+      ? 'Lesson complete. You’ve checked off all nine activities.'
+      : saved.size + ' of 9 complete. You can revisit any unchecked activity below.';
+  }
+  if (finish) {
+    finish.hidden = false;
+    const finishLesson = () => {
+      showResult();
+      viewFor('downloads').panel.open = true;
+      result.focus();
+    };
+    finish.onclick = () => {
+      if (!ask('downloads', 'finish', finishLesson, () => returnToActivity('downloads'))) finishLesson();
+    };
+    byId('resources').addEventListener('click', () => visit('downloads'));
+  }
   restore();
-  window.squareChecklist = {select, open: openChecklist};
+  window.squareChecklist = {select, open: openChecklist, ask, visit, get active() { return active; }};
 })();

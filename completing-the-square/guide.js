@@ -7,6 +7,7 @@
   const ticketKey = 'kjkportfolio.square.ticket.v1';
   const film = byId('review-video');
   document.addEventListener('square:overview', () => film.pause());
+  document.addEventListener('square:prompt', () => film.pause());
   const timing = byId('square-timing');
   const opening = 'The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.';
   function videoActivity(name) {
@@ -82,6 +83,16 @@
     if (stop.innerHTML !== message) stop.innerHTML = message;
     stop.hidden = false;
   }
+  // A student can scroll straight from the prediction to the native player.
+  film.addEventListener('play', () => {
+    if (reviewing || startingReview) return;
+    const list = window.squareChecklist;
+    if (list?.active === 'predict' && list.ask('predict', 'watch', () => {
+      list.visit('watch');
+      film.play().catch(() => { /* Native controls remain available. */ });
+    }, () => byId('prediction').focus())) return;
+    list?.visit('watch');
+  });
   ['timeupdate', 'seeking', 'play'].forEach(name => film.addEventListener(name, checkTime));
 
   function playReview() {
@@ -89,6 +100,7 @@
       film.pause();
       // Keep the browser's initial fragment scroll on the reminder, even from the PDF.
       history.replaceState(history.state, '', '#exit');
+      window.squareChecklist?.visit('exit');
       byId('square-reminder').hidden = false;
       byId('exit').focus({preventScroll: true});
       byId('exit').scrollIntoView({block: 'start'});
@@ -96,6 +108,7 @@
     }
     stop.hidden = true;
     reviewing = true;
+    window.squareChecklist?.visit('final');
     videoActivity('final');
     startingReview = true;
     function positionFilm() {
@@ -118,6 +131,7 @@
     } else if (location.hash === '#start' || location.hash === '#checklist') {
       film.pause();
       const fromStart = location.hash === '#start';
+      if (fromStart) window.squareChecklist?.visit(null);
       if (window.squareChecklist) window.squareChecklist.open(fromStart);
       else {
         byId('checklist').open = true;

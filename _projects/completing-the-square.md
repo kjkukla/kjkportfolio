@@ -17,7 +17,7 @@ lesson_url: "/completing-the-square/"
 permalink: /projects/completing-the-square/
 ---
 
-<link rel="stylesheet" href="{{ page.lesson_url | relative_url }}checklist.css?v=4">
+<link rel="stylesheet" href="{{ page.lesson_url | relative_url }}checklist.css?v=5">
 
 <div id="start" tabindex="-1">
 {% include square-opening.html %}
@@ -230,8 +230,10 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
       <small>Fillable PDF · 2 pages</small>
     </div>
   </div>
+  <button class="button" type="button" id="sq-finish" hidden>Finish lesson</button>
+  <p id="sq-finished" role="status" tabindex="-1" hidden></p>
 </section>
 <div class="sq-local" data-activity="downloads"></div>
 
-<script src="{{ page.lesson_url | relative_url }}checklist.js?v=4" defer></script>
-<script src="{{ page.lesson_url | relative_url }}guide.js?v=3" defer></script>
+<script src="{{ page.lesson_url | relative_url }}checklist.js?v=5" defer></script>
+<script src="{{ page.lesson_url | relative_url }}guide.js?v=5" defer></script>

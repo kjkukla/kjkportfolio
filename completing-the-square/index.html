@@ -412,7 +412,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
  details{break-inside:avoid}
 }
 </style>
-<link rel="stylesheet" href="checklist.css?v=4">
+<link rel="stylesheet" href="checklist.css?v=5">
 </head>
 <body id="top">
 <a class="skip" href="#lesson">Skip to lesson</a>
@@ -479,7 +479,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
   </section>
 </main>
 <footer class="footer"><div class="frame foot"><a href="https://kjkukla.github.io/kjkportfolio/#work">Kevin J. Kukla, PhD · Portfolio</a><a href="../projects/completing-the-square/#case-study">Case study</a><a href="#top">Back to top ↑</a></div></footer>
-<script src="checklist.js?v=4"></script>
+<script src="checklist.js?v=5"></script>
 <script>(() => {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -672,19 +672,33 @@ function setClock(){
 function pause(){
  if(playing){clearInterval(anim);playing=false;label();}
 }
-function seek(value,focus=false){
+// Each checklist activity may include several screens. Ask once when leaving
+// the activity, never between its questions or on initial entry from a link.
+const activityOf=i=>i===0?'predict':i<7?'practice':i<9?'graph':'exit';
+function seek(value,focus=false,check=false){
  // Scrubbing and autoplay cannot skip an unanswered exit question.
  if(!submitted && value>=times[4]){
    const missing=exitSteps.find(i=>!answers.has(i));
    if(missing!==undefined)value=Math.min(value,scenes[missing].start);
    else if(value>=300)value=scenes[11].start;
  }
- elapsed=Math.max(0,Math.min(300,value));
+ value=Math.max(0,Math.min(300,value));
+ const destination=value>=300?scenes.length:scenes.findLastIndex(s=>s.start<=value);
+ const resume=playing;
+ if(check && window.squareChecklist?.ask(activityOf(index),activityOf(destination),()=>{
+   seek(value,focus);
+   if(resume && value<300)play();
+ })){
+   setClock();
+   return;
+ }
+ elapsed=value;
  setClock();
- index=elapsed>=300?scenes.length:scenes.findLastIndex(s=>s.start<=elapsed);
+ index=destination;
  if(index===7)t=graphAt(elapsed);
  // The nine lesson activities are separate from the twelve screens in this exercise.
- window.squareChecklist?.select(index===0?'predict':index<7?'practice':index<9?'graph':'exit');
+ window.squareChecklist?.select(activityOf(index));
+ if(check || focus || elapsed>0)window.squareChecklist?.visit(activityOf(index));
  show(revealAt(index,elapsed));
  label();
  if(focus){
@@ -698,9 +712,9 @@ function revealAt(i,time){
 function graphAt(time){return time<203?-4:time<211?-3:-1;}
 function tick(){
  const sec=Math.min(300,(performance.now()-at)/1000);
- if(!submitted && sec>=times[4]){pause();seek(times[4]);return;}
- if(sec===300){pause();seek(300);return;}
- if(sec>=(scenes[index+1]?.start||300)){seek(sec);return;}
+ if(!submitted && sec>=times[4]){pause();seek(times[4],false,true);return;}
+ if(sec===300){pause();seek(300,false,true);return;}
+ if(sec>=(scenes[index+1]?.start||300)){seek(sec,false,true);return;}
  elapsed=sec;setClock();
  if(!shown&&revealAt(index,elapsed))show(true);
  if(index===7&&t!==graphAt(elapsed))move(graphAt(elapsed));
@@ -714,7 +728,7 @@ function play(){
  playing=true;label();at=performance.now()-1000*elapsed;
  anim=setInterval(tick,200);
 }
-function jump(i,focus=true){pause();seek(scenes[i]?.start??300,focus);}
+function jump(i,focus=true,check=true){pause();seek(scenes[i]?.start??300,focus,check);}
 function restart(){pause();setTicketSubmitted(false);first.clear();answers.clear();t=-4;seek(0);}
 $('steps').innerHTML=phases.map((name,i)=>'<button type="button" data-phase="'+i+'" aria-label="'+name+', '+clock(times[i])+'"><span class="num">0'+(i+1)+'</span><span class="full">'+name+'</span><span class="short">'+shortNames[i]+'</span></button>').join('');
 $('steps').addEventListener('click',e=>{
@@ -753,7 +767,14 @@ $('next').onclick=()=>{
 };
 $('reset').onclick=()=>{restart();$('lesson').scrollIntoView({block:'start'});};
 $('play').onclick=play;
-$('progress').addEventListener('input',e=>{pause();seek(Number(e.target.value));});
+$('progress').addEventListener('input',e=>{
+ pause();
+ const preview=clock(Number(e.target.value));
+ $('time').textContent=preview+' / 5:00';
+ $('progress').setAttribute('aria-valuetext',preview+' of 5:00');
+});
+$('progress').addEventListener('change',e=>seek(Number(e.target.value),false,true));
+$('interactive').addEventListener('click',()=>window.squareChecklist?.visit(activityOf(index)));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 document.querySelector('a[href="#review"]').addEventListener('click',pause);
 $('print').onclick=()=>{pause();window.print();};
@@ -765,11 +786,11 @@ function openSection(){
  if(location.hash==='#checklist'){
    window.squareChecklist?.open();
  } else if(location.hash==='#practice'){
-   jump(1); // Begin with the first practice question after the prediction.
+   jump(1,true,false); // Checklist links have already handled the transition.
  } else if(location.hash==='#graph'){
-   jump(startPages[3]);
+   jump(startPages[3],true,false);
  } else if(location.hash==='#exit-ticket'){
-   jump(startPages[4]);
+   jump(startPages[4],true,false);
  } else if(location.hash==='#worked'){
    pause();
    $('worked').open=true;
@@ -785,7 +806,8 @@ document.addEventListener('click',e=>{
  openSection();
 });
 document.addEventListener('square:overview',pause);
-document.addEventListener('square:reset',()=>{setTicketSubmitted(false);if(index>=9)jump(9,false);});
+document.addEventListener('square:prompt',pause);
+document.addEventListener('square:reset',()=>{setTicketSubmitted(false);if(index>=9)jump(9,false,false);});
 window.addEventListener('hashchange',openSection);
 for(const name of ['watch','interactive','print'])$(name).hidden=false;
 openSection();
