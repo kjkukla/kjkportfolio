@@ -4,7 +4,7 @@ The spring lesson includes the Pivot lab, which can also be viewed on its own.{%
 {% assign links = 0 %}
 {% for lesson in physics %}
   {% assign slug = lesson.permalink | remove: "/projects/" | remove: "/" %}
-  {% assign playback = playback | plus: page.video_runtimes[slug].seconds %}
+  {% assign playback = playback | plus: site.data.video_runtimes[slug].seconds %}
   {% for part in site.data.video_chapters[slug] %}
     {% assign cues = part.cues %}
     {% if part.reuse %}

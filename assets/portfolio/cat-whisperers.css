@@ -1,0 +1,31 @@
+.cw-samples:focus-visible, .cw-samples summary:focus-visible { outline: 3px solid #b65c24; outline-offset: 4px; }
+.cw-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.45rem; margin-top: 1.75rem; }
+.cw-pair article { display: flex; flex-direction: column; align-items: start; }
+.cw-preview { width: 100%; aspect-ratio: 1.25; background: #ede9df; display: grid; place-items: center; margin-bottom: 1.15rem; padding: 5%; border-radius: .4rem; }
+.cw-preview img { max-width: 100%; max-height: 100%; box-shadow: 0 .23rem .7rem #3f392d28; }
+.cw-preview { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
+.cw-preview:hover img { box-shadow: 0 .35rem .85rem #3f392d44; }
+.cw-pair h3, .cw-story h3 { font-size: clamp(1.95rem,3.2vw,2.4rem); letter-spacing: -.02em; margin: .45rem 0 .8rem; text-wrap: balance; }
+.cw-pair .text-link { margin-top: auto; }
+.cw-print { margin: 1.35rem 0; padding: 1rem 1.25rem; border-left: .2rem solid #4c6856; background: var(--soft); font-size: 1rem; }
+.cw-samples details { border-bottom: 1px solid var(--line); }
+.cw-samples summary { font-weight: 600; padding: .9rem 0; cursor: pointer; }
+.cw-samples summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+.cw-reader { padding: .25rem 0 1.4rem; max-width: 64ch; }
+.cw-reader h3 { font: 700 1.32rem var(--sans); line-height: 1.3; margin: 1.7rem 0 .6rem; }
+.cw-reader h3:first-child { margin-top: .25rem; }
+.cw-reader h4 { font-size: 1.08rem; margin: 1.05rem 0 .25rem; }
+.cw-reader ul { padding-left: 1.2rem; }
+.cw-reader li + li { margin-top: .55rem; }
+.cw-reader .cw-links { list-style: none; padding: 0; color: var(--muted); font-size: .97rem; }
+.cw-story { padding-top: 2.3rem; }
+.cw-story h3 { margin-top: 1.55rem; }
+@media (max-width: 38rem) {
+ .cw-pair { grid-template-columns: 1fr; gap: 2rem; }
+ .cw-pair h3 { font-size: 2.2rem; }
+}
+.cw-samples h2 { text-wrap: balance; }
+@media (min-width: 38.01rem) {
+ .cw-preview { position: relative; display: block; flex: none; aspect-ratio: 1.1; }
+ .cw-preview img { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); max-height: 90%; max-width: 90%; }
+}

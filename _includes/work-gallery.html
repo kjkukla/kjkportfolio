@@ -1,13 +1,10 @@
 <div class="gallery">
   {% assign projects = site.projects | sort: 'order' %}
-  {% if page.video_runtimes %}
-    {% assign physics = projects | where: "course", "AP Physics 1" %}
-    {% assign first_physics = physics | first %}
-  {% endif %}
+  {% assign physics = projects | where: "course", "AP Physics 1" %}
+  {% assign first_physics = physics | first %}
   {% for project in projects %}
-  {% if page.video_runtimes %}
     {% assign key = project.permalink | remove: "/projects/" | remove: "/" %}
-    {% assign video = page.video_runtimes[key] %}
+    {% assign video = site.data.video_runtimes[key] %}
     {% if video %}
       {% assign minutes = video.seconds | divided_by: 60 | floor %}
       {% assign seconds = video.seconds | modulo: 60 %}
@@ -19,7 +16,6 @@
     {% if project.permalink == first_physics.permalink %}
       {% include physics-summary.html %}
     {% endif %}
-  {% endif %}
   <article class="work-card{% if forloop.first %} featured{% endif %}{% if project.wide %} wide{% endif %}">
     <a class="card-art" href="{{ project.url | relative_url }}" aria-label="{% if project.lesson_url %}View the project for{% else %}Read the case study for{% endif %} {{ project.card_title | escape }}"><img loading="lazy" width="1080" height="600" src="{{ '/assets/portfolio/' | append: project.asset | relative_url }}" alt="{{ project.alt | escape }}"></a>
     <div class="card-info">

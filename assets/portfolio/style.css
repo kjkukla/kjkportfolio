@@ -104,9 +104,9 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .footer h2 { font-size: 2.85rem; letter-spacing: -.01em; }
 .email { display: inline-block; color: var(--mint); margin-top: .55rem; }
 .archive { min-height: 65vh; }
-.archive .card-info:has(.runtime) :is(.kicker, h3) { text-wrap: balance; }
-.archive .runtime { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.archive .runtime span { margin-inline: .18em; }
+.gallery .card-info:has(.runtime) :is(.kicker, h3) { text-wrap: balance; }
+.gallery .runtime { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gallery .runtime span { margin-inline: .18em; }
 .physics-summary {
   grid-column: 1 / -1;
   display: flex;
