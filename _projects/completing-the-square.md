@@ -81,17 +81,7 @@ permalink: /projects/completing-the-square/
 </div>
 
 <section hidden class="sq-prediction" aria-labelledby="prediction-heading">
-  <div class="square-prompt" id="prediction" tabindex="-1" role="group" aria-labelledby="prediction-heading">
-    <div>
-      <h3 class="kicker" id="prediction-heading">Make a Prediction</h3>
-      <p>For which value of <i>t</i> does this equation have no real solutions?</p>
-    </div>
-    <div>
-      <p class="square-math">3<i>x</i>² − 6<i>x</i> = <i>t</i></p>
-      <p class="square-choices"><span>A) −4</span><span>B) −3</span><span>C) −1</span><span>D) 1</span></p>
-    </div>
-    <p class="square-reason">Write down your choice and one reason for it. Then mark your prediction complete.</p>
-  </div>
+  {% include square-problem.html context="lesson" %}
 </section>
 <div hidden class="sq-local" data-activity="predict"></div>
 
@@ -129,16 +119,20 @@ permalink: /projects/completing-the-square/
 </figure>
 <div hidden class="sq-local" data-activity="watch"></div>
 
-<section hidden id="case-study" class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+<section hidden id="case-study" class="case-rationale" aria-labelledby="case-question" markdown="1">
+  {% include square-problem.html context="study" %}
+
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 
 ### What makes −3 different from −4?
 
 A student might reason that a square can’t be negative, so neither can 3x² − 6x. I ask for a prediction before showing any algebra. Then we try *x* = 1. The expression equals −3. Now we have a reason to complete the square. How much lower can it go?
 
+Completing the square gives <span class="square-math">3(<i>x</i> − 1)² − 3 = <i>t</i></span>. The squared term is always zero or positive, so the lowest possible value is −3. The line <i>y</i> = −3 touches the parabola at (1, −3). The line <i>y</i> = −4 lies below it. Only **A) −4** gives no real solutions.
+
 ### Where does the 1 come from?
 
-I break the calculation into six steps to reduce **cognitive load**. When I divide by 3, I show the divisor under every term, including *t*. When I add 1, I show where it comes from and why both sides change. Expanding (x − 1)² lets students check that the 1 is already there.
+I break the calculation into six steps to reduce **cognitive load**. When I divide by 3, I show the divisor under every term, including *t*. After dividing, the coefficient of *x* is −2. Half of −2 is −1, and squaring −1 gives 1. I add that 1 to both sides to keep the equation balanced. Expanding (x − 1)² lets students check that the 1 is already there.
 
 ### How can students check their reasoning?
 
