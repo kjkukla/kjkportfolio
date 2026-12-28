@@ -30,17 +30,22 @@ permalink: /projects/dynamics-multiple-choice/
 
 <p><a class="text-link" href="../dynamics-exam-review/?start=free-response#video">Continue to the free-response questions in the full review (2:18)</a></p>
 
-## Which string pulls harder?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### Which string pulls harder?
 
 I start with three blocks connected by two strings. We pull the first block to the left. Both strings move with the blocks, so it’s tempting to think the tension is the same in each one.
 
 I line up the three free-body diagrams and circle the arrows pointing left so students can trace each pull to the blocks it moves. The string closest to the applied force has to accelerate the other two blocks together. The second string pulls only the last block. That’s why the first string carries more tension.
 
-## Do we need the puck’s speed?
+### Do we need the puck’s speed?
 
 The next question gives us the puck’s speed, the distance the stick pushes it, and the distance it glides across the ice. Students can pause before I highlight the answer and decide which numbers they need.
 
 They can set all three aside. During contact, the stick pushes on the puck and the puck pushes back on the stick. By Newton’s third law, those two forces are equal in size and opposite in direction.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

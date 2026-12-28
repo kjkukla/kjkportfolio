@@ -31,17 +31,22 @@ permalink: /projects/hookes-law-pivot-lab/
 
 <p><a class="text-link" href="../spring-force-and-hookes-law/">Watch the full lesson on spring force and Hooke’s law</a></p>
 
-## How does one trial become a point on the graph?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### How does one trial become a point on the graph?
 
 I start with a free-body diagram. Once the mass hangs at rest, the spring pulls up with a force equal in magnitude to the weight of the mass. That means we can calculate the spring force even though the ruler only measures distance.
 
 In trial 7, I convert 1,350 grams to 1.35 kilograms and multiply by 9.8 m/s². I box the result, **13.23 N**, beside the ruler reading of **0.103 m**. I keep those values together so students can trace one point on the graph all the way back to the mass and the ruler.
 
-## Why is there a force when the ruler reads zero?
+### Why is there a force when the ruler reads zero?
 
 The first row of the table shows a displacement of zero and a spring force of 0.49 N. We set the ruler’s zero mark with a 50 g mass already hanging from the spring. The spring is already stretched.
 
 I enter the ten pairs of measurements in Vernier Graphical Analysis and fit a line. The choice of zero affects where the line crosses the vertical axis, but its slope stays the same. I leave students with one last question. **What is the spring constant for this spring?**
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

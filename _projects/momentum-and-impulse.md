@@ -29,17 +29,22 @@ permalink: /projects/momentum-and-impulse/
 
 {% include lesson-video.html %}
 
-## What changes when a baseball bounces off a board?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### What changes when a baseball bounces off a board?
 
 In the rebound diagram, one arrow traces the ball’s path toward the board and another traces its path away. Imagine the ball leaves the board just as fast as it arrived. Its mass hasn’t changed, and neither has its speed. Has its momentum changed?
 
 Yes. Momentum depends on **velocity**, and the ball has changed direction. I box the force and the time interval in the equation to show where that change comes from.
 
-## Why do a curve and a rectangle give the same impulse?
+### Why do a curve and a rectangle give the same impulse?
 
 I put two force–time graphs on the screen so students can compare the peak force with the average force over the whole collision. In the first, the force rises to a peak and falls back to zero. In the second, a constant force acts for the same amount of time. The two shaded areas match.
 
 The height of the rectangle gives us the **average force**. Multiply it by the duration of the collision and we get the impulse. That’s the connection I want students to make with our earlier work on energy. Net work tells us how much kinetic energy changes. Net impulse tells us how much momentum changes.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

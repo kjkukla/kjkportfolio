@@ -32,17 +32,22 @@ permalink: /projects/atwood-ramp-system/
 
 <p><a class="text-link" href="../atwood-ramp-two-blocks/">Compare the solution for each block</a></p>
 
-## How much of the blue block’s weight pulls it down the ramp?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### How much of the blue block’s weight pulls it down the ramp?
 
 I start with the red block hanging straight down and the blue block resting on a slope. The red block’s entire weight acts along its path. Only part of the blue block’s weight pulls it back down the ramp.
 
 That’s where the **sine of 20°** comes in. On a frictionless ramp, we multiply the blue block’s weight by that number. If the red block weighs more than the result, it drops when we release the pair.
 
-## Why do we add the masses?
+### Why do we add the masses?
 
 I animate the blocks together so students can check what the string lets each one do. For every centimeter it moves down, the blue block moves a centimeter up the ramp. The two blocks have the same acceleration in magnitude.
 
 I write the difference between the two opposing pulls above the fraction bar. Below it, I put the **combined mass**. The net pull has to accelerate both blocks.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

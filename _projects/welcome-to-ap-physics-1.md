@@ -29,19 +29,24 @@ permalink: /projects/welcome-to-ap-physics-1/
 
 {% include lesson-video.html %}
 
-## What would I do in class?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### What would I do in class?
 
 I organized this introduction around questions students ask when they’re deciding whether to take AP Physics 1. How much work is there? How hard is it? What happens in a typical class?
 
 I start with the numbers, including seven unit exams and 25 to 30 labs. Then I show how the pieces fit together. Students can pause and replay a video as I work through a problem. That leaves us most of our class time for experiments and individual help. I chose two labs that start with familiar sights so prospective students could try asking a physics question before they knew any of the equations.
 
-## What can a video tell us about friction?
+### What can a video tell us about friction?
 
 From an overhead view of a roundabout, students can time a car as it travels in a circle. But how can they measure the grip of its tires on the road?
 
 I build the equation one step at a time beside the footage. If the car is moving as fast as it can without sliding, we can use the radius of the turn and the time for one revolution to estimate the coefficient of static friction.
 
 In the next lab, a model airplane flies in a circle on a string. This time, students use the angle of the string and the time for each revolution to make a graph. The slope gives them a way to calculate the acceleration due to gravity.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

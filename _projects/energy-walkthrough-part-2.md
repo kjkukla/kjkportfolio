@@ -30,17 +30,22 @@ permalink: /projects/energy-walkthrough-part-2/
 
 <p><a class="text-link" href="../energy-walkthrough-part-1/">Back to Part 1 — The full walkthrough and worked examples</a></p>
 
-## Why does the green line curve upward?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### Why does the green line curve upward?
 
 I show a ball falling alongside two graphs. The bars tell us how much energy the system has at one instant. The curves show how that energy changes over time.
 
 I put a red box around the velocity in the kinetic energy equation. Then I use an arrow to show where to substitute the expression for velocity. For a ball dropped from rest, the speed doubles when the time in free fall doubles. Because we square the speed, the kinetic energy **quadruples**. That’s why the green curve gets steeper as the ball falls.
 
-## What happens if we stretch a spring twice as far?
+### What happens if we stretch a spring twice as far?
 
 I highlight two parts of the spring energy equation in turn. First, we compare two springs stretched the same distance. The spring with twice the stiffness stores twice as much energy.
 
 Then we keep the same spring and double the stretch. This time the energy quadruples. I highlight the exponent on the displacement term so students can see what this example has in common with the falling ball.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

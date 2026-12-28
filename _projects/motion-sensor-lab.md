@@ -28,11 +28,16 @@ permalink: /projects/motion-sensor-lab/
 
 {% include lesson-video.html %}
 
-## Why keep the messy data?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### Why keep the messy data?
 
 I moved the car while setting up the sensor. Vernier Graphical Analysis recorded that motion along with the run. A student could fit a line to the whole graph, read off a precise number, and still miss the velocity we wanted to measure.
 
 I kept the setup motion in the video so students could see why the choice of interval matters. A yellow circle follows my cursor as I select the straight stretch from **5.60 to 7.25 seconds**. Then I move a red box from the time limits to the slope. The two times give a duration of **1.65 s**. The slope gives the car’s velocity of **0.2953 m/s**.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

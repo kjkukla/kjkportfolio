@@ -28,17 +28,22 @@ permalink: /projects/conical-pendulum/
 
 {% include lesson-video.html %}
 
-## What keeps the bob at the same height?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### What keeps the bob at the same height?
 
 I start with a sketch of a person swinging a small weight, called a *bob*, in a horizontal circle. As the bob goes around, the string sweeps out a cone. That’s where the conical pendulum gets its name.
 
 I zoom in on the bob and draw a green arrow along the string to show the tension. Then I split that arrow into two pink arrows. The upward component balances the bob’s weight. The inward component keeps the bob moving in a circle.
 
-## Would a heavier bob need to move faster?
+### Would a heavier bob need to move faster?
 
 I keep the sketch on screen as I build an equation for each direction. Students can follow the two pink arrows back to the same green one. That’s why the same tension appears in both equations. First, I use the balance of vertical forces to find the tension in the string. Then I substitute that expression into the equation for the inward force.
 
 At that point, I can cross out the mass on both sides. If we double the bob’s mass and keep the string length and angle the same, the tension doubles. The speed stays the same.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

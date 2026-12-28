@@ -28,17 +28,22 @@ permalink: /projects/centripetal-vs-linear-acceleration/
 
 {% include lesson-video.html %}
 
-## Why tilt the axes?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### Why tilt the axes?
 
 I start with a block sliding straight down the inside of a cone. If we look at the cone from the side, the block is on a ramp. I rotate the grid until one axis runs along that ramp.
 
 Now students can see which part of gravity speeds the block up and which part presses it against the ramp. The surface pushes back just hard enough to balance the second part. That push is the normal force, and its magnitude gives us the block’s apparent weight.
 
-## What changes when the block moves in a circle?
+### What changes when the block moves in a circle?
 
 I return to the same sketch and ask students to follow the dotted circle inside the cone. This time the block stays at the same height, so I keep the vertical axis upright. The upward component of the normal force balances the block’s full weight. The inward component keeps the block moving in a circle.
 
 I put the diagrams side by side so students can compare the length of the normal force arrow while the weight and slope stay the same. On the same 30° slope, the 1 kg block weighs 9.8 N in both cases. Its apparent weight is **8.5 N** as it slides down the slope and **11.3 N** as it circles the cone.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

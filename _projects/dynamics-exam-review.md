@@ -30,17 +30,22 @@ permalink: /projects/dynamics-exam-review/
 {% include lesson-video.html %}
 {% include exam-chapters.html %}
 
-## Which diagram matches the motion?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### Which diagram matches the motion?
 
 A rope pulls a block up and to the right as the block speeds up along the floor. I show three students’ free-body diagrams side by side so the class can check each drawing against the same motion. Each includes the same four forces. The difference is in the lengths and directions of the arrows.
 
 I draw the horizontal and vertical components of the pull in red. In diagrams 2 and 3, friction cancels the horizontal pull. Only **Student 1’s diagram** leaves a net force to the right while the vertical forces balance.
 
-## Can two students get a skateboard moving by pushing each other?
+### Can two students get a skateboard moving by pushing each other?
 
 In the last question, two students stand on the same stationary skateboard. One suggests that the other give a push. I draw a circle around both students and the board so we can decide which forces act from outside that circle.
 
 The push can change how each student moves. But the two forces they exert on each other cancel when we consider the whole system. To accelerate its center of mass horizontally, we need a net horizontal force from outside the circle.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

@@ -32,17 +32,22 @@ permalink: /projects/spring-force-and-hookes-law/
 
 <p><a class="text-link" href="../hookes-law-pivot-lab/">Watch the Pivot lab on its own</a></p>
 
-## Which spring pulls harder?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### Which spring pulls harder?
 
 I hang a 100 g mass from each of two springs. I chose identical loads so students could settle a question about force before they knew either spring constant. One mass comes to rest well below the other. It’s tempting to think the longer spring must be pulling harder.
 
 I draw the forces on a hanging mass. Once it comes to rest, the upward spring force balances its weight. The masses have the same weight, so the springs pull equally hard. The **stiffer spring** needs less stretch to exert that force.
 
-## What would a stiffer spring look like on a graph?
+### What would a stiffer spring look like on a graph?
 
 I plot the magnitude of the spring force against the amount of stretch. Then I draw a line through the data. For every extra centimeter of stretch, a stiffer spring exerts a larger additional force. Its line is steeper.
 
 The slope gives us the **spring constant**, measured in newtons per meter. In the first example, the slope is 662 N/m. In the second chapter, students work with a different spring and use the same reasoning to find its spring constant.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

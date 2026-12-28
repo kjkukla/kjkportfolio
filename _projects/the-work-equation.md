@@ -29,11 +29,16 @@ permalink: /projects/the-work-equation/
 
 {% include lesson-video.html %}
 
-## When does the push end?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### When does the push end?
 
 A finger pushes a bowling ball toward a wall. The finger lets go, but the ball keeps rolling. If a student uses the entire distance to the wall in **W = Fd cos θ**, the calculation credits the finger with work it never did.
 
 I pause over *d* to connect that symbol to the distance the ball travels during contact. Then I change only the angle so students can see its effect on work. At **90°**, the work drops to zero. At the wall, I reverse the force arrow while the ball still moves right. Students can predict **negative work** before they calculate it.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

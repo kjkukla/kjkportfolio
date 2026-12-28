@@ -31,17 +31,22 @@ permalink: /projects/energy-walkthrough-part-1/
 
 <p><a class="text-link" href="../energy-walkthrough-part-2/">Continue to Part 2 — A closer look at energy graphs and springs</a></p>
 
-## What belongs inside the circle?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### What belongs inside the circle?
 
 I start by drawing a red circle around a ball. Everything inside the circle belongs to the system we’re studying. What happens if we include Earth, too?
 
 That choice changes how we describe the fall. If we study just the ball, gravity does work on it. If we include Earth, we can track the energy of the ball and Earth together. As the ball falls, one bar on the graph gets shorter and another grows. The bar for total mechanical energy stays the same height when we ignore air resistance.
 
-## Which terms can we cross out?
+### Which terms can we cross out?
 
 I write the full equation for mechanical energy before and after the fall. I cross out one term at a time so students can tie each cancellation to a detail in the problem. We release the ball from rest, so its initial kinetic energy is zero. There’s no spring. We choose the ground as our zero height, so the gravitational potential energy reaches zero just before impact.
 
 The gravitational potential energy we started with now equals the ball’s kinetic energy. In one example, we drop a 2 kg ball from 5 meters. Using 10 m/s² for gravitational acceleration, we get **10 m/s** just before the ball hits the ground. The mass cancels, so students can predict what would happen if we dropped a heavier ball from the same height.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

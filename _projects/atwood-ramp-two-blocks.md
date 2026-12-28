@@ -32,17 +32,22 @@ permalink: /projects/atwood-ramp-two-blocks/
 
 <p><a class="text-link" href="../atwood-ramp-system/">See the same problem solved as one system</a></p>
 
-## Why does tension have opposite signs?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### Why does tension have opposite signs?
 
 I match each equation to the color of its block so students can check the sign of each force against the direction the block moves. Red marks the hanging block and blue marks the block on the ramp. For each block, I take its direction of motion as positive. That means down for red and up the ramp for blue.
 
 Follow the **T** in the two sets of equations. The string pulls up on the red block, against its motion. It pulls the blue block up the ramp, in the direction of its motion.
 
-## Where does the tension go?
+### Where does the tension go?
 
 I solve the red equation for tension. The same string runs over an ideal pulley, so the tension is the same on both sides. I can substitute my result for the T in the blue equation. The first line in black shows the substitution.
 
 Pause on the last line and compare it with the result for the whole system. The two methods give the same acceleration. If we also want the tension while the blocks are moving, we can put that acceleration back into the red equation.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

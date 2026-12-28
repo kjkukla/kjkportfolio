@@ -30,19 +30,24 @@ permalink: /projects/actual-vs-apparent-weight-part-2/
 
 <p><a class="text-link" href="../actual-vs-apparent-weight/">Back to Part 1 — Elevators and the Rotor ride</a></p>
 
-## What should we change from one trial to the next?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### What should we change from one trial to the next?
 
 I ask students to picture Carlos pressed against the wall of the spinning Rotor ride. We want to find the distance from the center of the ride to Carlos’s center of mass. How could we do that without measuring the distance directly?
 
 We keep the same rider and increase the speed of the ride with each trial. At each speed, we use a force gauge to measure how hard the wall pushes on Carlos. That gives students a pair of values to plot for every trial.
 
-## Why square the speed?
+### Why square the speed?
 
 I show students two graphs of the same five trials. Plotting the wall’s force against speed gives us a curve. When we square each speed and plot the force again, the points fall close to a straight line. I keep the trials the same so students can see how much the choice of horizontal axis matters.
 
 I mark two points on the line of best fit so students can see how they differ from the measured data points. We use those two points to calculate the slope, 8.53 kg/m.
 
 The slope equals the rider’s mass divided by the radius. That means we can divide Carlos’s mass of 50 kg by the slope to find the radius, 5.86 meters.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

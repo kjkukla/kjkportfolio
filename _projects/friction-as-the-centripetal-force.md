@@ -29,19 +29,24 @@ permalink: /projects/friction-as-the-centripetal-force/
 
 {% include lesson-video.html %}
 
-## Why wait until the coin slips?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### Why wait until the coin slips?
 
 As the plate spins, static friction pulls the coin toward the center and keeps it moving in a circle. The faster the plate spins, the more inward force the coin needs. Just before the coin slips, static friction has reached its maximum. That’s the moment we need to identify.
 
 I start with a timing example. If the plate makes 14 turns in 10 seconds, how long does one turn take? Students work out that the period is about 0.71 seconds. I start with several turns because a small timing error matters less when we spread it over 14 turns. Students can use the same method at each new radius.
 
-## Why square the period?
+### Why square the period?
 
 A graph of period against radius gives us a curve. I keep the plate on screen as I work through the algebra in Camtasia. When we leave the period squared on one side of the equation, we can see how to get a straight line. We plot the square of the period against the radius.
 
 I zoom in on two points on the line and mark the rise and run. Students use the slope to calculate a coefficient of static friction of about 0.25.
 
 Then I use Vernier Graphical Analysis to plot the period against the square root of the radius. This method gives us a similar estimate, 0.27. Working through both solutions shows students how one choice about what to graph can save several steps in the algebra.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>

@@ -28,17 +28,22 @@ permalink: /projects/atwood-machine/
 
 {% include lesson-video.html %}
 
-## Does the string pull on the block?
+<section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
+  <h2 class="kicker" id="design-rationale">Design Rationale</h2>
+
+### Does the string pull on the block?
 
 I zoom in on the two stacked blocks and circle the top one, block 2. A string connects it to block 3 on the table. Should we draw an arrow for tension? I want students to check the string before they start drawing. Seeing a pulley can be enough to make someone add an extra arrow.
 
 The string is slack, so it exerts no force on block 2. Gravity pulls down, and the block underneath pushes up. I draw those two arrows on a grid and mark their lengths to show that the forces balance.
 
-## What happens if the block on the table is heavier?
+### What happens if the block on the table is heavier?
 
 Now we remove the bottom block. Once the string goes taut, tension pulls block 3 toward the pulley. Friction is negligible, so there’s no horizontal force to balance that pull. We can predict that block 3 will accelerate before we write a single equation.
 
 I draw a red box around the expression for tension in block 3’s equation. An arrow shows students where to substitute it in block 2’s equation. The result lets students check their prediction. Increasing the mass on the table makes the acceleration smaller, but it never brings it to zero.
+
+</section>
 
 <section class="case-ticket" aria-labelledby="exit-ticket">
   <h2 class="kicker" id="exit-ticket">Proposed exit ticket</h2>
