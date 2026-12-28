@@ -6,6 +6,7 @@
   // The checklist marks do not reveal the exit ticket answers.
   const ticketKey = 'kjkportfolio.square.ticket.v1';
   const film = byId('review-video');
+  const list = window.squareChecklist;
   document.addEventListener('square:overview', () => film.pause());
   document.addEventListener('square:prompt', () => film.pause());
   const timing = byId('square-timing');
@@ -26,7 +27,9 @@
   timing.textContent = opening;
 
   function showReview(value) {
+    value = value && list.canOpen('exit');
     complete = value;
+    list.confirmTicket(value);
     byId('square-reminder').hidden = true;
     solution.hidden = !value;
     byId('square-key-pdf').hidden = !value;
@@ -50,8 +53,7 @@
     } catch { /* Confirmation also works without browser storage. */ }
   }
   function restoreCompletion() {
-    try { showReview(sessionStorage.getItem(ticketKey) === 'done'); }
-    catch { showReview(complete); }
+    showReview(list.ticketComplete);
   }
   document.addEventListener('square:reset', () => setComplete(false));
   paper.hidden = false;
@@ -60,6 +62,10 @@
     solution.focus();
   });
   restoreCompletion();
+  document.addEventListener('square:progress', () => {
+    if (!list.canOpen('watch')) film.pause();
+    if (complete !== list.ticketComplete) restoreCompletion();
+  });
   window.addEventListener('pageshow', event => {
     if (event.persisted) restoreCompletion();
   });
@@ -74,29 +80,23 @@
       }
       return;
     }
-    if (reviewing && complete) return;
+    if (reviewing && complete && list.canOpen('final')) return;
     film.pause();
     if (film.currentTime > boundary + 0.05) film.currentTime = boundary;
-    const message = complete
+    const message = complete && list.canOpen('final')
       ? pauseMessage + '<a class="text-link" href="#square-solution">Review your answer and watch the final minute</a>'
       : pauseMessage;
     if (stop.innerHTML !== message) stop.innerHTML = message;
     stop.hidden = false;
   }
-  // A student can scroll straight from the prediction to the native player.
   film.addEventListener('play', () => {
-    if (reviewing || startingReview) return;
-    const list = window.squareChecklist;
-    if (list?.active === 'predict' && list.ask('predict', 'watch', () => {
-      list.visit('watch');
-      film.play().catch(() => { /* Native controls remain available. */ });
-    }, () => byId('prediction').focus())) return;
-    list?.visit('watch');
+    if (!list.canOpen('watch')) { film.pause(); return; }
+    if (!reviewing && !startingReview) list.visit('watch');
   });
   ['timeupdate', 'seeking', 'play'].forEach(name => film.addEventListener(name, checkTime));
 
   function playReview() {
-    if (!complete) {
+    if (!complete || !list.canOpen('final')) {
       film.pause();
       // Keep the browser's initial fragment scroll on the reminder, even from the PDF.
       history.replaceState(history.state, '', '#exit');

@@ -412,7 +412,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
  details{break-inside:avoid}
 }
 </style>
-<link rel="stylesheet" href="checklist.css?v=5">
+<link rel="stylesheet" href="checklist.css?v=6">
 </head>
 <body id="top">
 <a class="skip" href="#lesson">Skip to lesson</a>
@@ -431,7 +431,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
 </header>
 {% include square-opening.html %}
 <main class="frame" id="lesson" tabindex="-1">
-  <noscript><h2>Which value of t gives no real solutions?</h2><p>For 3x² − 6x = t, choose −4, −3, −1, or 1. Read the worked solution below. Turn on JavaScript to try the interactive lesson.</p></noscript>
+  <noscript><h2>Which value of t gives no real solutions?</h2><p>For 3x² − 6x = t, choose −4, −3, −1, or 1. Turn on JavaScript to follow the checklist and download your completion report.</p></noscript>
   <section id="interactive" hidden aria-label="Interactive lesson">
     <nav id="steps" aria-label="Lesson steps"></nav>
     <div id="mode">Choose an answer and read the feedback. Work at your own pace, or press Play for a guided example.</div>
@@ -444,7 +444,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
     </div>
   </section>
   <div class="sq-local" data-activity="predict" id="activity-checklist"></div>
-  <section id="review" aria-labelledby="notes-title">
+  <section id="review" hidden aria-labelledby="notes-title">
     <div><div class="kicker">Study notes</div><h2 id="notes-title">Check your reasoning</h2><button class="quiet" id="print" hidden>Print study notes ↗</button>
       <nav class="study-links" aria-label="Lesson resources">
         <a href="../projects/completing-the-square/#checklist">Lesson checklist</a>
@@ -479,10 +479,13 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
   </section>
 </main>
 <footer class="footer"><div class="frame foot"><a href="https://kjkukla.github.io/kjkportfolio/#work">Kevin J. Kukla, PhD · Portfolio</a><a href="../projects/completing-the-square/#case-study">Case study</a><a href="#top">Back to top ↑</a></div></footer>
-<script src="checklist.js?v=5"></script>
+<script src="checklist.js?v=6"></script>
 <script>(() => {
 'use strict';
 const $ = id => document.getElementById(id);
+const checklist = window.squareChecklist;
+if (!checklist?.canOpen('practice')) return;
+$('review').hidden=false;
 const frac = (a,b=3) => '<span class="frac"><span>'+a+'</span><span class="sr-only"> divided by </span><span>'+b+'</span></span>';
 const f=frac('<i>t</i>');
 const eq = s => '<div class="eq">'+s+'</div>';
@@ -577,6 +580,7 @@ let submitted=false;
 // Share completion only. Keep individual answers on the current page.
 function setTicketSubmitted(done){
  submitted=done;
+ checklist.confirmTicket(done || checklist.ticketComplete);
  const worked=$('ticket-worked');
  worked.hidden=!done;
  if(!done)worked.open=false;
@@ -658,7 +662,7 @@ function label(){
  $('play').disabled=takingTicket();
  if(takingTicket()){
    $('play').textContent='Your turn';
-   $('mode').textContent='Exit ticket · Set your notes aside. Answer all three questions, then select See results to check your work.';
+   $('mode').innerHTML='Answer all three questions, then select <strong>See results</strong>. You can revise your answers. No minimum score is required. <a href="../projects/completing-the-square/#exit">Use paper or a fillable PDF instead</a>.';
    return;
  }
  $('play').innerHTML=playing?'<span aria-hidden="true">Ⅱ</span> Pause lesson':elapsed===300?'<span aria-hidden="true">↻</span> Replay lesson':elapsed===0?'<span aria-hidden="true">▶</span> Play lesson':'<span aria-hidden="true">▶</span> Resume lesson';
@@ -685,7 +689,14 @@ function seek(value,focus=false,check=false){
  value=Math.max(0,Math.min(300,value));
  const destination=value>=300?scenes.length:scenes.findLastIndex(s=>s.start<=value);
  const resume=playing;
- if(check && window.squareChecklist?.ask(activityOf(index),activityOf(destination),()=>{
+ const activity=activityOf(destination);
+ if(!checklist.canOpen(activity) && !check){
+   pause();
+   setClock();
+   checklist.open();
+   return;
+ }
+ if(check && checklist.ask(activityOf(index),activity,()=>{
    seek(value,focus);
    if(resume && value<300)play();
  })){
@@ -697,7 +708,7 @@ function seek(value,focus=false,check=false){
  index=destination;
  if(index===7)t=graphAt(elapsed);
  // The nine lesson activities are separate from the twelve screens in this exercise.
- window.squareChecklist?.select(activityOf(index));
+ checklist.select(activity);
  if(check || focus || elapsed>0)window.squareChecklist?.visit(activityOf(index));
  show(revealAt(index,elapsed));
  label();
@@ -807,10 +818,22 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('square:overview',pause);
 document.addEventListener('square:prompt',pause);
-document.addEventListener('square:reset',()=>{setTicketSubmitted(false);if(index>=9)jump(9,false,false);});
+document.addEventListener('square:progress',()=>{
+ if(!checklist.canOpen('practice')){
+   pause();
+   $('interactive').hidden=true;
+   $('review').hidden=true;
+   $('watch').hidden=true;
+   $('activity-checklist').hidden=true;
+   return;
+ }
+ if(!checklist.canOpen(activityOf(index))) jump(1,true,false);
+});
+document.addEventListener('square:reset',()=>setTicketSubmitted(false));
 window.addEventListener('hashchange',openSection);
 for(const name of ['watch','interactive','print'])$(name).hidden=false;
-openSection();
+if(!location.hash) jump(1,false,false);
+else openSection();
 })();
 </script>
 </body>
