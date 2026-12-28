@@ -6,7 +6,7 @@
   // The checklist marks do not reveal the exit ticket answers.
   const ticketKey = 'kjkportfolio.square.ticket.v1';
   const film = byId('review-video');
-  const plan = byId('start');
+  document.addEventListener('square:overview', () => film.pause());
   const stop = byId('square-stop');
   const solution = byId('square-solution');
   const paper = byId('square-paper');
@@ -103,14 +103,18 @@
   function followLink() {
     if (location.hash === '#review-video') {
       playReview();
-    } else if (['#start', '#prediction', '#checklist'].includes(location.hash)) {
+    } else if (location.hash === '#start' || location.hash === '#checklist') {
       film.pause();
-      plan.open = true;
-      const target = byId(location.hash.slice(1));
-      const focus = target === plan ? plan.querySelector('summary') : target;
-      focus.focus({preventScroll: true});
-      target.scrollIntoView({block: 'start'});
-      if (location.hash === '#checklist') window.squareChecklist?.open();
+      const fromStart = location.hash === '#start';
+      if (window.squareChecklist) window.squareChecklist.open(fromStart);
+      else {
+        byId('checklist').open = true;
+        byId(fromStart ? 'start' : 'checklist').scrollIntoView({block: 'start'});
+      }
+    } else if (location.hash === '#prediction') {
+      film.pause();
+      byId('prediction').focus({preventScroll: true});
+      byId('prediction').scrollIntoView({block: 'start'});
     } else if (location.hash === '#video') {
       // The checklist points directly to the player. Students start it themselves.
       film.pause();
@@ -130,7 +134,6 @@
       followLink();
     });
   });
-  plan.querySelector('summary').addEventListener('click', () => { if (!plan.open) film.pause(); });
   film.addEventListener('ended', () => {
     if (!reviewing || !complete) return;
     reviewing = false;
@@ -158,7 +161,6 @@
         location.hash === '#' + section.id && section.getBoundingClientRect().top >= inset - 1);
       task = target ? target[1] : 'downloads';
     }
-    if (location.hash === '#checklist' && byId('checklist').getBoundingClientRect().top >= 0) task = 'predict';
     if (task === 'watch' && complete && (reviewing || film.currentTime > boundary + .05)) task = 'final';
     window.squareChecklist?.select(task);
   }
@@ -170,7 +172,7 @@
   ['scroll', 'resize', 'pageshow', 'load', 'hashchange'].forEach(event =>
     window.addEventListener(event, schedulePosition, {passive: true}));
   ['play', 'seeked', 'ended'].forEach(event => film.addEventListener(event, schedulePosition));
-  plan.addEventListener('toggle', schedulePosition);
+  byId('checklist').addEventListener('toggle', schedulePosition);
   byId('resources').addEventListener('click', event => {
     if (event.target.closest('a[download]')) window.squareChecklist?.select('downloads');
   });

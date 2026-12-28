@@ -12,35 +12,22 @@ medium: "Video and interactive lesson"
 asset: "completing-the-square.webp"
 alt: "The equation 3x² − 6x = t beside a parabola with vertex (1, −3). The line t = −4 lies below it."
 sample_url: "/projects/completing-the-square/#start"
-sample_label: "Watch the Video"
+sample_label: "Start the Lesson"
 lesson_url: "/completing-the-square/"
 permalink: /projects/completing-the-square/
 ---
 
-<link rel="stylesheet" href="{{ page.lesson_url | relative_url }}checklist.css">
+<link rel="stylesheet" href="{{ page.lesson_url | relative_url }}checklist.css?v=2">
 
+<div id="start" tabindex="-1">
 <section class="case-objective" id="case-study" aria-labelledby="objective" tabindex="-1">
   <h2 class="kicker" id="objective">Learning Objective</h2>
   <p>Students will complete the square to find the minimum of 3x² − 6x. They’ll use the graph to explain when 3x² − 6x = <i>t</i> has zero, one, or two real solutions.</p>
 </section>
 
-<details id="start" class="square-start" open>
-  <summary><h2 class="kicker">Before You Watch</h2><span id="square-count" role="status"></span></summary>
-  <p class="square-intro">Grab a pencil and paper. Make a prediction, then watch the video to check your reasoning. Use the checklist to track your progress.</p>
-  <div class="square-prompt" id="prediction" tabindex="-1" role="group" aria-labelledby="prediction-heading">
-    <div>
-      <h3 class="kicker" id="prediction-heading">Make a Prediction</h3>
-      <p>For which value of <i>t</i> does this equation have no real solutions?</p>
-    </div>
-    <div>
-      <p class="square-math">3<i>x</i>² − 6<i>x</i> = <i>t</i></p>
-      <p class="square-choices"><span>A) −4</span><span>B) −3</span><span>C) −1</span><span>D) 1</span></p>
-    </div>
-    <p class="square-reason">Write down your answer and explain why you chose it.</p>
-  </div>
-  <div class="square-check" id="checklist" tabindex="-1">
-    <h3>Lesson Checklist</h3>
-    <p>Select an activity to open it. Check the box when you finish.</p>
+<details class="square-check" id="checklist" open>
+    <summary>Lesson Checklist</summary>
+    <p>Choose an activity. When you finish, select <strong>Mark as complete</strong> to return here for the next one.</p>
     <progress id="square-progress" aria-label="Lesson checklist progress" max="9" value="0" hidden></progress>
     <ol id="square-tasks">
       <li>
@@ -49,7 +36,7 @@ permalink: /projects/completing-the-square/
       </li>
       <li>
         <label><input type="checkbox" value="watch" aria-labelledby="task-watch"></label>
-        <a id="task-watch" href="#video"><span>Watch the first four minutes of the video.</span><span aria-hidden="true">→</span></a>
+        <a id="task-watch" href="#video"><span>Watch the video.</span><span aria-hidden="true">→</span></a>
       </li>
       <li>
         <label><input type="checkbox" value="guide" aria-labelledby="task-guide"></label>
@@ -81,8 +68,23 @@ permalink: /projects/completing-the-square/
       </li>
     </ol>
     <div class="square-row"><span id="square-save">Check each box as you go.</span><button id="square-reset" type="button" hidden>Reset checklist</button></div>
-  </div>
 </details>
+</div>
+
+<section class="sq-prediction" aria-labelledby="prediction-heading">
+  <div class="square-prompt" id="prediction" tabindex="-1" role="group" aria-labelledby="prediction-heading">
+    <div>
+      <h3 class="kicker" id="prediction-heading">Make a Prediction</h3>
+      <p>For which value of <i>t</i> does this equation have no real solutions?</p>
+    </div>
+    <div>
+      <p class="square-math">3<i>x</i>² − 6<i>x</i> = <i>t</i></p>
+      <p class="square-choices"><span>A) −4</span><span>B) −3</span><span>C) −1</span><span>D) 1</span></p>
+    </div>
+    <p class="square-reason">Write down your choice and one reason for it. Then mark your prediction complete.</p>
+  </div>
+  <div id="prediction-action"></div>
+</section>
 
 <figure id="video" class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
   <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
@@ -234,5 +236,5 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
   </div>
 </section>
 
-<script src="{{ page.lesson_url | relative_url }}checklist.js" defer></script>
-<script src="{{ page.lesson_url | relative_url }}guide.js" defer></script>
+<script src="{{ page.lesson_url | relative_url }}checklist.js?v=2" defer></script>
+<script src="{{ page.lesson_url | relative_url }}guide.js?v=2" defer></script>

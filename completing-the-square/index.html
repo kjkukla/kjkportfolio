@@ -408,7 +408,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
  details{break-inside:avoid}
 }
 </style>
-<link rel="stylesheet" href="checklist.css">
+<link rel="stylesheet" href="checklist.css?v=2">
 </head>
 <body id="top">
 <a class="skip" href="#lesson">Skip to lesson</a>
@@ -473,7 +473,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
   </section>
 </main>
 <footer class="footer"><div class="frame foot"><a href="https://kjkukla.github.io/kjkportfolio/#work">Kevin J. Kukla, PhD · Portfolio</a><a href="../projects/completing-the-square/#case-study">Case study</a><a href="#top">Back to top ↑</a></div></footer>
-<script src="checklist.js"></script>
+<script src="checklist.js?v=2"></script>
 <script>(() => {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -702,7 +702,8 @@ function play(){
  if(takingTicket())return;
  if(playing){pause();return;}
  if(elapsed===300)restart();
- if($('stage').getBoundingClientRect().bottom > innerHeight) $('watch').scrollIntoView({block:'start'});
+ if($('lesson').getBoundingClientRect().top > innerHeight * .5) $('lesson').scrollIntoView({block:'start'});
+ else if($('stage').getBoundingClientRect().bottom > innerHeight) $('watch').scrollIntoView({block:'start'});
  playing=true;label();at=performance.now()-1000*elapsed;
  anim=setInterval(tick,200);
 }
@@ -755,7 +756,9 @@ window.addEventListener('beforeprint',()=>{original=[...document.querySelectorAl
 window.addEventListener('afterprint',()=>original.forEach(d=>d.open=false));
 seek(0);
 function openSection(){
- if(location.hash==='#practice'){
+ if(location.hash==='#checklist'){
+   window.squareChecklist?.open();
+ } else if(location.hash==='#practice'){
    jump(1); // Begin with the first practice question after the prediction.
  } else if(location.hash==='#graph'){
    jump(startPages[3]);
@@ -775,6 +778,7 @@ $('sq-list')?.addEventListener('click',e=>{
  if(location.hash!==link.hash)history.pushState(null,'',link.hash);
  openSection();
 });
+document.addEventListener('square:overview',pause);
 document.addEventListener('square:reset',()=>{setTicketSubmitted(false);if(index>=9)jump(9,false);});
 window.addEventListener('hashchange',openSection);
 for(const name of ['watch','interactive','print'])$(name).hidden=false;
