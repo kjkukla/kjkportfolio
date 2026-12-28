@@ -1,6 +1,6 @@
 ---
 layout: project-story
-order: 3.5
+order: 1.6
 wide: true
 card_title: "Completing the square"
 card_description: "Why can 3x² − 6x equal −3 but never −4? Watch the example, test your prediction on a graph, and try a new equation on your own."
