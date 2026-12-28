@@ -6,13 +6,13 @@
   <link rel="icon" href="{{ '/assets/portfolio/k-icon.png' | relative_url }}" type="image/png">
   <link rel="apple-touch-icon" href="{{ '/assets/portfolio/k-touch.png' | relative_url }}">
   <meta name="theme-color" content="#112e2a">
-  <title>{{ page.title | escape }} · Kevin J. Kukla, PhD</title>
+  <title>KjK · {% if page.url == '/' %}Portfolio{% elsif page.url == '/projects/' %}All Projects{% else %}{{ page.tab_title | default: page.title | escape }}{% endif %}</title>
   <meta name="description" content="{{ page.description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta property="og:title" content="{{ page.title | escape }} · Kevin J. Kukla, PhD">
   <meta property="og:description" content="{{ page.description | escape }}">
   <meta property="og:image" content="{{ '/assets/portfolio/philosophers.webp' | absolute_url }}">
-  <link rel="stylesheet" href="{{ '/assets/portfolio/style.css' | relative_url }}?v=gallery-2">
+  <link rel="stylesheet" href="{{ '/assets/portfolio/style.css' | relative_url }}?v=gallery-3">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>

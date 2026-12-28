@@ -1,7 +1,9 @@
+{% assign projects = site.projects | sort: 'order' %}
+{% include production-total.html %}
 <div class="gallery">
-  {% assign projects = site.projects | sort: 'order' %}
   {% assign physics = projects | where: "course", "AP Physics 1" %}
   {% assign first_physics = physics | first %}
+  {% assign running = 0 %}
   {% for project in projects %}
     {% assign key = project.permalink | remove: "/projects/" | remove: "/" %}
     {% assign video = site.data.video_runtimes[key] %}
@@ -12,6 +14,12 @@
         {% if minutes > 0 %}{{ minutes }} minute{% unless minutes == 1 %}s{% endunless %}{% endif %}
         {% if seconds > 0 %}{{ seconds }} second{% unless seconds == 1 %}s{% endunless %}{% endif %}
       {%- endcapture %}
+      {% if project.course == "AP Physics 1" %}
+        {% assign running = running | plus: video.seconds %}
+        {% assign run_hours = running | divided_by: 3600 | floor %}
+        {% assign run_minutes = running | divided_by: 60 | floor | modulo: 60 %}
+        {% assign run_seconds = running | modulo: 60 %}
+      {% endif %}
     {% endif %}
     {% if project.permalink == first_physics.permalink %}
       {% include physics-summary.html %}
@@ -19,7 +27,9 @@
   <article class="work-card{% if forloop.first %} featured{% endif %}{% if project.wide %} wide{% endif %}">
     <a class="card-art" href="{{ project.url | relative_url }}" aria-label="{% if project.lesson_url %}View the project for{% else %}Read the case study for{% endif %} {{ project.card_title | escape }}"><img loading="lazy" width="1080" height="600" src="{{ '/assets/portfolio/' | append: project.asset | relative_url }}" alt="{{ project.alt | escape }}"></a>
     <div class="card-info">
-      <p class="kicker">{% if forloop.first %}<span class="featured-label">Featured project</span><span class="sep">/</span>{% endif %}{{ video.medium | default: project.medium }}{% if video %} <span class="runtime"><span aria-hidden="true">·</span> <time datetime="PT{{ video.seconds }}S" aria-label="{{ spoken_time | strip | normalize_whitespace }}">{{ minutes }}:{% if seconds < 10 %}0{% endif %}{{ seconds }}</time>{% if project.lesson_url %} video{% endif %}</span>{% endif %}</p>
+      <p class="kicker">{% if forloop.first %}<span class="featured-label">Featured project</span><span class="sep">/</span>{% endif %}{{ video.medium | default: project.medium }}{% if video %} <span class="runtime"><span aria-hidden="true">·</span> <time datetime="PT{{ video.seconds }}S" aria-label="{{ spoken_time | strip | normalize_whitespace }}">{{ minutes }}:{% if seconds < 10 %}0{% endif %}{{ seconds }}</time>{% if project.lesson_url %} video{% endif %}</span>{% endif %}{% if video and project.course == "AP Physics 1" %}
+        <span class="run-total">Running total <time datetime="PT{{ running }}S" aria-label="{% if run_hours > 0 %}{{ run_hours }} hr {% endif %}{{ run_minutes }} min {{ run_seconds }} sec">{% if run_hours > 0 %}{{ run_hours }}:{% if run_minutes < 10 %}0{% endif %}{% endif %}{{ run_minutes }}:{% if run_seconds < 10 %}0{% endif %}{{ run_seconds }}</time></span>
+      {% endif %}</p>
       <h3><a href="{{ project.url | relative_url }}">{{ project.card_title }}</a></h3>
       <p>{{ project.card_description }}</p>
       {% if project.lesson_url %}

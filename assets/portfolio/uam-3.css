@@ -1,0 +1,19 @@
+.uam-graph { margin: 1.4rem 0 2.2rem; background: #f1f5f0; border: 1px solid var(--line); padding: clamp(.55rem,3vw,1.6rem); border-radius: .55rem; }
+.uam-graph img { width: min(100%,31rem); height: auto; margin: 0 auto; }
+.uam-graph figcaption { text-align: center; margin: .85rem auto .25rem; font-size: 1.04rem; text-wrap: balance; }
+.uam-graph strong { display: block; }
+.uam-body :is(.area-a,.area-b), .uam-steps .no { display: inline-grid; place-items: center; border-radius: 50%; font: 600 .92rem/1 var(--sans); width: 1.7rem; height: 1.7rem; margin-right: .25rem; background: #12574b; color: white; }
+.uam-body .area-b { background: #8a4007; }
+.uam-body details { margin: 1.25rem 0 .6rem; border-block: 1px solid var(--line); }
+.uam-body summary { padding: .95rem 0; cursor: pointer; font-weight: 600; }
+.uam-body summary:focus-visible { outline: 3px solid #bd571c; outline-offset: 3px; }
+.uam-body details[open] { padding-bottom: 1.1rem; }
+.uam-body details[open] summary { margin-bottom: .8rem; }
+.uam-steps h3 { font-size: clamp(2rem,4vw,2.6rem); margin: .4rem 0 .85rem; }
+.uam-steps section { margin-bottom: 1.6rem; }
+.uam-steps .line { display: flex; padding: .7rem 0; border-top: 1px solid var(--line); align-items: start; gap: .55rem; font-size: 1rem; }
+.uam-steps .no { flex: none; color: var(--green); background: var(--soft); }
+.uam-steps .line div { min-width: 0; }
+.uam-steps .line math { display: block; font-size: clamp(1.08rem,4.5vw,1.45rem); margin: .4rem 0 0; overflow-x: auto; padding: .2rem 0; text-align: left; }
+.uam-steps section:last-of-type .line:first-of-type .no { background: var(--green); color: white; }
+.uam-body h3 { text-wrap: balance; }
