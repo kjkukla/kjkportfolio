@@ -1,10 +1,29 @@
 <div class="gallery">
   {% assign projects = site.projects | sort: 'order' %}
+  {% if page.video_runtimes %}
+    {% assign physics = projects | where: "course", "AP Physics 1" %}
+    {% assign first_physics = physics | first %}
+  {% endif %}
   {% for project in projects %}
+  {% if page.video_runtimes %}
+    {% assign key = project.permalink | remove: "/projects/" | remove: "/" %}
+    {% assign video = page.video_runtimes[key] %}
+    {% if video %}
+      {% assign minutes = video.seconds | divided_by: 60 | floor %}
+      {% assign seconds = video.seconds | modulo: 60 %}
+      {% capture spoken_time -%}
+        {% if minutes > 0 %}{{ minutes }} minute{% unless minutes == 1 %}s{% endunless %}{% endif %}
+        {% if seconds > 0 %}{{ seconds }} second{% unless seconds == 1 %}s{% endunless %}{% endif %}
+      {%- endcapture %}
+    {% endif %}
+    {% if project.permalink == first_physics.permalink %}
+      {% include physics-summary.html %}
+    {% endif %}
+  {% endif %}
   <article class="work-card{% if forloop.first %} featured{% endif %}{% if project.wide %} wide{% endif %}">
     <a class="card-art" href="{{ project.url | relative_url }}" aria-label="{% if project.lesson_url %}View the project for{% else %}Read the case study for{% endif %} {{ project.card_title | escape }}"><img loading="lazy" width="1080" height="600" src="{{ '/assets/portfolio/' | append: project.asset | relative_url }}" alt="{{ project.alt | escape }}"></a>
     <div class="card-info">
-      <p class="kicker">{% if forloop.first %}<span class="featured-label">Featured project</span><span class="sep">/</span>{% endif %}{{ project.medium }}</p>
+      <p class="kicker">{% if forloop.first %}<span class="featured-label">Featured project</span><span class="sep">/</span>{% endif %}{{ video.medium | default: project.medium }}{% if video %} <span class="runtime"><span aria-hidden="true">·</span> <time datetime="PT{{ video.seconds }}S" aria-label="{{ spoken_time | strip | normalize_whitespace }}">{{ minutes }}:{% if seconds < 10 %}0{% endif %}{{ seconds }}</time>{% if project.lesson_url %} video{% endif %}</span>{% endif %}</p>
       <h3><a href="{{ project.url | relative_url }}">{{ project.card_title }}</a></h3>
       <p>{{ project.card_description }}</p>
       {% if project.lesson_url %}
