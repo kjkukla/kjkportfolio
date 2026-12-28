@@ -19,3 +19,15 @@ hookes-law-pivot-lab: { seconds: 639 }
 energy-walkthrough-part-1: { seconds: 2787 }
 energy-walkthrough-part-2: { seconds: 902 }
 momentum-and-impulse: { seconds: 474 }
+atwood-table-system: { seconds: 4, medium: "Camtasia animation" }
+atwood-table-two-blocks: { seconds: 7, medium: "Camtasia animation" }
+atwood-vertical-system: { seconds: 4, medium: "Camtasia animation" }
+atwood-vertical-two-blocks: { seconds: 8, medium: "Camtasia animation" }
+atwood-cart-acceleration: { seconds: 11, medium: "Pivot video lab" }
+motion-dots: { seconds: 2, medium: "Animation" }
+work-from-area: { seconds: 101, medium: "Camtasia video" }
+inelastic-equal-masses: { seconds: 7, medium: "Animation" }
+elastic-unequal-masses: { seconds: 4, medium: "Animation" }
+elastic-equal-masses: { seconds: 5, medium: "Animation" }
+elastic-collision-derivation: { seconds: 652, medium: "Camtasia video" }
+systems-and-gravitational-energy: { seconds: 841, medium: "Camtasia video" }

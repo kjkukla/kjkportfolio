@@ -2,13 +2,14 @@
 layout: project-story
 order: 3.75
 wide: true
-card_title: "UAM 3 · Velocity without time"
-card_description: "Where does the 2 in the velocity equation come from? I use a rectangle and a triangle to help students trace the algebra back to a graph."
-title: "Velocity without time"
+card_title: "Deriving UAM 3"
+card_description: "How can we determine final velocity without knowing elapsed time? Students use a velocity–time graph to derive the third kinematic equation for uniformly accelerated motion."
+title: "Deriving UAM 3"
 tab_title: "UAM 3"
-description: "Can you find a cart’s final velocity without knowing how long it moved? This one-page handout guides AP Physics 1 students through the third equation of uniformly accelerated motion (UAM 3)."
+description: "How can we determine final velocity without knowing elapsed time? I use the slope and area of a velocity–time graph to derive the third kinematic equation for uniformly accelerated motion and show where the factor of 2 comes from."
 category: "AP Physics 1"
-medium: "Visual derivation · Kukla/Hall"
+medium: "Kinematics · Kukla/Hall"
+card_medium: "AP Physics 1 · Kinematics · Kukla/Hall"
 asset: "uam-3.jpg"
 alt: "Kukla/Hall’s UAM 3 handout pairs the velocity equation with the two areas under a velocity–time graph."
 sample_url: "/assets/docs/UAM-3-Kukla-Hall.pdf"

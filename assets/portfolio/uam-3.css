@@ -17,3 +17,15 @@
 .uam-steps .line math { display: block; font-size: clamp(1.08rem,4.5vw,1.45rem); margin: .4rem 0 0; overflow-x: auto; padding: .2rem 0; text-align: left; }
 .uam-steps section:last-of-type .line:first-of-type .no { background: var(--green); color: white; }
 .uam-body h3 { text-wrap: balance; }
+
+.physics-steps { margin: 2.4rem 0 1.3rem; }
+.physics-steps h2:first-child { margin-bottom: .8rem; }
+.physics-steps .line math { font-size: clamp(1rem,4.1vw,1.42rem); max-width: 100%; math-style: normal; line-height: 1.4; }
+.physics-steps .line div { flex: 1; }
+.physics-steps .uam-steps section { margin: .85rem 0 1.4rem; }
+.physics-steps + p { margin-bottom: 1.8rem; }
+.lesson-video video[src$="-masses.mp4"] { aspect-ratio: 16 / 8; object-fit: contain; background: #fff; border: 1px solid var(--line); }
+@media (max-width: 385px) {
+  .physics-steps .line { gap: .25rem; }
+  .physics-steps .line math { font-size: clamp(.84rem,4.2vw,1rem); }
+}

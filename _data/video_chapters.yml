@@ -332,3 +332,52 @@ welcome-to-ap-physics-1:
       - [190, "Identify the angle in a conical pendulum"]
       - [213, "Use the pendulum’s motion to find gravity"]
       - [287, "Look ahead to AP Physics 2"]
+
+work-from-area:
+  - cues:
+      - [0, "Work and displacement"]
+      - [15, "Read the area under a force graph"]
+      - [30, "Locate the change at 12 m"]
+      - [34, "Find the work at constant force"]
+      - [41, "Find the work as the force decreases"]
+      - [49, "Add the two areas"]
+      - [64, "Connect net work and kinetic energy"]
+      - [78, "Use work to find final speed"]
+      - [90, "Compare velocity against time and displacement"]
+
+elastic-collision-derivation:
+  - cues:
+      - [0, "Two objects collide"]
+      - [37, "Use Newton’s third law at contact"]
+      - [84, "Compare the two impulses"]
+      - [124, "Add the changes in momentum"]
+      - [182, "Identify an elastic collision"]
+      - [206, "Find the shared velocity when objects stick"]
+      - [272, "Set up an elastic collision"]
+      - [300, "Write the momentum equation"]
+      - [356, "Rearrange the momentum terms"]
+      - [400, "Cancel the one-half in the kinetic energy equation"]
+      - [450, "Group the squared velocities by mass"]
+      - [460, "Factor the difference of squares"]
+      - [500, "Isolate the second final velocity"]
+      - [550, "Collect the terms for the first object"]
+      - [600, "Solve for the first final velocity"]
+      - [645, "Read the second final velocity"]
+
+systems-and-gravitational-energy:
+  - cues:
+      - [0, "Systems and energy"]
+      - [56, "Draw the system boundary"]
+      - [112, "Identify interactions inside a system"]
+      - [168, "Choose both marbles as the system"]
+      - [224, "Example 1 · A ball thrown upward"]
+      - [280, "Example 2 · A car rolls into a parked car"]
+      - [389, "Identify a closed system"]
+      - [445, "When to treat a system as isolated"]
+      - [488, "Define kinetic energy"]
+      - [501, "Read the kinetic energy equation"]
+      - [556, "Express a joule in base units"]
+      - [612, "Compare mass and kinetic energy"]
+      - [649, "Introduce potential energy"]
+      - [735, "Write gravitational potential energy"]
+      - [750, "Change the mass at a fixed height"]

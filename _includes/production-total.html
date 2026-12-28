@@ -1,4 +1,4 @@
-{% comment %}Count the algebra video and all physics case studies. Deduct each repeated lab identified in the chapter manifest. Sum the supplemental clips before rounding.{% endcomment %}
+{% comment %}Count the algebra video and all physics case studies. Deduct each repeated lab identified in the chapter manifest.{% endcomment %}
 {% assign produced = 0 %}
 {% assign case_count = 0 %}
 {% for item in projects %}
@@ -15,11 +15,7 @@
     {% endfor %}
   {% endif %}
 {% endfor %}
-{% assign extra = 0 %}
-{% for clip in site.data.additional_videos %}
-  {% assign extra = extra | plus: clip.seconds %}
-{% endfor %}
-{% assign combined = produced | plus: extra | round %}
+{% assign combined = produced | round %}
 {% assign produced_hours = combined | divided_by: 3600 | floor %}
 {% assign produced_minutes = combined | divided_by: 60 | floor | modulo: 60 %}
 {% assign produced_seconds = combined | modulo: 60 %}
@@ -29,15 +25,13 @@
     <a class="text-link" href="#physics-collection">Browse physics videos <span aria-hidden="true">↓</span></a>
   </div>
   <details>
-    <summary>See the breakdown and watch two samples</summary>
-    <p>The full {{ produced_hours }} hr {{ produced_minutes }} min {{ produced_seconds }} sec includes {{ case_count }} video projects on this site and {{ site.data.additional_videos.size }} additional physics videos and animations. I counted the Hooke’s Law lab once, even though it appears in two projects.</p>
+    <summary>See the breakdown and watch three samples</summary>
+    <p>The full {{ produced_hours }} hr {{ produced_minutes }} min {{ produced_seconds }} sec includes {{ case_count | minus: 1 }} AP Physics 1 videos and animations and one algebra video. I counted the Hooke’s Law lab once, even though it appears in two projects.</p>
     <ul role="list">
     {% for clip in site.data.additional_videos %}
-      {% if clip.sample %}
-        {% assign length = clip.seconds | round %}
-        {% assign tail = length | modulo: 60 %}
-        <li><a href="{{ clip.sample }}">{{ clip.title | escape }}</a> <time datetime="PT{{ length }}S">{{ length | divided_by: 60 | floor }}:{% if tail < 10 %}0{% endif %}{{ tail }}</time> · Google Drive</li>
-      {% endif %}
+      {% assign length = site.data.video_runtimes[clip.slug].seconds %}
+      {% assign tail = length | modulo: 60 %}
+      <li><a href="{{ '/projects/' | append: clip.slug | append: '/#video' | relative_url }}">{{ clip.title | escape }}</a> <time datetime="PT{{ length }}S">{{ length | divided_by: 60 | floor }}:{% if tail < 10 %}0{% endif %}{{ tail }}</time></li>
     {% endfor %}
     </ul>
   </details>

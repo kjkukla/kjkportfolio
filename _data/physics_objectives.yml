@@ -92,3 +92,63 @@ momentum-and-impulse:
   alt: "Before impact, a ball moves right at positive v. After it hits the wall, it moves left at negative v. The two arrows have equal length."
   context: "The ball rebounds at the same speed. Take right as positive."
   question: "Should the impulse from the wall be positive, negative, or zero?"
+
+atwood-table-system:
+  alt: "A hanging block labeled m₁ accelerates down as a block labeled m₂ accelerates right across a level table."
+  context: "One block falls while the other slides the same distance."
+  question: "If you double only the mass on the table, what changes about the pull?"
+
+atwood-table-two-blocks:
+  alt: "One block has tension up and weight down. The block on the table has balanced vertical forces and tension to the right."
+  context: "The string pulls each block toward the pulley."
+  question: "Which block has just one horizontal force?"
+
+atwood-vertical-system:
+  alt: "The heavier block m₁ accelerates down on the right of the pulley. The lighter block m₂ accelerates up on the left."
+  context: "The string keeps the two blocks moving equal distances."
+  question: "Why do we subtract the weights but add the masses?"
+
+atwood-vertical-two-blocks:
+  alt: "Both upward tension arrows have the same length. The heavier block’s weight exceeds tension and the lighter block’s weight is smaller."
+  context: "The pulley changes the string’s direction. An ideal string and pulley keep the tension equal on both sides."
+  question: "Which two weights set the lower and upper limits for the tension?"
+
+atwood-cart-acceleration:
+  alt: "Two views of a cart on a track mark the release point on the right and the finish on the left, separated by distance d."
+  context: "The cart starts from rest. Set the positive direction along the track toward the finish."
+  question: "Which term can you remove by choosing an origin, and which depends on how you release the cart?"
+
+motion-dots:
+  alt: "A row of dots spreads out to the right. A bracket under a later gap is longer than the bracket under an earlier one."
+  context: "The dots record the car’s position at equal time intervals."
+  question: "What would you need to know before using the gaps to calculate a speed in meters per second?"
+
+work-from-area:
+  alt: "Force stays at 4 N from 0 to 12 m and decreases linearly to zero at 20 m. A marks the rectangle and B marks the triangle."
+  context: "The block travels 20 m. The force starts to decrease at 12 m."
+  question: "What distance belongs under the triangle?"
+
+inelastic-equal-masses:
+  alt: "One block moves right at speed v toward a stationary block of equal mass. They leave together at half the incoming speed."
+  context: "One block is initially at rest. After impact, the blocks move as a pair."
+  question: "How can momentum stay the same while kinetic energy decreases?"
+
+elastic-unequal-masses:
+  alt: "A block of mass 2m moves right as a block of mass m moves left. After impact, the heavier block moves left at v/3 and the lighter one moves right at 5v/3."
+  context: "The blocks approach each other with equal speeds. The left block has twice the mass."
+  question: "Which direction does the total momentum point after impact?"
+
+elastic-equal-masses:
+  alt: "Two identical blocks exchange velocities. The first stops and the second leaves to the right at the incoming speed."
+  context: "Both blocks have mass m. Only the first moves before impact."
+  question: "Would momentum alone rule out the two blocks leaving together?"
+
+elastic-collision-derivation:
+  alt: "Masses m₁ and m₂ approach each other with signed velocities u₁ and u₂. The two final velocities v₁ and v₂ are unknown."
+  context: "The objects exchange momentum during a brief contact. The system receives negligible external impulse."
+  question: "What second relationship lets you solve for two unknown velocities?"
+
+systems-and-gravitational-energy:
+  alt: "A ball rises from an initial height to a final height above Earth. An upward arrow marks the difference in height."
+  context: "The ball rises after it leaves the hand. Ignore air resistance."
+  question: "How does your explanation change if you include Earth in the system?"
