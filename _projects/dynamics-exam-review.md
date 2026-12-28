@@ -28,7 +28,6 @@ permalink: /projects/dynamics-exam-review/
 </section>
 
 {% include lesson-video.html %}
-{% include exam-chapters.html %}
 
 <section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>

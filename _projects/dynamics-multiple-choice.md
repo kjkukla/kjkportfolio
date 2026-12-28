@@ -28,7 +28,7 @@ permalink: /projects/dynamics-multiple-choice/
 
 {% include lesson-video.html %}
 
-<p><a class="text-link" href="../dynamics-exam-review/?start=free-response#video">Continue to the free-response questions in the full review (2:18)</a></p>
+<p><a class="text-link" href="../dynamics-exam-review/?start=free-response#video">Continue to the free-response questions in the full review (2:19)</a></p>
 
 <section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>

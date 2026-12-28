@@ -28,7 +28,6 @@ permalink: /projects/spring-force-and-hookes-law/
 </section>
 
 {% include lesson-video.html %}
-{% include spring-chapters.html %}
 
 <p><a class="text-link" href="../hookes-law-pivot-lab/">Watch the Pivot lab on its own</a></p>
 

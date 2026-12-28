@@ -1,0 +1,334 @@
+# Times are whole seconds from the start of the individual MP4.
+# Page keys match the portfolio permalink. The first video comes from page.video_src.
+
+actual-vs-apparent-weight:
+  - cues:
+      - [0, "Compare actual and apparent weight"]
+      - [18, "Follow a rider inside the Rotor"]
+      - [62, "Identify the force that keeps the rider turning"]
+      - [93, "Compare the normal force with gravity"]
+      - [123, "What does a person actually feel?"]
+      - [213, "When do you feel heavier or lighter?"]
+      - [273, "Compare a spinning ride, a rocket and a dip in the road"]
+      - [373, "Read the scale at rest or at constant speed"]
+      - [387, "Explain a higher scale reading"]
+      - [433, "Explain a lower scale reading"]
+      - [464, "What does a scale read in free fall?"]
+      - [536, "Plan an experiment with the Rotor"]
+      - [555, "Identify the unknown and choose an equation"]
+      - [606, "Choose variables and collect data"]
+      - [735, "Predict the force versus speed graph"]
+      - [767, "Make the graph linear"]
+      - [862, "Interpret the slope"]
+      - [912, "Calculate the slope from the graph"]
+      - [944, "Use the slope to find the radius"]
+
+actual-vs-apparent-weight-part-2:
+  - cues:
+      - [0, "Plan the Rotor ride experiment"]
+      - [20, "Read the experimental design prompt"]
+      - [29, "Identify the unknown radius"]
+      - [50, "Choose the centripetal force equation"]
+      - [80, "Decide what to measure and hold constant"]
+      - [120, "Choose the speeds to test"]
+      - [150, "Measure the normal force and repeat trials"]
+      - [209, "Predict the shape of the graph"]
+      - [242, "Decide how to straighten the graph"]
+      - [282, "Plot normal force against speed squared"]
+      - [336, "Relate the slope to mass and radius"]
+      - [392, "Find the slope using two points"]
+      - [419, "Calculate the ride’s radius"]
+
+atwood-machine:
+  - cues:
+      - [0, "Explore the three-block system"]
+      - [7, "Read the pulley problem"]
+      - [17, "Identify the forces on the bottom block"]
+      - [59, "Draw the forces on the middle block"]
+      - [108, "Predict what happens when the bottom block is removed"]
+      - [126, "Find acceleration from two force diagrams"]
+      - [197, "Check the result with Newton’s second law"]
+      - [235, "Sketch velocity and acceleration over time"]
+
+centripetal-acceleration:
+  - cues:
+      - [0, "Plan a turntable experiment"]
+      - [10, "Read the experimental design question"]
+      - [44, "Can you measure centripetal acceleration directly?"]
+      - [55, "Connect force and centripetal acceleration"]
+      - [91, "Express speed in terms of radius and period"]
+      - [145, "Choose tools for measuring force and radius"]
+      - [196, "Plan the experimental procedure"]
+      - [223, "Identify the variables and controls"]
+      - [276, "Use the slope to test the equation"]
+
+centripetal-vs-linear-acceleration:
+  - cues:
+      - [0, "Compare two kinds of motion in a cone"]
+      - [8, "Follow a block sliding down the cone"]
+      - [39, "Tilt the axes and resolve the weight"]
+      - [70, "Balance forces perpendicular to the surface"]
+      - [93, "Follow the block in a horizontal circle"]
+      - [120, "Find the inward component of the normal force"]
+      - [161, "Balance the vertical forces"]
+      - [185, "Compare the two normal forces"]
+      - [216, "Explain the difference in apparent weight"]
+
+conical-pendulum:
+  - cues:
+      - [0, "Explore a conical pendulum"]
+      - [10, "Trace the bob’s circular path"]
+      - [30, "Compare vertical and horizontal tension"]
+      - [70, "Resolve tension using the string angle"]
+      - [94, "Find the radius from the string length"]
+      - [113, "Apply Newton’s second law vertically"]
+      - [165, "Set up the centripetal force equation"]
+      - [186, "Substitute for tension and cancel mass"]
+      - [219, "Find the speed of the bob"]
+
+dynamics-exam-review:
+  - cues:
+      - [0, "Dynamics exam · Multiple choice, set 1"]
+      - [11, "Question 1 · Compare tensions between three blocks"]
+      - [56, "Question 2 · Compare the forces on a stick and puck"]
+      - [77, "Question 3 · Find the net force on a ramp"]
+      - [92, "Question 4 · Analyze the block and hanging mass"]
+      - [118, "Question 5 · Compare velocity and acceleration"]
+      - [139, "Free response · Draw the forces on two blocks", "free-response"]
+      - [183, "Compare the force diagrams"]
+      - [209, "Add mass to the hanging block"]
+      - [228, "Analyze the angled pull on a block"]
+      - [235, "Compare three students’ force diagrams"]
+      - [298, "Calculate the horizontal acceleration"]
+      - [408, "Test how changing the angle affects acceleration"]
+      - [584, "Find the normal force as a box lifts off"]
+      - [697, "Choose a normal force versus time graph"]
+      - [765, "Multiple choice, set 2 · Find equations for tension"]
+      - [812, "Analyze a motorized cart and hanging block"]
+      - [884, "Analyze two unequal masses on a pulley"]
+      - [977, "Find the friction force on an incline"]
+      - [1046, "Can two students push a skateboard forward?"]
+
+dynamics-multiple-choice:
+  - cues:
+      - [0, "Review five dynamics questions"]
+      - [11, "Question 1 · Compare tensions between three blocks"]
+      - [56, "Question 2 · Compare the forces on a stick and puck"]
+      - [77, "Question 3 · Find the net force on a ramp"]
+      - [92, "Question 4 · Analyze the block and hanging mass"]
+      - [118, "Question 5 · Compare velocity and acceleration"]
+
+energy-walkthrough-part-1:
+  - title: Systems and energy
+    cues:
+      - [0, "Introduce the conservation laws"]
+      - [33, "Define a system and its surroundings"]
+      - [109, "Compare interactions within and between systems"]
+      - [152, "Decide what to include in a system"]
+      - [183, "Choose a system for a ball thrown upward"]
+      - [266, "Choose a system for two colliding cars"]
+      - [357, "Compare open and closed systems"]
+      - [449, "Track energy transfers and transformations"]
+      - [476, "Define kinetic energy"]
+      - [555, "Express a joule in SI units"]
+      - [592, "How do mass and speed affect kinetic energy?"]
+      - [649, "Introduce potential energy"]
+      - [713, "Connect gravitational energy to the Earth–object system"]
+      - [736, "Relate gravitational energy to mass and height"]
+      - [782, "Choose a zero height"]
+  - title: Energy graphs and springs
+    src: /assets/portfolio/energy-walkthrough-part-1-chapter-2.mp4
+    cues:
+      - [0, "Read energy versus time graphs"]
+      - [52, "Explain the curve for kinetic energy"]
+      - [112, "Explain the curve for gravitational energy"]
+      - [189, "Compare energy changes with distance fallen"]
+      - [296, "Explore the restoring force of a spring"]
+      - [351, "Apply Hooke’s law"]
+      - [418, "Calculate spring potential energy"]
+      - [454, "Change the spring constant"]
+      - [491, "Change the stretch distance"]
+  - title: Conservation of mechanical energy
+    src: /assets/portfolio/energy-walkthrough-part-1-chapter-3.mp4
+    cues:
+      - [0, "Review different forms of energy"]
+      - [48, "Distinguish an object, a system and its environment"]
+      - [98, "Review kinetic energy"]
+      - [137, "Define potential energy"]
+      - [168, "Review gravitational potential energy"]
+      - [215, "Review elastic potential energy"]
+      - [277, "Try three energy calculations"]
+      - [314, "Combine the forms of mechanical energy"]
+      - [389, "When is mechanical energy conserved?"]
+      - [475, "Set the energy before and after equal"]
+      - [501, "Set up the falling ball problem"]
+      - [598, "Identify the initial energy terms"]
+      - [700, "Identify the final energy terms"]
+      - [790, "Solve for the ball’s final speed"]
+  - title: Worked examples
+    src: /assets/portfolio/energy-walkthrough-part-1-chapter-4.mp4
+    cues:
+      - [0, "Review the worked examples"]
+      - [11, "Add the mechanical energy terms"]
+      - [23, "Calculate total energy for a moving mass"]
+      - [59, "Identify conservative forces"]
+      - [106, "Set up a before-and-after energy table"]
+      - [119, "Track a falling mass as it compresses a spring"]
+      - [169, "Find a projectile’s impact speed"]
+      - [207, "Find the speed at the bottom of a curved track"]
+      - [265, "Calculate how far the block travels horizontally"]
+      - [295, "Compare stretched and compressed springs"]
+      - [315, "Apply Hooke’s law"]
+      - [355, "Measure a spring constant with a hanging mass"]
+      - [386, "Graph spring force versus displacement"]
+      - [463, "Interpret the slope"]
+      - [472, "Find the energy stored in a vertical spring"]
+      - [568, "Calculate the speed of a spring-launched cart"]
+      - [586, "Find the spring constant at the end of a track"]
+
+energy-walkthrough-part-2:
+  - cues:
+      - [0, "Set the reference height"]
+      - [15, "Why do the energy graphs curve?"]
+      - [56, "Relate kinetic energy to time"]
+      - [124, "Relate gravitational energy to time"]
+      - [187, "Compare spring force and displacement"]
+      - [232, "Apply Hooke’s law"]
+      - [310, "Write the equation for spring potential energy"]
+      - [349, "Change the spring constant"]
+      - [385, "Double the stretch distance"]
+      - [410, "Review the forms of energy"]
+      - [454, "Define the system and its surroundings"]
+      - [507, "Review kinetic energy"]
+      - [542, "Review potential energy"]
+      - [571, "Connect gravitational energy to height"]
+      - [622, "Explore elastic potential energy"]
+      - [685, "Try three energy calculations"]
+      - [720, "Combine potential and kinetic energy"]
+      - [794, "When is mechanical energy conserved?"]
+      - [884, "Set up the before-and-after equation"]
+
+friction-as-the-centripetal-force:
+  - cues:
+      - [0, "Investigate a coin on a rotating plate"]
+      - [22, "Measure the speed at which the coin slips"]
+      - [40, "Relate frequency to revolutions per second"]
+      - [79, "Convert frequency to period"]
+      - [135, "Compare two expressions for the period"]
+      - [175, "Set friction equal to the required centripetal force"]
+      - [195, "Solve for the period squared"]
+      - [244, "Decide what to plot on each axis"]
+      - [293, "Identify the slope of the straight line"]
+      - [326, "Compare two ways to straighten the graph"]
+      - [362, "Isolate the coefficient of static friction"]
+      - [431, "Read the slope from the graph"]
+      - [458, "Calculate the coefficient of friction"]
+      - [487, "Try the square root method"]
+      - [561, "Compare the curved and straight graphs"]
+      - [618, "Use the slope from Graphical Analysis"]
+      - [651, "Interpret the correlation coefficient"]
+
+hookes-law-pivot-lab:
+  - cues:
+      - [0, "Set up the Hooke’s law lab"]
+      - [14, "Draw the forces on the hanging mass"]
+      - [49, "Match quantities to symbols and units"]
+      - [80, "Set up the data table"]
+      - [110, "Trial 1 · Set the reference position at 50 g"]
+      - [126, "Trial 2 · 200 g"]
+      - [157, "Trial 3 · 400 g"]
+      - [193, "Trial 4 · 600 g"]
+      - [223, "Trial 5 · 800 g"]
+      - [247, "Trial 6 · 1,050 g"]
+      - [291, "Trial 7 · 1,350 g"]
+      - [387, "Trial 8 · 2,150 g"]
+      - [444, "Trial 9 · 2,650 g"]
+      - [480, "Trial 10 · 3,150 g"]
+      - [505, "Record force and displacement"]
+      - [533, "Graph the data in Vernier Graphical Analysis"]
+      - [620, "Fit a straight line to the data"]
+      - [628, "Find the spring constant from the graph"]
+
+momentum-and-impulse:
+  - cues:
+      - [0, "Introduce momentum and impulse"]
+      - [17, "Observe a break shot on a pool table"]
+      - [60, "What counts as a collision?"]
+      - [119, "Introduce conservation of momentum"]
+      - [141, "Define momentum as a vector"]
+      - [166, "Start with Newton’s second law"]
+      - [216, "Connect a change in velocity to a change in momentum"]
+      - [262, "Write net force as the rate of change of momentum"]
+      - [301, "Can an object have momentum with no net force?"]
+      - [351, "Define impulse"]
+      - [377, "How does impulse change a ball’s momentum?"]
+      - [405, "State the impulse–momentum theorem"]
+      - [439, "Read the force versus time graph"]
+      - [449, "Compare the equations for impulse and work"]
+
+motion-sensor-lab:
+  - cues:
+      - [0, "Measure velocity with a motion sensor"]
+      - [13, "Set up the sensor"]
+      - [19, "Connect the sensor in Graphical Analysis"]
+      - [43, "Choose the graph and collection settings"]
+      - [71, "Record the cart’s motion"]
+      - [90, "Interpret the position versus time graph"]
+      - [113, "Zoom in on the straight section"]
+      - [123, "Select a data range and fit a line"]
+      - [135, "Find the time interval and interpret the fit"]
+      - [146, "Find velocity from the slope"]
+      - [163, "Check how well the line fits"]
+
+spring-force-and-hookes-law:
+  - title: Spring force and stiffness
+    cues:
+      - [0, "Introduce spring force and Hooke’s law"]
+      - [12, "Compare two springs at their relaxed lengths"]
+      - [58, "Hang a mass and let it settle"]
+      - [70, "Draw the forces at equilibrium"]
+      - [107, "Compare displacement for different masses"]
+      - [170, "Compare the stretch of two different springs"]
+      - [207, "Watch two identical springs oscillate"]
+      - [242, "Change the mass on one spring"]
+      - [280, "Compare the motion of different springs"]
+      - [325, "Identify what determines spring force"]
+      - [351, "Compare the directions of displacement and force"]
+      - [382, "Review the observations"]
+      - [396, "Introduce Robert Hooke and his law"]
+      - [433, "Explain the negative sign"]
+      - [486, "Check the units of the spring constant"]
+      - [516, "Read a force versus displacement graph"]
+  - title: Hooke’s Law Lab in Pivot
+    src: /assets/portfolio/hookes-law-pivot-lab.mp4
+    reuse: hookes-law-pivot-lab
+
+the-work-equation:
+  - cues:
+      - [0, "Explore positive work with a bowling ball"]
+      - [26, "What happens when the wall stops the ball?"]
+      - [42, "Identify the conditions for doing work"]
+      - [60, "Read the work equation"]
+      - [92, "Connect joules to newton-meters"]
+      - [125, "Decide which forces transfer energy"]
+      - [160, "Which displacement counts during the push?"]
+      - [194, "Find the angle between force and displacement"]
+      - [277, "Explain why the finger does positive work"]
+      - [295, "Calculate the work done by the finger"]
+      - [336, "Relate work to displacement"]
+      - [379, "Find the component of force that does work"]
+      - [438, "Why does a perpendicular force do zero work?"]
+      - [487, "Explain why the wall does negative work"]
+      - [581, "Predict the sign of gravity’s work on a falling ball"]
+
+welcome-to-ap-physics-1:
+  - cues:
+      - [0, "Welcome to AP Physics 1"]
+      - [10, "Explore the course and AP exam"]
+      - [42, "Review exams, labs and assignments"]
+      - [102, "Investigate friction on a roundabout"]
+      - [155, "Use the slope to find the coefficient of friction"]
+      - [180, "Preview the pendulum lab"]
+      - [190, "Identify the angle in a conical pendulum"]
+      - [213, "Use the pendulum’s motion to find gravity"]
+      - [287, "Look ahead to AP Physics 2"]

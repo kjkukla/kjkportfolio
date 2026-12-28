@@ -27,7 +27,6 @@ permalink: /projects/energy-walkthrough-part-1/
 </section>
 
 {% include lesson-video.html %}
-{% include energy-chapters.html %}
 
 <p><a class="text-link" href="../energy-walkthrough-part-2/">Continue to Part 2 — A closer look at energy graphs and springs</a></p>
 

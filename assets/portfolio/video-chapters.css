@@ -1,0 +1,54 @@
+/* Use the same compact chapter row as Completing the Square. */
+.video-chapters {
+  margin: 1rem 0 1.4rem;
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+  font: 500 1rem/1.35 var(--sans);
+}
+.video-chapters summary {
+  padding-block: .8rem;
+  min-height: 3rem;
+  cursor: pointer;
+  color: var(--green);
+}
+.video-chapters > summary {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  list-style: none;
+}
+.video-chapters > summary::-webkit-details-marker { display: none; }
+.video-chapters > summary span { margin-left: auto; font-size: .88rem; color: var(--muted); }
+.video-chapters > summary svg { flex-shrink: 0; }
+.video-chapters[open] > summary svg { transform: rotate(180deg); }
+.video-chapters > p { font-size: .92rem; color: var(--muted); margin: 0 0 .9rem; }
+.chapter-section summary {
+  padding-inline: .65rem;
+  border-top: 1px solid var(--line);
+  font-weight: 650;
+}
+.chapter-section summary::marker { color: #375942; }
+.chapter-section:has([aria-current]) summary { background: var(--soft); }
+.video-chapters ol { list-style: none; margin: 0; padding: 0; }
+.video-chapters li { margin: 0; padding: 0; border-top: 1px solid #dce3d8; }
+.video-chapters a {
+  display: grid;
+  grid-template-columns: 2.9rem minmax(0, 1fr);
+  gap: .55rem;
+  align-items: baseline;
+  padding: .7rem .55rem;
+  min-height: 2.85rem;
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+}
+.video-chapters a span:first-child { color: #375942; font-size: .9rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.video-chapters a[aria-current] { background: var(--soft); box-shadow: inset 3px 0 #42654c; font-weight: 650; }
+.video-chapters a:hover span:last-child, .video-chapters > summary:hover strong,
+.chapter-section summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+.video-chapters :focus-visible { outline: 3px solid #bd571c; outline-offset: -3px; }
+@media (max-width: 34rem) {
+  .video-chapters { font-size: .94rem; }
+  .video-chapters > summary span { font-size: .82rem; }
+}
+@media print { .video-chapters { display: none; } }
