@@ -192,3 +192,70 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Completing the square | student guide */
+.square-start, .square-guide, .square-resources, .lesson-example { scroll-margin-top: .5rem; }
+.square-start h2, .square-guide h2, .square-resources h2 { margin-top: .52rem; text-wrap: balance; }
+.square-start h3, .square-result h3 { font-size: 1.95rem; }
+.square-math { font: 1.19em/1.42 Georgia, "Times New Roman", serif; white-space: nowrap; }
+.square-prompt {
+  display: grid; align-items: center; grid-template-columns: 1fr auto; gap: 1.5rem;
+  padding: clamp(1.3rem, 3vw, 2rem); margin-block: 1.5rem 1.95rem;
+  background: var(--green); color: var(--paper); border-radius: .45rem;
+}
+.square-prompt .kicker { color: var(--mint); }
+.square-prompt .square-math { font-size: 2rem; text-align: center; }
+.square-prompt .square-choices { display: flex; flex-wrap: wrap; gap: .3rem 1rem; color: #ffcf87; font-size: 1rem; font-weight: 600; }
+.square-prompt p + p { margin-top: .5rem; }
+.square-check { font-size: 1rem; margin-bottom: 2.75rem; }
+.square-row { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; font-size: .9rem; color: var(--muted); }
+#square-count { font-weight: 600; font-variant-numeric: tabular-nums; }
+#square-progress { width: 100%; height: .4rem; display: block; border: none; border-radius: .25rem; overflow: hidden; background: var(--soft); accent-color: var(--green); margin-top: .85rem; }
+#square-progress[hidden] { display: none; }
+#square-progress::-webkit-progress-bar { background: var(--soft); }
+#square-progress::-webkit-progress-value { background: #42654c; }
+#square-progress::-moz-progress-bar { background: #42654c; }
+#square-tasks { padding: 0; list-style: none; margin: .55rem 0; }
+#square-tasks li, #square-tasks label { display: flex; align-items: center; gap: .8rem; }
+#square-tasks li { justify-content: space-between; border-bottom: 1px solid var(--line); }
+#square-tasks label { cursor: pointer; padding: .7rem 0; flex: 1; line-height: 1.45; }
+#square-tasks input { cursor: pointer; flex: none; width: 1.17rem; height: 1.17rem; margin: 0; accent-color: var(--green); }
+#square-tasks a, #square-reset { color: var(--green); font: 600 .89rem/1.4 var(--sans); padding: .8rem 0; }
+#square-reset { border: 0; background: transparent; padding-block: .4rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+#square-tasks input:focus-visible, #square-reset:focus-visible { outline: 3px solid #bd571c; outline-offset: 4px; }
+#square-timing, #square-stop { font-size: 1rem; margin-bottom: 1rem; }
+#square-stop { margin: 1rem 0 0; padding: 1rem 1.35rem; background: var(--soft); border-left: 3px solid #42654c; }
+.square-guide { margin-top: 3.1rem; }
+.square-guide ol { list-style: none; padding: 0; margin: 1.5rem 0 0; counter-reset: line; }
+.square-guide li {
+  display: grid; grid-template-columns: auto 1.55fr 1fr; align-items: start; gap: 1rem;
+  padding-block: 1.35rem; border-top: 1px solid var(--line); counter-increment: line;
+}
+.square-guide li::before {
+  content: counter(line); display: grid; place-content: center; border-radius: 50%;
+  font-size: .96rem; font-weight: 600; width: 1.85rem; height: 1.85rem; background: var(--soft); color: #325d49;
+}
+.square-guide li h3, .square-downloads h3 { font: 600 1.08rem/1.48 var(--sans); }
+.square-guide li p, .square-downloads p, .square-result p { font-size: 1rem; color: var(--muted); margin-top: .38rem; }
+.square-guide li .square-math { text-align: center; align-self: center; line-height: 1.65; }
+.square-guide li strong { color: #325d49; }
+.square-result { background: var(--soft); padding: 1.5rem; border-radius: .4rem; }
+.square-result p { color: var(--ink); }
+.square-guide + .lesson-practice { margin-bottom: 2.75rem; }
+.square-resources { padding-bottom: 2.8rem; margin-bottom: 2.8rem; border-bottom: 1px solid var(--line); }
+.square-resources .button { margin-top: 1.25rem; }
+.square-downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 1.45rem; margin: 1.8rem 0 1rem; }
+.square-downloads > div { display: flex; flex-direction: column; border-top: 2px solid #527051; padding-top: .9rem; }
+.square-downloads p { margin-bottom: .75rem; }
+.square-downloads small { color: var(--muted); font-size: .9rem; margin-top: auto; }
+@media (max-width: 41rem) {
+  .square-prompt, .square-downloads { grid-template-columns: minmax(0, 1fr); }
+  .square-prompt .square-math { text-align: left; }
+  .square-prompt .square-choices { gap: .3rem .82rem; font-size: .95rem; }
+  .square-prompt { gap: .8rem; }
+  .square-guide li { grid-template-columns: auto minmax(0, 1fr); gap: .52rem .72rem; }
+  .square-guide li .square-math { grid-column: 2; text-align: left; font-size: 1.27rem; }
+  .square-guide li h3 { font-size: 1.02rem; }
+  .square-check, #square-tasks label { font-size: .96rem; }
+  #square-tasks li, #square-tasks label { gap: .65rem; }
+}

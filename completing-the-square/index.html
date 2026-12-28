@@ -377,8 +377,15 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
  #stage>.board .eq{font-size:1.33rem}
  #stage:has(.ornament) .eq{font-size:2rem}
 }
+.study-links{display:grid;gap:.58rem;font-size:.96rem;font-weight:600;margin-top:.85rem}
+.study-links a{width:fit-content}
+.ticket-review{margin-top:1rem;font-weight:600}
+.reading .ticket-review{font-size:.95rem}
+#play:disabled{opacity:1;cursor:default;background:var(--soft);border-color:var(--soft)}
+#resource-link{text-align:center}
+@media(max-width:34rem){.controls:has(#resource-link:not([hidden])){flex-wrap:wrap}#resource-link{flex-basis:100%}}
 @media print{
- .mast nav,.watch,#interactive,.footer,.skip,#print,.mast-inner,summary:after{display:none!important}
+ .mast nav,.watch,#interactive,.footer,.skip,#print,.mast-inner,.study-links,summary:after{display:none!important}
  .mast,body{color:#111;background:white}
  .frame{width:100%}
  .intro{padding:0 0 1rem}
@@ -401,10 +408,10 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
 <header class="mast">
   <div class="frame mast-inner">
     <a class="signature" href="https://kjkukla.github.io/kjkportfolio/" aria-label="Kevin J. Kukla, PhD, portfolio"><span class="monogram" aria-hidden="true">K</span><span>Kevin J. Kukla<span class="degree">, PhD</span></span></a>
-    <nav aria-label="Portfolio"><a href="../projects/completing-the-square/#video">Lesson video</a><a class="contact-nav" href="#review">Study notes</a></nav>
+    <nav aria-label="Portfolio"><a href="../projects/completing-the-square/#start">Lesson guide</a><a class="contact-nav" href="#review">Study notes</a></nav>
   </div>
   <div class="frame intro">
-    <div><div class="kicker">Interactive lesson <span>/</span> 5 min</div><h1>Completing <em>the square</em></h1></div>
+    <div><div class="kicker">Interactive lesson <span>/</span> Algebra</div><h1>Completing <em>the square</em></h1></div>
     <div class="watch" hidden id="watch">
       <button id="play" class="button light" type="button"><span aria-hidden="true">▶</span> Play lesson</button>
       <div class="player"><small id="time">0:00 / 5:00</small><input id="progress" type="range" min="0" max="300" step="1" value="0" aria-label="Lesson playback position"></div>
@@ -415,17 +422,22 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
   <noscript><h2>Which value of t gives no real solutions?</h2><p>For 3x² − 6x = t, choose −4, −3, −1, or 1. Read the worked solution below. Turn on JavaScript to try the interactive lesson.</p></noscript>
   <section id="interactive" hidden aria-label="Interactive lesson">
     <nav id="steps" aria-label="Lesson steps"></nav>
-    <div id="mode">Choose an answer to work at your own pace, or play the five-minute lesson with on-screen explanations.</div>
+    <div id="mode">Choose an answer and read the feedback. Work at your own pace, or press Play for a guided example.</div>
     <div id="stage"></div>
     <div class="controls">
       <button type="button" class="quiet" id="prev">← Back</button>
       <button type="button" class="quiet" id="reset" title="Clear answers and go to the beginning">Start over</button>
       <button type="button" class="button" id="next">Next →</button>
-      <a class="button" id="case-link" href="../projects/completing-the-square/#case-study" hidden>Read the case study →</a>
+      <a class="button" id="resource-link" href="../projects/completing-the-square/#resources" hidden>Review &amp; download notes →</a>
     </div>
   </section>
   <section id="review" aria-labelledby="notes-title">
-    <div><div class="kicker">Study notes</div><h2 id="notes-title">Check your reasoning</h2><button class="quiet" id="print" hidden>Print study notes ↗</button></div>
+    <div><div class="kicker">Study notes</div><h2 id="notes-title">Check your reasoning</h2><button class="quiet" id="print" hidden>Print study notes ↗</button>
+      <nav class="study-links" aria-label="Lesson resources">
+        <a href="../projects/completing-the-square/#start">Lesson checklist</a>
+        <a href="../projects/completing-the-square/#guide">Six-step guide</a>
+        <a href="../projects/completing-the-square/#resources">Video review and PDFs</a>
+      </nav></div>
     <div class="notes">
       <details id="worked"><summary>How do the steps fit together?</summary>
       <div class="inner">
@@ -546,6 +558,9 @@ const scenes=[
 const fmt=n=>String(n).replace('-','−');
 const clock=n=>Math.floor(n/60)+':'+String(Math.floor(n)%60).padStart(2,'0');
 const answers=new Map(), first=new Map();
+const exitSteps=[9,10,11];
+let submitted=false;
+function takingTicket(){return !submitted && exitSteps.includes(index);}
 let elapsed=0,playing=false,at=0,t=-4,index=0,shown=false,anim=null;
 function chart(v){
  const y=147-30*v;
@@ -577,11 +592,10 @@ function move(v){
  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.t)===t)));
 }
 function summary(){
- let total=[9,10,11].filter(i=>answers.get(i)===scenes[i].correct).length;
- let attempt=[9,10,11].filter(i=>first.has(i)).length;
- const links=[9,10,11].map((i,n)=>'<button class="review-item" data-review="'+i+'"><span>'+['Complete the square','Find the inequality','Explain the boundary'][n]+'</span><b>'+(answers.get(i)===scenes[i].correct?'Correct ✓':first.has(i)?'Try again →':'Try it →')+'</b></button>').join('');
- const message=total===3?'You answered all three questions correctly.':!attempt?'Check your understanding with the three exit questions.':total+' of 3 correct so far. Select a question to revisit it.';
- return '<div class="reading">'+tag('Lesson summary')+'<h2 tabindex="-1">Why −4 works</h2><p>The smallest value of 3<i>x</i>² − 6<i>x</i> is −3. It occurs at <i>x</i> = 1. The expression can never reach −4.</p><p class="summary-note">'+message+'</p><div class="review-links">'+links+'</div></div>'+board('Original problem',eq(initial)+eq('3(<i>x</i> − 1)² − 3 = <i>t</i>')+eq('<mark><i>t</i> &lt; −3</mark>'),'A) −4 is the only choice below the minimum. At −3, the graph touches the line once.');
+ let total=exitSteps.filter(i=>answers.get(i)===scenes[i].correct).length;
+ const links=exitSteps.map((i,n)=>'<button class="review-item" data-review="'+i+'"><span>'+['Complete the square','Find the inequality','Explain the boundary'][n]+'</span><b>'+(answers.get(i)===scenes[i].correct?'Correct ✓':first.has(i)?'Try again →':'Try it →')+'</b></button>').join('');
+ const message=total===3?'You answered all three questions correctly.':total+' of 3 correct so far. Select a question to revisit it.';
+ return '<div class="reading">'+tag('Lesson summary')+'<h2 tabindex="-1">Your exit ticket</h2><p class="summary-note">'+message+'</p><div class="review-links">'+links+'</div><p class="ticket-review"><a href="../projects/completing-the-square/#review-video">Watch the final minute of the video</a></p></div>'+board('Check your reasoning',eq('<i>x</i>² − 4<i>x</i> = <i>k</i>')+eq('(<i>x</i> − 2)² = <i>k</i> + 4')+eq('<mark><i>k</i> &lt; −4</mark>'),'Half of −4 is −2. Squaring −2 gives 4. There are no real solutions when k + 4 is negative. At k = −4 the square is zero, so x = 2 works.');
 }
 function givenFeedback(i,a){
  const s=scenes[i];
@@ -597,21 +611,32 @@ function show(feedback=false){
  });
  $('prev').disabled=index===0;
  $('next').hidden=done;
- $('case-link').hidden=!done;
+ $('resource-link').hidden=!done;
+ $('next').disabled=takingTicket() && a==null;
  $('next').textContent=index===11?'See results →':index===8?'Start exit ticket →':index===0?'Explore →':'Next →';
  if(done){$('stage').innerHTML=summary();return;}
- const choicesHTML=s.graph?graphInputs():'<div class="choices'+(s.long?' long':'')+'" role="group" aria-labelledby="question">'+s.choices.map((c,i)=>'<button type="button" data-a="'+i+'" aria-pressed="'+(a===i)+'" class="'+(a===i?(s.predict?'chosen':i===s.correct?'correct':'retry'):'')+'">'+(s.choices===choices?'<small>'+('ABCD'[i])+'</small>':'')+'<span>'+c.replace(/</g,'&lt;')+'</span></button>').join('')+'</div>';
- let message=feedback?s.explain:a!=null?givenFeedback(index,a):'';
+ const independent=takingTicket();
+ if(independent)feedback=false;
+ const choicesHTML=s.graph?graphInputs():'<div class="choices'+(s.long?' long':'')+'" role="group" aria-labelledby="question">'+s.choices.map((c,i)=>'<button type="button" data-a="'+i+'" aria-pressed="'+(a===i)+'" class="'+(a===i?(s.predict||independent?'chosen':i===s.correct?'correct':'retry'):'')+'">'+(s.choices===choices?'<small>'+('ABCD'[i])+'</small>':'')+'<span>'+c.replace(/</g,'&lt;')+'</span></button>').join('')+'</div>';
+ let message=independent?(a==null?'Choose an answer to continue.':'Answer saved. You can change it before you see your results.'):feedback?s.explain:a!=null?givenFeedback(index,a):'';
  const reminder=index===8&&answers.has(0)?'<p class="recall">You predicted '+choices[answers.get(0)]+'.</p>':'';
  const step=tag('Step '+String(index+1).padStart(2,'0')+' of 12 <span>/</span> '+clock(s.start));
- const explainButton=s.graph?'':'<button type="button" class="quiet reveal" data-show aria-expanded="'+feedback+'">'+(feedback?'Hide explanation':'Show explanation')+'</button>';
- const work=s.graph?graphBoard():s.visual(feedback||a===s.correct);
- $('stage').innerHTML='<div class="reading">'+step+'<h2 id="question" tabindex="-1">'+s.title+'</h2><p>'+s.text+'</p>'+reminder+choicesHTML+'<div class="feedback'+(!feedback&&a!=null&&!s.predict&&a!==s.correct?' caution':'')+'" role="status">'+message+'</div>'+explainButton+'</div>'+work;
+ const explainButton=s.graph||independent?'':'<button type="button" class="quiet reveal" data-show aria-expanded="'+feedback+'">'+(feedback?'Hide explanation':'Show explanation')+'</button>';
+ const work=independent
+   ?board('Exit ticket · '+(index-8)+' of 3',eq('<i>x</i>² − 4<i>x</i> = <i>k</i>'),['Work on paper. Show what you add to each side.','Use your completed square to find the values of k.','Test your boundary value in the original equation.'][index-9])
+   :s.graph?graphBoard():s.visual(feedback||a===s.correct);
+ $('stage').innerHTML='<div class="reading">'+step+'<h2 id="question" tabindex="-1">'+s.title+'</h2><p>'+s.text+'</p>'+reminder+choicesHTML+'<div class="feedback'+(!independent&&!feedback&&a!=null&&!s.predict&&a!==s.correct?' caution':'')+'" role="status">'+message+'</div>'+explainButton+'</div>'+work;
  if(s.graph) $('level').addEventListener('input',e=>{pause();move(Number(e.target.value));});
 }
 function label(){
+ $('play').disabled=takingTicket();
+ if(takingTicket()){
+   $('play').textContent='Your turn';
+   $('mode').textContent='Exit ticket · Set your notes aside. Answer all three questions, then select See results to check your work.';
+   return;
+ }
  $('play').innerHTML=playing?'<span aria-hidden="true">Ⅱ</span> Pause lesson':elapsed===300?'<span aria-hidden="true">↻</span> Replay lesson':elapsed===0?'<span aria-hidden="true">▶</span> Play lesson':'<span aria-hidden="true">▶</span> Resume lesson';
- $('mode').textContent=playing?'Playing without audio. Choose an answer or move the line to pause.':elapsed===300?'Review your answers or play the lesson again.':'Choose an answer for feedback, or play the five-minute lesson. All explanations appear on screen.';
+ $('mode').textContent=playing?'Playing without audio. Choose an answer or move the line to pause.':elapsed===300?'Review your answers or play the lesson again.':submitted?'Select a question to review the feedback or return to your results.':'Choose an answer for feedback, or select Play lesson for a guided example. Playback pauses at the exit ticket.';
 }
 function setClock(){
  $('progress').value=Math.floor(elapsed);
@@ -622,6 +647,12 @@ function pause(){
  if(playing){clearInterval(anim);playing=false;label();}
 }
 function seek(value,focus=false){
+ // Scrubbing and autoplay cannot skip an unanswered exit question.
+ if(!submitted && value>=times[4]){
+   const missing=exitSteps.find(i=>!answers.has(i));
+   if(missing!==undefined)value=Math.min(value,scenes[missing].start);
+   else if(value>=300)value=scenes[11].start;
+ }
  elapsed=Math.max(0,Math.min(300,value));
  setClock();
  index=elapsed>=300?scenes.length:scenes.findLastIndex(s=>s.start<=elapsed);
@@ -639,6 +670,7 @@ function revealAt(i,time){
 function graphAt(time){return time<203?-4:time<211?-3:-1;}
 function tick(){
  const sec=Math.min(300,(performance.now()-at)/1000);
+ if(!submitted && sec>=times[4]){pause();seek(times[4]);return;}
  if(sec===300){pause();seek(300);return;}
  if(sec>=(scenes[index+1]?.start||300)){seek(sec);return;}
  elapsed=sec;setClock();
@@ -646,6 +678,7 @@ function tick(){
  if(index===7&&t!==graphAt(elapsed))move(graphAt(elapsed));
 }
 function play(){
+ if(takingTicket())return;
  if(playing){pause();return;}
  if(elapsed===300)restart();
  if($('stage').getBoundingClientRect().bottom > innerHeight) $('watch').scrollIntoView({block:'start'});
@@ -653,7 +686,7 @@ function play(){
  anim=setInterval(tick,200);
 }
 function jump(i,focus=true){pause();seek(scenes[i]?.start??300,focus);}
-function restart(){pause();first.clear();answers.clear();t=-4;seek(0);}
+function restart(){pause();submitted=false;first.clear();answers.clear();t=-4;seek(0);}
 $('steps').innerHTML=phases.map((name,i)=>'<button type="button" data-phase="'+i+'" aria-label="'+name+', '+clock(times[i])+'"><span class="num">0'+(i+1)+'</span><span class="full">'+name+'</span><span class="short">'+shortNames[i]+'</span></button>').join('');
 $('steps').addEventListener('click',e=>{
  const b=e.target.closest('[data-phase]');if(b)jump(startPages[Number(b.dataset.phase)]);
@@ -680,7 +713,15 @@ $('stage').addEventListener('click',e=>{
  if(panel.getBoundingClientRect().bottom>innerHeight)panel.scrollIntoView({block:'nearest'});
 });
 $('prev').onclick=()=>{if(index>0)jump(index-1);};
-$('next').onclick=()=>jump(index+1);
+$('next').onclick=()=>{
+ if(takingTicket() && !answers.has(index))return;
+ if(index===11 && !submitted){
+   const missing=exitSteps.find(i=>!answers.has(i));
+   if(missing!==undefined){jump(missing);return;}
+   submitted=true;
+ }
+ jump(index+1);
+};
 $('reset').onclick=()=>{restart();$('lesson').scrollIntoView({block:'start'});};
 $('play').onclick=play;
 $('progress').addEventListener('input',e=>{pause();seek(Number(e.target.value));});
@@ -692,7 +733,9 @@ window.addEventListener('beforeprint',()=>{original=[...document.querySelectorAl
 window.addEventListener('afterprint',()=>original.forEach(d=>d.open=false));
 seek(0);
 function openSection(){
- if(location.hash==='#exit-ticket'){
+ if(location.hash==='#graph'){
+   jump(startPages[3]);
+ } else if(location.hash==='#exit-ticket'){
    jump(startPages[4]);
  } else if(location.hash==='#worked'){
    pause();
