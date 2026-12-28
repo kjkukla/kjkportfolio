@@ -1,0 +1,708 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Course Certificates API",
+    "version": "1.0.0",
+    "description": "Fictional course records for a local demonstration. Start server.py on your machine. Enter demo-token as the bearer token. Restart the server to reset all issued records."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765/v1",
+      "description": "Local Python example"
+    }
+  ],
+  "security": [
+    {
+      "demoBearer": []
+    }
+  ],
+  "paths": {
+    "/enrollments/{enrollment_id}/eligibility": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "enrollment_id",
+          "description": "Registration to check. The demo includes three enrollments.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "description": "One learner's registration in one course. Use enr_101, enr_102 or enr_103.",
+            "pattern": "^enr_[0-9]{3}$",
+            "examples": [
+              "enr_101"
+            ]
+          },
+          "example": "enr_101"
+        }
+      ],
+      "get": {
+        "summary": "Check eligibility",
+        "operationId": "checkEligibility",
+        "description": "Read both requirements. A successful lookup returns 200 even when the learner does not qualify.",
+        "responses": {
+          "200": {
+            "description": "Enrollment found. Read eligible before issuing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Eligibility"
+                },
+                "examples": {
+                  "enr_101": {
+                    "value": {
+                      "enrollment_id": "enr_101",
+                      "course_title": "Workplace Safety",
+                      "lessons_completed": 8,
+                      "lessons_required": 8,
+                      "score": 92,
+                      "passing_score": 80,
+                      "eligible": true,
+                      "unmet": []
+                    }
+                  },
+                  "enr_102": {
+                    "value": {
+                      "enrollment_id": "enr_102",
+                      "course_title": "Workplace Safety",
+                      "lessons_completed": 8,
+                      "lessons_required": 8,
+                      "score": 74,
+                      "passing_score": 80,
+                      "eligible": false,
+                      "unmet": [
+                        "score_too_low"
+                      ]
+                    }
+                  },
+                  "enr_103": {
+                    "value": {
+                      "enrollment_id": "enr_103",
+                      "course_title": "Workplace Safety",
+                      "lessons_completed": 6,
+                      "lessons_required": 8,
+                      "score": 90,
+                      "passing_score": 80,
+                      "eligible": false,
+                      "unmet": [
+                        "lessons_incomplete"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The bearer token is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unauthorized": {
+                    "value": {
+                      "error": {
+                        "code": "unauthorized",
+                        "message": "Use the demo bearer token."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Bearer authentication challenge.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Bearer realm=\"demo\""
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown enrollment ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "enrollment_not_found": {
+                    "value": {
+                      "error": {
+                        "code": "enrollment_not_found",
+                        "message": "Choose a sample enrollment ID."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/enrollments/{enrollment_id}/certificate": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "enrollment_id",
+          "description": "Registration to check. The demo includes three enrollments.",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "description": "One learner's registration in one course. Use enr_101, enr_102 or enr_103.",
+            "pattern": "^enr_[0-9]{3}$",
+            "examples": [
+              "enr_101"
+            ]
+          },
+          "example": "enr_101"
+        }
+      ],
+      "put": {
+        "summary": "Issue a certificate",
+        "operationId": "issueCertificate",
+        "description": "Send at most 4096 bytes of UTF-8 JSON. Issuing twice with the same language returns the original record. A different language conflicts with an existing certificate.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueCertificate"
+              },
+              "examples": {
+                "english": {
+                  "value": {
+                    "language": "en"
+                  }
+                },
+                "spanish": {
+                  "value": {
+                    "language": "es"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Certificate created. Save certificate_id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Certificate"
+                },
+                "examples": {
+                  "issued": {
+                    "value": {
+                      "certificate_id": "cert_101",
+                      "enrollment_id": "enr_101",
+                      "course_title": "Workplace Safety",
+                      "language": "en",
+                      "issued_at": "2026-10-14T16:30:00Z"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "description": "Relative path to the new record.",
+                "schema": {
+                  "type": "string",
+                  "format": "uri-reference"
+                },
+                "example": "/v1/enrollments/enr_101/certificate"
+              }
+            }
+          },
+          "200": {
+            "description": "The same certificate already exists. Reuse its ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Certificate"
+                },
+                "examples": {
+                  "issued": {
+                    "value": {
+                      "certificate_id": "cert_101",
+                      "enrollment_id": "enr_101",
+                      "course_title": "Workplace Safety",
+                      "language": "en",
+                      "issued_at": "2026-10-14T16:30:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request body is empty, malformed, or contains duplicate keys.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalid_json": {
+                    "value": {
+                      "error": {
+                        "code": "invalid_json",
+                        "message": "Send valid UTF-8 JSON with unique keys."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The bearer token is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unauthorized": {
+                    "value": {
+                      "error": {
+                        "code": "unauthorized",
+                        "message": "Use the demo bearer token."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Bearer authentication challenge.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Bearer realm=\"demo\""
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown enrollment ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "enrollment_not_found": {
+                    "value": {
+                      "error": {
+                        "code": "enrollment_not_found",
+                        "message": "Choose a sample enrollment ID."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Inspect error.code for an unmet requirement or a language conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "not_eligible": {
+                    "value": {
+                      "error": {
+                        "code": "not_eligible",
+                        "message": "Complete the remaining requirements.",
+                        "unmet": [
+                          "score_too_low"
+                        ]
+                      }
+                    }
+                  },
+                  "language_conflict": {
+                    "value": {
+                      "error": {
+                        "code": "language_conflict",
+                        "message": "Retrieve the existing certificate."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request exceeds 4096 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "body_too_large": {
+                    "value": {
+                      "error": {
+                        "code": "body_too_large",
+                        "message": "Limit the body to 4096 bytes."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Set the request media type to application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported_media_type": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_media_type",
+                        "message": "Send Content-Type: application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The JSON does not match the required object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalid_body": {
+                    "value": {
+                      "error": {
+                        "code": "invalid_body",
+                        "message": "Send only language with value en or es."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Retrieve a certificate",
+        "operationId": "getCertificate",
+        "description": "Read the stored JSON record for an enrollment. The service does not generate a PDF.",
+        "responses": {
+          "200": {
+            "description": "Certificate found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Certificate"
+                },
+                "examples": {
+                  "issued": {
+                    "value": {
+                      "certificate_id": "cert_101",
+                      "enrollment_id": "enr_101",
+                      "course_title": "Workplace Safety",
+                      "language": "en",
+                      "issued_at": "2026-10-14T16:30:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The bearer token is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unauthorized": {
+                    "value": {
+                      "error": {
+                        "code": "unauthorized",
+                        "message": "Use the demo bearer token."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Bearer authentication challenge.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Bearer realm=\"demo\""
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown enrollment ID, or no certificate for this enrollment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "enrollment_not_found": {
+                    "value": {
+                      "error": {
+                        "code": "enrollment_not_found",
+                        "message": "Choose a sample enrollment ID."
+                      }
+                    }
+                  },
+                  "certificate_not_found": {
+                    "value": {
+                      "error": {
+                        "code": "certificate_not_found",
+                        "message": "No certificate has been issued."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "demoBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Use demo-token only with the local sample. No real account is needed."
+      }
+    },
+    "schemas": {
+      "Eligibility": {
+        "type": "object",
+        "properties": {
+          "enrollment_id": {
+            "type": "string",
+            "description": "One learner's registration in one course. Use enr_101, enr_102 or enr_103.",
+            "pattern": "^enr_[0-9]{3}$",
+            "examples": [
+              "enr_101"
+            ]
+          },
+          "course_title": {
+            "type": "string",
+            "description": "Course title as stored in the training portal.",
+            "examples": [
+              "Workplace Safety"
+            ]
+          },
+          "lessons_completed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8,
+            "description": "Number of lessons finished."
+          },
+          "lessons_required": {
+            "type": "integer",
+            "const": 8,
+            "description": "All eight lessons are required."
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Most recent assessment score in whole percentage points."
+          },
+          "passing_score": {
+            "type": "integer",
+            "const": 80,
+            "description": "Minimum passing score, inclusive."
+          },
+          "eligible": {
+            "type": "boolean",
+            "description": "True when all lessons are complete and score is at least passing_score."
+          },
+          "unmet": {
+            "type": "array",
+            "description": "Requirements that still block issuance. Empty when eligible.",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "description": "Reason code.",
+              "enum": [
+                "lessons_incomplete",
+                "score_too_low"
+              ]
+            }
+          }
+        },
+        "required": [
+          "enrollment_id",
+          "course_title",
+          "lessons_completed",
+          "lessons_required",
+          "score",
+          "passing_score",
+          "eligible",
+          "unmet"
+        ],
+        "additionalProperties": false
+      },
+      "IssueCertificate": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "description": "Language of the certificate record. en selects English and es selects Spanish.",
+            "enum": [
+              "en",
+              "es"
+            ]
+          }
+        },
+        "required": [
+          "language"
+        ],
+        "additionalProperties": false
+      },
+      "Certificate": {
+        "type": "object",
+        "properties": {
+          "certificate_id": {
+            "type": "string",
+            "description": "Stable record ID for this enrollment.",
+            "pattern": "^cert_[0-9]{3}$"
+          },
+          "enrollment_id": {
+            "type": "string",
+            "description": "One learner's registration in one course. Use enr_101, enr_102 or enr_103.",
+            "pattern": "^enr_[0-9]{3}$",
+            "examples": [
+              "enr_101"
+            ]
+          },
+          "course_title": {
+            "type": "string",
+            "description": "Course title as stored in the training portal.",
+            "examples": [
+              "Workplace Safety"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "description": "Language of the certificate record. en selects English and es selects Spanish.",
+            "enum": [
+              "en",
+              "es"
+            ]
+          },
+          "issued_at": {
+            "type": "string",
+            "description": "UTC time of first issue. Replays preserve this value.",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "certificate_id",
+          "enrollment_id",
+          "course_title",
+          "language",
+          "issued_at"
+        ],
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Use this stable value to select a recovery action.",
+                "enum": [
+                  "invalid_json",
+                  "unauthorized",
+                  "enrollment_not_found",
+                  "certificate_not_found",
+                  "not_eligible",
+                  "language_conflict",
+                  "body_too_large",
+                  "unsupported_media_type",
+                  "invalid_body"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "description": "Diagnostic text for a developer."
+              },
+              "unmet": {
+                "type": "array",
+                "description": "Requirements that still block issuance. Empty when eligible.",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "description": "Reason code.",
+                  "enum": [
+                    "lessons_incomplete",
+                    "score_too_low"
+                  ]
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "additionalProperties": false,
+            "if": {
+              "properties": {
+                "code": {
+                  "const": "not_eligible"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "unmet"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "unmet"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

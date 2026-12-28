@@ -1,0 +1,30 @@
+---
+layout: project-story
+order: 1.5
+wide: true
+card_title: "Course Certificates API"
+card_description: "A learner finishes every lesson. Should the training portal issue a certificate? In this interactive guide, developers can try three enrollments and see how the API handles each one."
+title: "Course Certificates API"
+description: "A developer guide for a sample training portal, with a request simulator, tested cURL and Python examples, and an OpenAPI definition."
+category: "Technical writing"
+medium: "API documentation"
+asset: "course-certificates.webp"
+alt: "The Course Certificates API guide alongside a PUT request and the JSON record returned when a certificate is first issued."
+sample_url: "/course-certificates/"
+sample_label: "Try the guide"
+permalink: /projects/course-certificates-api/
+---
+
+<p><a class="text-link" href="{{ '/course-certificates/guide.pdf' | relative_url }}">Read the five-page PDF</a></p>
+
+## What does a successful request tell us?
+
+A learner finishes all eight lessons in a workplace safety course and scores 74% on the assessment. The portal asks the API whether the learner qualifies for a certificate. The response starts with **200 OK**. What should the portal display?
+
+I built this example around a distinction that’s easy to miss. The status tells the developer that the lookup succeeded. The field `eligible` tells the portal whether to offer a certificate. In this case, the learner needs at least 80%, so the useful next step is to offer a retake.
+
+## What happens if the connection drops?
+
+A request to issue a certificate can reach the server even if the response never reaches the app. To show developers how to recover, I put a repeatable example in the guide. They can send the same request twice and compare the certificate ID and issue time. Both stay the same.
+
+The browser simulator uses fictional records. Developers who want to test their own code can run the example service locally and compare its responses with the [OpenAPI definition]({{ '/course-certificates/openapi.json' | relative_url }}).
