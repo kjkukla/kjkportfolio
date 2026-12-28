@@ -2,44 +2,6 @@
 (() => {
   'use strict';
   const byId = id => document.getElementById(id);
-  const tasks = [...byId('square-tasks').querySelectorAll('input')];
-  const key = 'kjkportfolio.square.checklist.v1';
-  const meter = byId('square-progress');
-  const count = byId('square-count');
-  const reset = byId('square-reset');
-  const hint = byId('square-save');
-  function update() {
-    const done = tasks.filter(task => task.checked).map(task => task.value);
-    meter.max = tasks.length;
-    meter.value = done.length;
-    meter.hidden = false;
-    count.textContent = done.length + ' of ' + tasks.length + ' complete';
-    reset.hidden = !done.length;
-    try {
-      if (done.length) localStorage.setItem(key, JSON.stringify(done));
-      else localStorage.removeItem(key);
-      hint.textContent = 'Checkmarks are saved in this browser.';
-    } catch {
-      hint.textContent = 'Checkmarks last until you leave this page.';
-    }
-  }
-  function restore() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(key) || '[]');
-      if (Array.isArray(saved)) tasks.forEach(task => task.checked = saved.includes(task.value));
-    } catch { /* The checklist also works without browser storage. */ }
-    update();
-  }
-  byId('square-tasks').addEventListener('change', update);
-  reset.addEventListener('click', () => {
-    tasks.forEach(task => task.checked = false);
-    update();
-    setComplete(false);
-    tasks[0].focus();
-  });
-  restore();
-  window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
-
   // Only completion travels between the lesson and its case study in this tab.
   // The checklist marks do not reveal the exit ticket answers.
   const ticketKey = 'kjkportfolio.square.ticket.v1';
@@ -82,6 +44,7 @@
     try { showReview(sessionStorage.getItem(ticketKey) === 'done'); }
     catch { showReview(complete); }
   }
+  document.addEventListener('square:reset', () => setComplete(false));
   paper.hidden = false;
   paper.addEventListener('click', () => {
     setComplete(true);
@@ -147,6 +110,7 @@
       const focus = target === plan ? plan.querySelector('summary') : target;
       focus.focus({preventScroll: true});
       target.scrollIntoView({block: 'start'});
+      if (location.hash === '#checklist') window.squareChecklist?.open();
     } else if (location.hash === '#video') {
       // The checklist points directly to the player. Students start it themselves.
       film.pause();
@@ -173,6 +137,44 @@
     stop.innerHTML = 'Next, <a href="#guided-review">review the guided practice</a>. Then <a href="#resources">download the lesson notes and exit ticket</a>.';
     stop.hidden = false;
   });
+  // Reading position follows the lesson. A student can revisit any activity without changing a checkmark.
+  const sections = [
+    ['video', 'watch'], ['guide', 'guide'], ['practice', 'practice'], ['graph', 'graph'],
+    ['exit', 'exit'], ['guided-review', 'review'], ['resources', 'downloads']
+  ].map(([id, task]) => [byId(id), task]);
+  let pending = false;
+  function trackPosition() {
+    pending = false;
+    const top = Math.min(155, innerHeight * .27);
+    let task = 'predict';
+    for (const [section, name] of sections) {
+      if (section.getBoundingClientRect().top > top) break;
+      task = name;
+    }
+    // On tall screens the last two anchors can have exactly the same scroll position.
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const target = sections.find(([section]) =>
+        location.hash === '#' + section.id && section.getBoundingClientRect().top >= inset - 1);
+      task = target ? target[1] : 'downloads';
+    }
+    if (location.hash === '#checklist' && byId('checklist').getBoundingClientRect().top >= 0) task = 'predict';
+    if (task === 'watch' && complete && (reviewing || film.currentTime > boundary + .05)) task = 'final';
+    window.squareChecklist?.select(task);
+  }
+  function schedulePosition() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(trackPosition);
+  }
+  ['scroll', 'resize', 'pageshow', 'load', 'hashchange'].forEach(event =>
+    window.addEventListener(event, schedulePosition, {passive: true}));
+  ['play', 'seeked', 'ended'].forEach(event => film.addEventListener(event, schedulePosition));
+  plan.addEventListener('toggle', schedulePosition);
+  byId('resources').addEventListener('click', event => {
+    if (event.target.closest('a[download]')) window.squareChecklist?.select('downloads');
+  });
   window.addEventListener('hashchange', followLink);
   followLink();
+  schedulePosition();
 })();

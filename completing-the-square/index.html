@@ -408,6 +408,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
  details{break-inside:avoid}
 }
 </style>
+<link rel="stylesheet" href="checklist.css">
 </head>
 <body id="top">
 <a class="skip" href="#lesson">Skip to lesson</a>
@@ -472,6 +473,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
   </section>
 </main>
 <footer class="footer"><div class="frame foot"><a href="https://kjkukla.github.io/kjkportfolio/#work">Kevin J. Kukla, PhD · Portfolio</a><a href="../projects/completing-the-square/#case-study">Case study</a><a href="#top">Back to top ↑</a></div></footer>
+<script src="checklist.js"></script>
 <script>(() => {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -637,7 +639,7 @@ function show(feedback=false){
  const choicesHTML=s.graph?graphInputs():'<div class="choices'+(s.long?' long':'')+'" role="group" aria-labelledby="question">'+s.choices.map((c,i)=>'<button type="button" data-a="'+i+'" aria-pressed="'+(a===i)+'" class="'+(a===i?(s.predict||independent?'chosen':i===s.correct?'correct':'retry'):'')+'">'+(s.choices===choices?'<small>'+('ABCD'[i])+'</small>':'')+'<span>'+c.replace(/</g,'&lt;')+'</span></button>').join('')+'</div>';
  let message=independent?(a==null?'Choose an answer to continue.':'Answer saved. You can change it before you see your results.'):feedback?s.explain:a!=null?givenFeedback(index,a):'';
  const reminder=index===8&&answers.has(0)?'<p class="recall">You predicted '+choices[answers.get(0)]+'.</p>':'';
- const step=tag('Step '+String(index+1).padStart(2,'0')+' of 12 <span>/</span> '+clock(s.start));
+ const step=tag('Screen '+String(index+1).padStart(2,'0')+' of 12 <span>/</span> '+clock(s.start));
  const explainButton=s.graph||independent?'':'<button type="button" class="quiet reveal" data-show aria-expanded="'+feedback+'">'+(feedback?'Hide explanation':'Show explanation')+'</button>';
  const work=independent
    ?board('Exit ticket · '+(index-8)+' of 3',eq('<i>x</i>² − 4<i>x</i> = <i>k</i>'),['Work on paper. Show what you add to each side.','Use your completed square to find the values of k.','Test your boundary value in the original equation.'][index-9])
@@ -674,6 +676,8 @@ function seek(value,focus=false){
  setClock();
  index=elapsed>=300?scenes.length:scenes.findLastIndex(s=>s.start<=elapsed);
  if(index===7)t=graphAt(elapsed);
+ // The nine lesson activities are separate from the twelve screens in this exercise.
+ window.squareChecklist?.select(index===0?'predict':index<7?'practice':index<9?'graph':'exit');
  show(revealAt(index,elapsed));
  label();
  if(focus){
@@ -727,7 +731,8 @@ $('stage').addEventListener('click',e=>{
  const chosen=$('stage').querySelector('[data-a="'+a+'"]');
  chosen.focus({preventScroll:true});
  const panel=$('stage').querySelector('.feedback');
- if(panel.getBoundingClientRect().bottom>innerHeight)panel.scrollIntoView({block:'nearest'});
+ const reserve=parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)||0;
+ if(panel.getBoundingClientRect().bottom>innerHeight-reserve)panel.scrollIntoView({block:'nearest'});
 });
 $('prev').onclick=()=>{if(index>0)jump(index-1);};
 $('next').onclick=()=>{
@@ -762,6 +767,15 @@ function openSection(){
    $('worked').scrollIntoView({block:'start'});
  }
 }
+// Using the same checklist link again should return to the start of that activity.
+$('sq-list')?.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#"]');
+ if(!link||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ e.preventDefault();
+ if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+ openSection();
+});
+document.addEventListener('square:reset',()=>{setTicketSubmitted(false);if(index>=9)jump(9,false);});
 window.addEventListener('hashchange',openSection);
 for(const name of ['watch','interactive','print'])$(name).hidden=false;
 openSection();

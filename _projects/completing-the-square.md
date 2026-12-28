@@ -17,6 +17,8 @@ lesson_url: "/completing-the-square/"
 permalink: /projects/completing-the-square/
 ---
 
+<link rel="stylesheet" href="{{ page.lesson_url | relative_url }}checklist.css">
+
 <section class="case-objective" id="case-study" aria-labelledby="objective" tabindex="-1">
   <h2 class="kicker" id="objective">Learning Objective</h2>
   <p>Students will complete the square to find the minimum of 3x² − 6x. They’ll use the graph to explain when 3x² − 6x = <i>t</i> has zero, one, or two real solutions.</p>
@@ -232,4 +234,5 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
   </div>
 </section>
 
+<script src="{{ page.lesson_url | relative_url }}checklist.js" defer></script>
 <script src="{{ page.lesson_url | relative_url }}guide.js" defer></script>
