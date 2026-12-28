@@ -90,9 +90,14 @@ permalink: /projects/completing-the-square/
          src="{{ '/assets/portfolio/completing-the-square.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/completing-the-square.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>5 min · On-screen text only</span><a href="#guide">Skip to guided practice ↓</a></figcaption>
+  <figcaption id="film-caption"><span>5 min · On-screen text only</span></figcaption>
   <p id="square-timing">Pause at 4:00 and work through the six steps below. Save the final minute for after the exit ticket.</p>
-  <div id="square-stop" role="status" hidden>Paused at 4:00. <a href="#guide">Continue to the six steps of guided practice</a>.</div>
+  <div id="square-stop" role="status" hidden>
+    <div class="square-row">
+      <span>Paused at 4:00</span>
+      <a class="button" href="#guide"><span>Continue to Guided Practice <span aria-hidden="true">↓</span></span></a>
+    </div>
+  </div>
 </figure>
 
 <section class="case-rationale" aria-labelledby="design-rationale" markdown="1">

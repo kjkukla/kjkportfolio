@@ -95,17 +95,15 @@
   function checkTime() {
     if (startingReview) return;
     if (film.currentTime < boundary) {
-      if (film.currentTime < boundary - 0.5) {
-        stop.hidden = true;
-        reviewing = false;
-      }
+      stop.hidden = true;
+      if (film.currentTime < boundary - 0.5) reviewing = false;
       return;
     }
     if (reviewing && complete) return;
     film.pause();
     if (film.currentTime > boundary + 0.05) film.currentTime = boundary;
     const message = complete
-      ? 'Paused at 4:00. <a href="#square-solution">Review your answer and watch the last minute</a>.'
+      ? pauseMessage + '<a class="text-link" href="#square-solution">Review your answer and watch the final minute</a>'
       : pauseMessage;
     if (stop.innerHTML !== message) stop.innerHTML = message;
     stop.hidden = false;

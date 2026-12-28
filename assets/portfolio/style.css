@@ -254,6 +254,7 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 #square-tasks input:focus-visible, #square-reset:focus-visible { outline: 3px solid #bd571c; outline-offset: 4px; }
 #square-timing, #square-stop { font-size: .98rem; margin-top: .65rem; }
 #square-stop { margin: 1rem 0 0; padding: 1rem 1.35rem; background: var(--soft); border-left: 3px solid #42654c; }
+#square-stop .button { color: var(--paper); text-align: center; }
 .square-guide { margin-top: 2.6rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .square-guide ol { list-style: none; padding: 0; margin: 1.5rem 0 0; counter-reset: line; }
 .square-guide li {
