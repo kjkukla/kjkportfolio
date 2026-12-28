@@ -17,12 +17,19 @@ The spring lesson includes the Pivot lab, which can also be viewed on its own.{%
 {% assign total_minutes = playback | divided_by: 60.0 | round %}
 {% assign hours = total_minutes | divided_by: 60 | floor %}
 {% assign minutes_left = total_minutes | modulo: 60 %}
-<header class="physics-summary" id="physics-collection">
-  <h2><span class="kicker">AP Physics 1</span>Instructional video collection</h2>
+<header class="physics-summary">
+  <h2 id="{{ group.id }}-title"><span class="kicker">{{ group.course }}</span>{{ group.title }}</h2>
   <ul role="list">
     <li><strong>{{ physics.size }}</strong> Videos and animations</li>
     <li><strong>{{ hours }} <span>hr</span> {{ minutes_left }} <span>min</span></strong> Viewing time</li>
     <li><strong>{{ links }}</strong> Chapter links</li>
   </ul>
   <p>Running totals follow the videos in order. The Hooke’s Law lab plays twice if you watch the full collection, once in the spring lesson and once on its own.</p>
+  <nav class="video-topics" aria-label="Jump to a physics topic">
+    <a href="#project-motion-dots">Motion</a>
+    <a href="#project-atwood-machine">Forces</a>
+    <a href="#project-centripetal-vs-linear-acceleration">Circular motion</a>
+    <a href="#project-the-work-equation">Work and energy</a>
+    <a href="#project-momentum-and-impulse">Momentum and collisions</a>
+  </nav>
 </header>

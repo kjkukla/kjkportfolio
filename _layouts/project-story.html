@@ -23,5 +23,11 @@ layout: portfolio
   </div>
 </div>
 <div class="case-body frame">{{ content }}
-<p class="return"><a class="text-link" href="{{ '/#work' | relative_url }}">Back to selected work</a></p>
+{% assign story_slug = page.permalink | remove: "/projects/" | remove: "/" %}
+{% assign story_group = "" %}
+{% for section in site.data.project_groups %}
+  {% if section.course and page.course == section.course %}{% assign story_group = section.title %}{% endif %}
+  {% if section.slugs contains story_slug %}{% assign story_group = section.title %}{% endif %}
+{% endfor %}
+<p class="return"><a class="text-link" href="{{ '/projects/' | relative_url }}{% if story_group != '' %}#project-{{ story_slug }}{% endif %}">Back to {{ story_group | default: 'all projects' }}</a></p>
 </div>

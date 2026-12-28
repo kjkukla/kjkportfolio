@@ -22,17 +22,17 @@
 <aside class="production" aria-label="Instructional video production">
   <div class="production-head">
     <p><strong><time datetime="PT{{ combined }}S">{{ produced_hours }} hr {{ produced_minutes }} min</time></strong> of instructional video I created for AP Physics 1 and algebra</p>
-    <a class="text-link" href="#physics-collection">Browse physics videos <span aria-hidden="true">↓</span></a>
   </div>
   <details>
-    <summary>See the breakdown and watch three samples</summary>
+    <summary>How I counted production time</summary>
     <p>The full {{ produced_hours }} hr {{ produced_minutes }} min {{ produced_seconds }} sec includes {{ case_count | minus: 1 }} AP Physics 1 videos and animations and one algebra video. I counted the Hooke’s Law lab once, even though it appears in two projects.</p>
-    <ul role="list">
+  </details>
+  <p class="kicker">Watch a sample</p>
+  <ul role="list">
     {% for clip in site.data.additional_videos %}
       {% assign length = site.data.video_runtimes[clip.slug].seconds %}
       {% assign tail = length | modulo: 60 %}
       <li><a href="{{ '/projects/' | append: clip.slug | append: '/#video' | relative_url }}">{{ clip.title | escape }}</a> <time datetime="PT{{ length }}S">{{ length | divided_by: 60 | floor }}:{% if tail < 10 %}0{% endif %}{{ tail }}</time></li>
     {% endfor %}
-    </ul>
-  </details>
+  </ul>
 </aside>
