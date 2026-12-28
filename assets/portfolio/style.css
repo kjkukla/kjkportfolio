@@ -266,11 +266,10 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .video-actions .button::before {
   content: ""; border-block: .33rem solid transparent; border-left: .52rem solid var(--mint);
 }
-.case-objective { padding-bottom: 1.65rem; border-bottom: 1px solid var(--line); }
+.case-objective { margin-bottom: 1.5rem; }
 .case-objective p { font-size: 1.15em; line-height: 1.45; text-wrap: pretty; }
-.case-objective + h2 { margin-top: 1.65rem; }
 .case-ticket {
-  background: var(--soft); border-radius: .45rem; margin-block: 2rem 2.8rem;
+  background: var(--soft); border-radius: .45rem; margin-top: 2rem;
   padding: clamp(1rem, 3.2vw, 1.75rem); font-size: 1.05rem;
 }
 .case-objective h2.kicker, .case-ticket .kicker {

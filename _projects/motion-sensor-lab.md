@@ -26,6 +26,8 @@ permalink: /projects/motion-sensor-lab/
   <p>Students will choose and justify an interval of steady motion, then use the slope of a position–time graph to report velocity with the correct sign and units.</p>
 </section>
 
+{% include lesson-video.html %}
+
 ## Why keep the messy data?
 
 I moved the car while setting up the sensor. Vernier Graphical Analysis recorded that motion along with the run. A student could fit a line to the whole graph, read off a precise number, and still miss the velocity we wanted to measure.
@@ -45,7 +47,5 @@ I kept the setup motion in the video so students could see why the choice of int
   <p>From <strong>1 to 4 seconds</strong>, the position falls by 0.40 m each second. Dividing the change in position (−1.20 m) by the elapsed time (3 s) gives a velocity of <strong>−0.40 m/s</strong>. Including either flat section would change the slope because the car was at rest.</p>
   <p>I reversed the direction in this example to see whether students can explain the minus sign. The car moves toward smaller position values at a steady speed.</p>
 </section>
-
-{% include lesson-video.html %}
 
 <a class="text-link case-review" href="#case-study">Back to the case study <span aria-hidden="true">↑</span></a>

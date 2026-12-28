@@ -27,6 +27,8 @@ permalink: /projects/the-work-equation/
   <p>Students will identify the displacement during which a force acts and use the angle between force and displacement to predict the sign of the work.</p>
 </section>
 
+{% include lesson-video.html %}
+
 ## When does the push end?
 
 A finger pushes a bowling ball toward a wall. The finger lets go, but the ball keeps rolling. If a student uses the entire distance to the wall in **W = Fd cos θ**, the calculation credits the finger with work it never did.
@@ -46,7 +48,5 @@ I pause over *d* to connect that symbol to the distance the ball travels during 
   <p>The stick does <strong>positive work</strong> over the first <strong>0.20 m</strong> because it pushes in the direction of motion (0°). Once the stick loses contact, it does <strong>zero work</strong> during the 4.00 m glide. The goalie’s pad does <strong>negative work</strong> over the last 0.10 m because it pushes left while the puck still moves right (180°).</p>
   <p>I chose a hockey puck to see whether students can identify when each force acts without relying on the arrows in the animation.</p>
 </section>
-
-{% include lesson-video.html %}
 
 <a class="text-link case-review" href="#case-study">Back to the case study <span aria-hidden="true">↑</span></a>

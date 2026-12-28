@@ -8,13 +8,13 @@ layout: portfolio
       <div>
         <p class="kicker">{{ page.course | default: page.category }} <span class="sep">/</span> {{ page.medium }}</p>
         <h1>{{ page.title }}</h1>
+        <p class="lead">{{ page.description }}</p>
         {% if page.case_study_first and page.drive_id %}
         <div class="actions video-actions">
           {% include sample-link.html item=page %}
           <a class="text-link" href="https://drive.google.com/file/d/{{ page.drive_id | escape }}/view">Open in Drive <span aria-hidden="true">↗</span></a>
         </div>
         {% else %}
-        <p class="lead">{{ page.description }}</p>
         {% include sample-link.html item=page %}
         {% endif %}
       </div>
