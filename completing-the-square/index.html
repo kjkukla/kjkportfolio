@@ -460,7 +460,7 @@ button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-to
       <table><thead><tr><th>Condition</th><th>Example</th><th>Real solutions</th></tr></thead><tbody>
         <tr><td>t &lt; −3</td><td>t = −4</td><td>None</td></tr><tr><td>t = −3</td><td>t = −3</td><td>One, x = 1</td></tr><tr><td>t &gt; −3</td><td>t = 0</td><td>Two, x = 0 and x = 2</td></tr>
       </tbody></table></div></details>
-      <details><summary>Exit ticket and worked answer</summary><div class="inner"><p>Try <b class="math">x² − 4x = k</b>. Complete the square. Which values of <i>k</i> give no real solutions? Explain what happens at the boundary.</p>
+      <details id="ticket-worked" hidden><summary>Exit ticket and worked answer</summary><div class="inner"><p>Try <b class="math">x² − 4x = k</b>. Complete the square. Which values of <i>k</i> give no real solutions? Explain what happens at the boundary.</p>
       <p>Half of −4 is −2. Add 4 to both sides to get <span class="math">x² − 4x + 4 = k + 4</span>, so <span class="math">(x − 2)² = k + 4</span>. The square would be negative when <span class="math">k &lt; −4</span>. At <span class="math">k = −4</span>, the square equals zero, so <span class="math">x = 2</span> works.</p></div></details>
     </div>
   </section>
@@ -560,6 +560,17 @@ const clock=n=>Math.floor(n/60)+':'+String(Math.floor(n)%60).padStart(2,'0');
 const answers=new Map(), first=new Map();
 const exitSteps=[9,10,11];
 let submitted=false;
+// Share completion only. Keep individual answers on the current page.
+function setTicketSubmitted(done){
+ submitted=done;
+ const worked=$('ticket-worked');
+ worked.hidden=!done;
+ if(!done)worked.open=false;
+ try{
+   if(done)sessionStorage.setItem('kjkportfolio.square.ticket.v1','done');
+   else sessionStorage.removeItem('kjkportfolio.square.ticket.v1');
+ }catch{ /* Learners can confirm a completed attempt on the case study page. */ }
+}
 function takingTicket(){return !submitted && exitSteps.includes(index);}
 let elapsed=0,playing=false,at=0,t=-4,index=0,shown=false,anim=null;
 function chart(v){
@@ -686,7 +697,7 @@ function play(){
  anim=setInterval(tick,200);
 }
 function jump(i,focus=true){pause();seek(scenes[i]?.start??300,focus);}
-function restart(){pause();submitted=false;first.clear();answers.clear();t=-4;seek(0);}
+function restart(){pause();setTicketSubmitted(false);first.clear();answers.clear();t=-4;seek(0);}
 $('steps').innerHTML=phases.map((name,i)=>'<button type="button" data-phase="'+i+'" aria-label="'+name+', '+clock(times[i])+'"><span class="num">0'+(i+1)+'</span><span class="full">'+name+'</span><span class="short">'+shortNames[i]+'</span></button>').join('');
 $('steps').addEventListener('click',e=>{
  const b=e.target.closest('[data-phase]');if(b)jump(startPages[Number(b.dataset.phase)]);
@@ -718,7 +729,7 @@ $('next').onclick=()=>{
  if(index===11 && !submitted){
    const missing=exitSteps.find(i=>!answers.has(i));
    if(missing!==undefined){jump(missing);return;}
-   submitted=true;
+   setTicketSubmitted(true);
  }
  jump(index+1);
 };
@@ -729,7 +740,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 document.querySelector('a[href="#review"]').addEventListener('click',pause);
 $('print').onclick=()=>{pause();window.print();};
 let original=[];
-window.addEventListener('beforeprint',()=>{original=[...document.querySelectorAll('details:not([open])')];original.forEach(d=>d.open=true);});
+window.addEventListener('beforeprint',()=>{original=[...document.querySelectorAll('details:not([open]):not([hidden])')];original.forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>original.forEach(d=>d.open=false));
 seek(0);
 function openSection(){

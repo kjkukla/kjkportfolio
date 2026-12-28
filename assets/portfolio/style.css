@@ -111,7 +111,7 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .case-hero .lead { color: var(--muted); font-size: 1.12rem; max-width: 37rem; }
 .case-hero .button { margin-top: 1.35rem; }
 .case-body { padding-block: clamp(3rem, 5.5vw, 5.5rem); max-width: 46rem; font-size: 1.12rem; }
-.case-body h2, .case-rationale h3 { font-size: clamp(2.4rem, 3.6vw, 3.6rem); letter-spacing: -.025em; margin: 2.3rem 0 1rem; }
+.case-body h2, .case-rationale h3, .square-guide .square-question { font-size: clamp(2.4rem, 3.6vw, 3.6rem); letter-spacing: -.025em; margin: 2.3rem 0 1rem; }
 .case-body h2:first-child { margin-top: 0; }
 .case-body p + p { margin-top: 1.15rem; }
 .case-body .return { margin-top: 2.8rem; padding-top: 1rem; border-top: 1px solid var(--line); }
@@ -130,21 +130,6 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .lesson-actions .lesson-secondary { background: transparent; color: var(--green); }
 .lesson-actions .lesson-secondary:hover { background: var(--paper); }
 .lesson-case-link { margin-top: .65rem; font-weight: 400; }
-.case-body .lesson-example h2.kicker, .case-body .lesson-practice h2.kicker {
-  font: 600 .81rem/1.45 var(--sans); letter-spacing: .075em; margin: 0 0 .8rem;
-}
-.lesson-practice {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem; padding-block: 2rem; margin: 2rem 0 3.4rem;
-  border-block: 1px solid var(--line);
-}
-.lesson-practice section { display: flex; flex-direction: column; align-items: flex-start; }
-.lesson-practice p { font-size: 1.03rem; padding-bottom: .65rem; }
-.lesson-practice a { margin-top: auto; }
-.case-body .lesson-case + h2 { margin-top: .65rem; }
-@media (max-width: 41rem) {
-  .lesson-practice { grid-template-columns: 1fr; gap: 1.6rem; }
-}
 @media (max-width: 30rem) {
   .lesson-actions .button { width: 100%; }
 }
@@ -195,7 +180,23 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 
 /* Completing the square | student guide */
 .square-start, .square-guide, .square-resources, .lesson-example { scroll-margin-top: .5rem; }
-.square-start h2, .square-guide h2, .square-resources h2 { margin-top: .52rem; text-wrap: balance; }
+.square-start { border-block: 1px solid var(--line); margin-bottom: 1rem; }
+.square-start summary {
+  display: flex; align-items: center; gap: .8rem; padding: .8rem 0;
+  font: 600 .95rem/1.4 var(--sans); color: var(--green); cursor: pointer; list-style: none;
+}
+.square-start summary::-webkit-details-marker { display: none; }
+.square-start summary::before {
+  content: ""; flex: none; width: .5rem; height: .5rem; border: solid currentColor;
+  border-width: 0 2px 2px 0; transform: rotate(-45deg); margin-inline: .1rem;
+}
+.square-start[open] summary::before { transform: rotate(45deg); }
+.square-start summary:focus-visible, #square-paper:focus-visible {
+  outline: 3px solid #bd571c; outline-offset: 3px;
+}
+.square-start summary:hover, #square-paper:hover { text-decoration-thickness: 2px; }
+#square-count { margin-left: auto; font-size: .88rem; text-align: right; color: var(--muted); }
+.square-guide .square-question { margin-top: 0; text-wrap: balance; }
 .square-start h3, .square-result h3 { font-size: 1.95rem; }
 .square-math { font: 1.19em/1.42 Georgia, "Times New Roman", serif; white-space: nowrap; }
 .square-prompt {
@@ -207,7 +208,7 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .square-prompt .square-math { font-size: 2rem; text-align: center; }
 .square-prompt .square-choices { display: flex; flex-wrap: wrap; gap: .3rem 1rem; color: #ffcf87; font-size: 1rem; font-weight: 600; }
 .square-prompt p + p { margin-top: .5rem; }
-.square-check { font-size: 1rem; margin-bottom: 2.75rem; }
+.square-check { font-size: 1rem; margin-bottom: 1rem; }
 .square-row { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; font-size: .9rem; color: var(--muted); }
 #square-count { font-weight: 600; font-variant-numeric: tabular-nums; }
 #square-progress { width: 100%; height: .4rem; display: block; border: none; border-radius: .25rem; overflow: hidden; background: var(--soft); accent-color: var(--green); margin-top: .85rem; }
@@ -223,9 +224,9 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 #square-tasks a, #square-reset { color: var(--green); font: 600 .89rem/1.4 var(--sans); padding: .8rem 0; }
 #square-reset { border: 0; background: transparent; padding-block: .4rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 #square-tasks input:focus-visible, #square-reset:focus-visible { outline: 3px solid #bd571c; outline-offset: 4px; }
-#square-timing, #square-stop { font-size: 1rem; margin-bottom: 1rem; }
+#square-timing, #square-stop { font-size: .98rem; margin-top: .65rem; }
 #square-stop { margin: 1rem 0 0; padding: 1rem 1.35rem; background: var(--soft); border-left: 3px solid #42654c; }
-.square-guide { margin-top: 3.1rem; }
+.square-guide { margin-top: 2.6rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .square-guide ol { list-style: none; padding: 0; margin: 1.5rem 0 0; counter-reset: line; }
 .square-guide li {
   display: grid; grid-template-columns: auto 1.55fr 1fr; align-items: start; gap: 1rem;
@@ -241,10 +242,20 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .square-guide li strong { color: #325d49; }
 .square-result { background: var(--soft); padding: 1.5rem; border-radius: .4rem; }
 .square-result p { color: var(--ink); }
-.square-guide + .lesson-practice { margin-bottom: 2.75rem; }
-.square-resources { padding-bottom: 2.8rem; margin-bottom: 2.8rem; border-bottom: 1px solid var(--line); }
-.square-resources .button { margin-top: 1.25rem; }
-.square-downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 1.45rem; margin: 1.8rem 0 1rem; }
+.square-practice, .square-resources { margin-top: 2.3rem; }
+.square-practice .actions, .square-resources .actions { margin-top: .8rem; }
+.square-ticket .actions { margin: 1.25rem 0 1.6rem; }
+.square-ticket [hidden], .square-resources [hidden] { display: none; }
+#square-pending, #square-solution {
+  border-top: 1px solid #bccbbd; padding-top: 1.15rem; margin-top: 1.3rem;
+}
+#square-pending { font-size: .97rem; }
+#square-paper {
+  margin-top: .55rem; padding-inline: 0; font-family: inherit; text-align: left; color: var(--green);
+  cursor: pointer; background: none; border: none; text-decoration: underline; text-underline-offset: .22em;
+}
+#square-solution .button { margin-top: 1.1rem; }
+.square-downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 1.45rem; margin: .9rem 0 1rem; }
 .square-downloads > div { display: flex; flex-direction: column; border-top: 2px solid #527051; padding-top: .9rem; }
 .square-downloads p { margin-bottom: .75rem; }
 .square-downloads small { color: var(--muted); font-size: .9rem; margin-top: auto; }
@@ -253,6 +264,8 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
   .square-prompt .square-math { text-align: left; }
   .square-prompt .square-choices { gap: .3rem .82rem; font-size: .95rem; }
   .square-prompt { gap: .8rem; }
+  .square-start summary { font-size: .89rem; gap: .65rem; }
+  #square-count { font-size: .81rem; }
   .square-guide li { grid-template-columns: auto minmax(0, 1fr); gap: .52rem .72rem; }
   .square-guide li .square-math { grid-column: 2; text-align: left; font-size: 1.27rem; }
   .square-guide li h3 { font-size: 1.02rem; }
@@ -261,9 +274,9 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 }
 
 /* Video case studies with a learning objective and a proposed exit ticket. */
-.case-hero:has(.video-actions) h1 { text-wrap: balance; }
-.video-actions .button { margin-top: 0; gap: .6rem; }
-.video-actions .button::before {
+.case-hero:has(.video-actions, .lesson-actions) h1 { text-wrap: balance; }
+.video-actions .button, .lesson-actions .button:first-child { margin-top: 0; gap: .6rem; }
+.video-actions .button::before, .lesson-actions .button:first-child::before {
   content: ""; border-block: .33rem solid transparent; border-left: .52rem solid var(--mint);
 }
 .case-objective { margin-bottom: 1.5rem; }
@@ -274,7 +287,8 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
   background: var(--soft); border-radius: .45rem; margin-top: 2rem;
   padding: clamp(1rem, 3.2vw, 1.75rem); font-size: 1.05rem;
 }
-.case-objective h2.kicker, .case-rationale h2.kicker, .case-ticket .kicker {
+.case-objective h2.kicker, .case-rationale h2.kicker, .case-ticket .kicker,
+.square-guide h2.kicker, .square-practice h2.kicker, .square-resources h2.kicker {
   margin: 0 0 .55rem; font: 600 .81rem/1.45 var(--sans); letter-spacing: .075em;
 }
 .case-ticket .kicker { color: var(--green); }

@@ -34,19 +34,63 @@
   reset.addEventListener('click', () => {
     tasks.forEach(task => task.checked = false);
     update();
+    setComplete(false);
     tasks[0].focus();
   });
   restore();
   window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
 
-  const film = byId('video').querySelector('video');
+  // Only completion travels between the lesson and its case study in this tab.
+  // The seven self-checks do not reveal the exit ticket answers.
+  const ticketKey = 'kjkportfolio.square.ticket.v1';
+  const film = byId('review-video');
+  const plan = byId('start');
   const stop = byId('square-stop');
-  const review = byId('square-review');
+  const solution = byId('square-solution');
+  const paper = byId('square-paper');
   const boundary = 240;
-  const pauseMessage = stop.innerHTML;
+  let complete = false;
   let reviewing = false;
   let startingReview = false;
-  byId('square-timing').textContent = 'The video pauses at 4:00. Try the six steps below. Return for the last minute after the exit ticket.';
+  const pauseMessage = stop.innerHTML;
+  byId('square-timing').textContent = 'The video pauses at 4:00. Try the exit ticket before you watch the final minute.';
+
+  function showReview(value) {
+    complete = value;
+    solution.hidden = !value;
+    byId('square-key-pdf').hidden = !value;
+    byId('square-pending').hidden = value;
+    byId('square-questions-pdf').hidden = value;
+    if (!value) {
+      reviewing = false;
+      if (film.currentTime >= boundary) {
+        film.pause();
+        film.currentTime = 0;
+        stop.hidden = true;
+      }
+    }
+  }
+  function setComplete(value) {
+    showReview(value);
+    try {
+      if (value) sessionStorage.setItem(ticketKey, 'done');
+      else sessionStorage.removeItem(ticketKey);
+    } catch { /* Confirmation also works without browser storage. */ }
+  }
+  function restoreCompletion() {
+    try { showReview(sessionStorage.getItem(ticketKey) === 'done'); }
+    catch { showReview(complete); }
+  }
+  paper.hidden = false;
+  paper.addEventListener('click', () => {
+    setComplete(true);
+    solution.focus();
+  });
+  restoreCompletion();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restoreCompletion();
+  });
+
   function checkTime() {
     if (startingReview) return;
     if (film.currentTime < boundary) {
@@ -56,44 +100,66 @@
       }
       return;
     }
-    if (reviewing || film.ended) return;
+    if (reviewing && complete) return;
     film.pause();
-    if (stop.innerHTML !== pauseMessage) stop.innerHTML = pauseMessage;
     if (film.currentTime > boundary + 0.05) film.currentTime = boundary;
+    const message = complete
+      ? 'Paused at 4:00. <a href="#square-solution">Review your answer and watch the last minute</a>.'
+      : pauseMessage;
+    if (stop.innerHTML !== message) stop.innerHTML = message;
     stop.hidden = false;
   }
-  // Catch both normal playback and jumps made with native media controls.
   ['timeupdate', 'seeking', 'play'].forEach(name => film.addEventListener(name, checkTime));
-  function playReview() {
-    reviewing = true;
+
+  function playFilm(review) {
+    if (review && !complete) {
+      byId('square-pending').scrollIntoView({block: 'center'});
+      paper.focus({preventScroll: true});
+      return;
+    }
+    plan.open = false;
     stop.hidden = true;
-    function startAtReview() {
-      film.currentTime = boundary;
+    reviewing = review;
+    startingReview = review;
+    function positionFilm() {
+      if (reviewing && complete) film.currentTime = boundary;
+      else if (film.currentTime >= boundary - 0.1) film.currentTime = 0;
       startingReview = false;
     }
-    startingReview = true;
-    if (film.readyState) startAtReview();
-    else film.addEventListener('loadedmetadata', startAtReview, {once: true});
+    if (film.readyState) positionFilm();
+    else film.addEventListener('loadedmetadata', positionFilm, {once: true});
     film.focus({preventScroll: true});
     byId('video').scrollIntoView({block: 'start'});
     film.play().catch(() => {
-      if (!reviewing) return;
-      film.preload = 'metadata';
-      stop.textContent = 'Select Play to watch the final minute.';
+      stop.textContent = review ? 'Select Play to watch the final minute.' : 'Select Play to watch the example.';
       stop.hidden = false;
     });
   }
-  review.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    playReview();
+  function followLink() {
+    if (location.hash === '#review-video') playFilm(true);
+    if (location.hash === '#video') playFilm(false);
+    if (location.hash === '#start') {
+      film.pause();
+      plan.open = true;
+      plan.scrollIntoView({block: 'start'});
+    }
+  }
+  // Use the click itself for playback on browsers that require a user gesture.
+  document.querySelectorAll('a[href$="#video"], a[href="#review-video"], a[href="#start"]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      followLink();
+    });
   });
+  plan.addEventListener('toggle', () => { if (plan.open) film.pause(); });
   film.addEventListener('ended', () => {
+    if (!reviewing || !complete) return;
     reviewing = false;
     stop.innerHTML = 'Reviewed the solution? <a href="#resources">Download the notes</a> or <a href="#start">finish your checklist</a>.';
     stop.hidden = false;
   });
-  // A direct link from the completed exit ticket may need a user gesture to play.
-  if (location.hash === '#review-video') playReview();
-  else if (location.hash === '#video') film.play().catch(() => {});
+  window.addEventListener('hashchange', followLink);
+  followLink();
 })();
