@@ -84,8 +84,10 @@
     film.pause();
     if (film.currentTime > boundary + 0.05) film.currentTime = boundary;
     const message = complete && list.canOpen('final')
-      ? pauseMessage + '<a class="text-link" href="#square-solution">Review your answer and watch the final minute</a>'
-      : pauseMessage;
+      ? '<strong>Paused at 4:00.</strong> <a href="#review-video">Watch the final minute</a> or replay an earlier chapter.'
+      : list.canOpen('guide')
+        ? '<strong>Paused at 4:00.</strong> Replay a chapter or continue from the checklist below.'
+        : pauseMessage;
     if (stop.innerHTML !== message) stop.innerHTML = message;
     stop.hidden = false;
   }
@@ -125,6 +127,52 @@
       stop.hidden = false;
     });
   }
+
+  const chapters = byId('sq-chapters');
+  const points = Array.from(chapters.querySelectorAll('button[data-time]')).reverse();
+  const lastPoint = points[0];
+  let highlighted;
+  function highlightChapter() {
+    const current = points.find(point => !point.disabled && Number(point.dataset.time) <= film.currentTime);
+    if (current === highlighted) return;
+    highlighted?.removeAttribute('aria-current');
+    current?.setAttribute('aria-current','time');
+    highlighted = current;
+  }
+  function updateChapters() {
+    lastPoint.disabled = !list.canOpen('final');
+    byId('chapter-lock').hidden = !lastPoint.disabled;
+    if (lastPoint.disabled) lastPoint.setAttribute('aria-describedby', 'chapter-lock');
+    else lastPoint.removeAttribute('aria-describedby');
+    if (!stop.hidden && film.currentTime === boundary && !reviewing) checkTime();
+    highlightChapter();
+  }
+  updateChapters();
+  document.addEventListener('square:progress', updateChapters);
+  film.addEventListener('timeupdate', highlightChapter);
+  chapters.addEventListener('click', event => {
+    const point = event.target.closest('button[data-time]');
+    if (!point || point.disabled || !list.canOpen('watch')) return;
+    const time = Number(point.dataset.time);
+    if (time >= boundary && !list.canOpen('final')) return;
+    const hash = time >= boundary ? '#review-video' : '#video';
+    chapters.open = false;
+    if (location.hash !== hash) history.replaceState(history.state, '', hash);
+    if (time >= boundary) return playReview();
+    reviewing = false;
+    startingReview = false;
+    list.visit('watch');
+    videoActivity('watch');
+    stop.hidden = true;
+    film.currentTime = time;
+    film.focus({preventScroll: true});
+    byId('video').scrollIntoView({block: 'start'});
+    film.play().catch(error => {
+      if (error.name === 'AbortError') return;
+      stop.textContent = 'Select Play to start this chapter.';
+      stop.hidden = false;
+    });
+  });
   function followLink() {
     if (location.hash === '#review-video') {
       playReview();
@@ -164,7 +212,9 @@
   film.addEventListener('ended', () => {
     if (!reviewing || !complete) return;
     reviewing = false;
-    stop.innerHTML = 'Check off Step 7 below, then <a href="#guided-review">review the guided practice</a>.';
+    stop.innerHTML = list.canOpen('review')
+      ? 'You can replay a chapter or <a href="#guided-review">review the guided practice</a>.'
+      : 'Check off Step 7 below, then <a href="#guided-review">review the guided practice</a>.';
     stop.hidden = false;
   });
   window.addEventListener('hashchange', followLink);
