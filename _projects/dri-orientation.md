@@ -2,9 +2,9 @@
 layout: project-story
 order: 1.7
 wide: true
-card_title: "Desert Research Institute employee orientation"
+card_title: "Desert Research Institute Employee Orientation"
 card_description: "A Reno teacher wants students to model their local watershed. In this independent onboarding sample, new employees choose a resource, explain their choice, and draft a reply."
-title: "Desert Research Institute employee orientation"
+title: "Desert Research Institute Employee Orientation"
 description: "An independent onboarding concept for a new outreach employee. A request from a Nevada classroom introduces DRI’s research, values, and education programs."
 category: "Instructional design"
 medium: "Articulate Rise 360"
