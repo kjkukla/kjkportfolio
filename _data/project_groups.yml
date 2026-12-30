@@ -1,7 +1,8 @@
 # List each standalone project once. New AP Physics 1 case studies join the video collection automatically.
 - title: Interactive eLearning
   id: interactive-elearning
-  slugs: [aristotle-to-ai, dri-orientation]
+  paired: true
+  slugs: [completing-the-square, aristotle-to-ai, dri-orientation]
 - title: Technical Writing
   id: technical-writing
   paired: true
@@ -12,7 +13,7 @@
   slugs: [quick-reference-guide, the-cat-whisperers]
 - title: Curriculum and Assessment Design
   id: curriculum-and-assessment
-  slugs: [completing-the-square, uam-3]
+  slugs: [uam-3]
 - title: Instructional Video Production
   id: physics-collection
   course: AP Physics 1

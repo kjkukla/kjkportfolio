@@ -1,9 +1,9 @@
 ---
 layout: project-story
-order: 1.6
-wide: true
-card_title: "Completing the square"
-card_description: "When does a quadratic equation have no real solutions? Make a prediction, complete the square, and use a graph to test your reasoning."
+order: 0
+featured: true
+card_title: "Completing the Square"
+card_description: "Why can 3x² − 6x equal −3 but never −4? Make a prediction, follow a worked example, and test your reasoning with an interactive graph. Get feedback as you practice."
 title: "Completing the Square"
 description: "Which values of t make 3x² − 6x = t have no real solutions? Work through an example, test your prediction on an interactive graph, and try a new equation on your own."
 category: "Instructional design"
