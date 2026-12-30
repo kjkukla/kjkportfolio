@@ -8,7 +8,7 @@ title: "Completing the Square"
 description: "Which values of t make 3x² − 6x = t have no real solutions? Work through an example, test your prediction on an interactive graph, and try a new equation on your own."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Video and interactive lesson"
+medium: "Interactive lesson · Video edited in Camtasia"
 asset: "completing-the-square-cover.svg"
 alt: "The equation 3x² − 6x = t beside a parabola and a horizontal line that intersect twice."
 sample_url: "/projects/completing-the-square/#start"
@@ -93,7 +93,7 @@ permalink: /projects/completing-the-square/
          src="{{ '/assets/portfolio/completing-the-square.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/completing-the-square.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>5 min · On-screen text only</span></figcaption>
+  <figcaption id="film-caption"><span>5 min · Edited in Camtasia · On-screen text only</span></figcaption>
   <p id="square-timing">Pause at 4:00 and work through the six steps below. Save the final minute for after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
@@ -121,6 +121,8 @@ permalink: /projects/completing-the-square/
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
   {% include square-problem.html context="study" %}
+
+  <p class="kicker">5-minute instructional video · Edited in Camtasia</p>
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 

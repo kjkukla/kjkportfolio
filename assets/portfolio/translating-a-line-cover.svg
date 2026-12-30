@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 600" width="1080" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">Translating a line</title>
+  <desc id="desc">The intercept on g moves three units to the right to become the intercept on k.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".8">
+      <stop stop-color="#f2f4de"/><stop offset="1" stop-color="#c3cfb1"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 36V0H36" fill="none" stroke="#426258" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h1080v600H0z"/>
+  <g transform="translate(285 295) rotate(-6)">
+    <rect x="-235" y="-226" width="492" height="460" rx="22" fill="#15352f"/>
+    <rect x="-218" y="-208" width="458" height="413" rx="9" fill="#fcfcf5"/>
+    <g font-family="Arial, sans-serif" fill="#21433a">
+      <circle cx="-162" cy="-153" r="23" fill="#173a30"/>
+      <text x="-163" y="-142" text-anchor="middle" font-family="Georgia, serif" font-size="32" font-style="italic" fill="#deedbe">K</text>
+      <text x="-121" y="-145" font-weight="600" font-size="20">Kevin J. Kukla, PhD</text>
+    </g>
+    <g fill="#13382f" font-family="Georgia, serif">
+      <text x="-182" y="-25" font-size="68" letter-spacing="-2">Translating</text>
+      <text x="-182" y="46" font-size="68" font-style="italic" letter-spacing="-2">a line</text>
+      <path stroke="#b9c7b5" stroke-width="2" d="M-180 85H174"/>
+      <text x="-5" y="157" font-size="51" text-anchor="middle"><tspan font-style="italic">g</tspan> → <tspan font-style="italic">k</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(765 305) rotate(6)">
+    <rect x="-263" y="-225" width="508" height="464" rx="22" fill="#102e29"/>
+    <path d="M-216-144H216V180H-216Z" fill="url(#grid)" stroke="#3a5a4f"/>
+    <path stroke="#abc1b4" stroke-width="2.5" d="M-216 18H216M0 -144V180"/>
+    <g font-family="Georgia,serif" font-size="32" fill="#d6e9b5">
+      <text x="-208" y="-168" font-style="italic">g</text><text x="-10" y="-168" text-anchor="middle" font-size="27">3 units right</text>
+      <text x="201" y="-168" fill="#ffcf87" font-style="italic">k</text>
+    </g>
+    <path d="M-201 180L81 -144" fill="none" stroke="#d6e9b5" stroke-width="7"/>
+    <path d="M-93 180L189 -144" fill="none" stroke="#ffcf87" stroke-width="7" stroke-dasharray="15 10"/>
+    <path d="M-60 -14H48m-15 -10 15 10-15 10" stroke="#fff" fill="none" stroke-width="4"/>
+    <circle cx="-60" cy="18" r="11" fill="#d6e9b5"/><circle cx="48" cy="18" r="11" fill="#ffcf87"/>
+  </g>
+</svg>

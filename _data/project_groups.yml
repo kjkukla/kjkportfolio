@@ -2,7 +2,7 @@
 - title: Interactive eLearning
   id: interactive-elearning
   paired: true
-  slugs: [completing-the-square, aristotle-to-ai, dri-orientation]
+  slugs: [completing-the-square, aristotle-to-ai, dri-orientation, translating-a-line]
 - title: Technical Writing
   id: technical-writing
   paired: true

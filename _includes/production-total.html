@@ -1,4 +1,4 @@
-{% comment %}Count the algebra video and all physics case studies. Deduct each repeated lab identified in the chapter manifest.{% endcomment %}
+{% comment %}Count the algebra videos and all physics case studies. Deduct each repeated lab identified in the chapter manifest.{% endcomment %}
 {% assign produced = 0 %}
 {% assign case_count = 0 %}
 {% for item in projects %}
@@ -21,11 +21,11 @@
 {% assign produced_seconds = combined | modulo: 60 %}
 <aside class="production" aria-label="Instructional video production">
   <div class="production-head">
-    <p><strong><time datetime="PT{{ combined }}S">{{ produced_hours }} hr {{ produced_minutes }} min</time></strong> of instructional video I created for AP Physics 1 and algebra</p>
+    <p><strong><time datetime="PT{{ combined }}S">{{ produced_hours }} hr {{ produced_minutes }} min</time></strong> of instructional video for AP Physics 1 and algebra</p>
   </div>
   <details>
     <summary>How I counted production time</summary>
-    <p>The full {{ produced_hours }} hr {{ produced_minutes }} min {{ produced_seconds }} sec includes {{ case_count | minus: 1 }} AP Physics 1 videos and animations and one algebra video. I counted the Hooke’s Law lab once, even though it appears in two projects.</p>
+    <p>The full {{ produced_hours }} hr {{ produced_minutes }} min {{ produced_seconds }} sec includes {{ physics.size }} AP Physics 1 videos and animations and {{ case_count | minus: physics.size }} algebra videos. I counted the Hooke’s Law lab once, even though it appears in two projects.</p>
   </details>
   <p class="kicker">Watch a sample</p>
   <ul role="list">
