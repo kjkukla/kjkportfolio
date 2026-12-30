@@ -7,4 +7,5 @@
 - slug: elastic-collision-derivation
   intro: "How can we predict both velocities after a head-on collision? I structure the derivation as a proof, showing in 11 steps how both velocities follow from conservation of momentum and kinetic energy."
 - slug: the-cat-whisperers
-  wide: true
+- slug: quick-reference-guide
+  intro: "Can a valid argument have a false conclusion? I use an example about green and blue cats to show how a rule of inference works, first in words and then in symbols."
