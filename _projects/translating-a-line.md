@@ -124,7 +124,7 @@ permalink: /projects/translating-a-line/
 
 <figure id="video" hidden class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
   <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
-         aria-label="Translating a line, a worked example with on-screen text"
+         aria-label="Translating a Line, a worked example with on-screen text"
          aria-describedby="square-timing film-caption"
          poster="{{ '/assets/portfolio/translating-a-line-poster.jpg' | relative_url }}"
          src="{{ '/assets/portfolio/translating-a-line.mp4' | relative_url }}">

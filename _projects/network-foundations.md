@@ -1,7 +1,7 @@
 ---
 layout: project-story
 order: 2
-card_title: "Home-network troubleshooting"
+card_title: "Home-Network Troubleshooting"
 card_description: "A failing drive triggers an alert. This team-written guide walks home-lab administrators through the decisions that follow, from checking the storage pool to interpreting a disk test."
 title: "Prosumer NAS & Home-Network Troubleshooting Guide"
 description: "A decision flowchart and task-based guide for home-lab administrators investigating a TrueNAS disk-health alert."

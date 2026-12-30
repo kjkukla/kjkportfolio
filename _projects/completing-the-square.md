@@ -87,7 +87,7 @@ permalink: /projects/completing-the-square/
 
 <figure id="video" hidden class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
   <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
-         aria-label="Completing the square, a worked example with on-screen text"
+         aria-label="Completing the Square, a worked example with on-screen text"
          aria-describedby="square-timing film-caption"
          poster="{{ '/assets/portfolio/completing-the-square-poster.jpg' | relative_url }}"
          src="{{ '/assets/portfolio/completing-the-square.mp4' | relative_url }}">

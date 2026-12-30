@@ -1,7 +1,7 @@
 ---
 layout: project-story
 order: 3
-card_title: "A quick reference for logic"
+card_title: "A Quick Reference for Logic"
 card_description: "A two-page illustrated guide puts argument forms, inference rules, and worked examples side by side so learners can check their reasoning as they write."
 title: "Quick Reference Guide to Arguments, Logic & Critical Thinking"
 description: "A two-page illustrated reference that connects everyday language with the symbols and inference rules of propositional logic."

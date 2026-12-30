@@ -29,7 +29,7 @@ permalink: /projects/hookes-law-pivot-lab/
 
 {% include lesson-video.html %}
 
-<p><a class="text-link" href="../spring-force-and-hookes-law/">Watch the full lesson on spring force and Hooke’s law</a></p>
+<p><a class="text-link" href="../spring-force-and-hookes-law/">Watch the full lesson on Spring Force and Hooke’s Law</a></p>
 
 <section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
