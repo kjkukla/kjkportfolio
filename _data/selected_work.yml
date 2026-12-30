@@ -1,0 +1,10 @@
+# Homepage order and optional introductions. The full catalog uses project_groups.yml.
+- slug: completing-the-square
+- slug: course-certificates-api
+- slug: dri-orientation
+- slug: momentum-and-impulse
+  intro: "A ball rebounds at the same speed. Has its momentum changed? I ask students to explain why direction matters, then use two force–time graphs to show how different forces can deliver the same impulse."
+- slug: elastic-collision-derivation
+  intro: "How can we predict both velocities after a head-on collision? I structure the derivation as a proof, showing in 11 steps how both velocities follow from conservation of momentum and kinetic energy."
+- slug: the-cat-whisperers
+  wide: true

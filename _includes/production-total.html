@@ -27,6 +27,7 @@
     <summary>How I counted production time</summary>
     <p>The full {{ produced_hours }} hr {{ produced_minutes }} min {{ produced_seconds }} sec includes {{ physics.size }} AP Physics 1 videos and animations and {{ case_count | minus: physics.size }} algebra videos. I counted the Hooke’s Law lab once, even though it appears in two projects.</p>
   </details>
+  {% unless page.url == '/' %}
   <p class="kicker">Watch a sample</p>
   <ul role="list">
     {% for clip in site.data.additional_videos %}
@@ -35,4 +36,5 @@
       <li><a href="{{ '/projects/' | append: clip.slug | append: '/#video' | relative_url }}">{{ clip.title | escape }}</a> <time datetime="PT{{ length }}S">{{ length | divided_by: 60 | floor }}:{% if tail < 10 %}0{% endif %}{{ tail }}</time></li>
     {% endfor %}
   </ul>
+  {% endunless %}
 </aside>

@@ -69,7 +69,19 @@ img { display: block; max-width: 100%; }
 .hero-plate figcaption { margin-top: .7rem; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; font-size: .8rem; letter-spacing: .01em; color: #cad7c9; }
 figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .work { padding-block: clamp(3rem, 5vw, 5rem) clamp(3.8rem, 6.2vw, 6rem); }
-.work > h2, .archive > h1 { font-size: clamp(3rem, 4.4vw, 4.85rem); letter-spacing: -.025em; margin-bottom: 1.6rem; }
+.selection-heading h2, .archive > h1 { font-size: clamp(3rem, 4.4vw, 4.85rem); letter-spacing: -.025em; margin-bottom: 1.6rem; }
+.selection-heading, .collection-link { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.selection-heading { margin-bottom: 1.6rem; }
+.selection-heading h2 { margin: 0; }
+.selection-heading a { padding-block: .6rem; }
+.selection .work-card:not(.featured, .wide) { display: flex; flex-direction: column; }
+.selection .work-card:not(.featured, .wide) .card-info { display: flex; flex: 1; flex-direction: column; }
+.selection .work-card:not(.featured, .wide) .actions { margin-top: auto; padding-top: 1.3rem; }
+.selection h3 { text-wrap: balance; }
+.collection-link { margin-top: clamp(2.1rem, 4vw, 3.5rem); padding-top: 1.75rem; border-top: 1px solid var(--line); align-items: center; }
+.collection-link .production { padding: 0; background: none; max-width: 38rem; }
+.collection-link .production-head strong { font-size: clamp(2.25rem, 3.6vw, 3rem); }
+.collection-link .production-head p { max-width: 31rem; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.9rem, 3.5vw, 3.5rem); }
 .work-card { min-width: 0; }
 .card-art { display: block; line-height: 0; }
@@ -88,7 +100,7 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .featured .card-art { align-self: center; }
 .featured .lesson-actions { column-gap: 1.25rem; }
 @media (min-width: 41.01rem) and (max-width: 54rem) {
-  .work-card.featured { grid-template-columns: minmax(0, 1fr); }
+  .work-card.featured, .selection .work-card.wide { grid-template-columns: minmax(0, 1fr); }
   .featured .card-info { padding-top: 1.5rem; }
 }
 .featured .card-info { align-self: center; padding: clamp(1.7rem, 3.35vw, 3.6rem); }
@@ -198,6 +210,7 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
   .art-frame { aspect-ratio: 1.52; }
   .art-frame img { object-position: 50% 59%; }
   .gallery { gap: 2.5rem; }
+  .selection-heading { gap: .15rem 1rem; }
   .featured .card-info { padding: 1.35rem 1.3rem 1.55rem; }
   .about-inner { gap: 1.55rem; }
   .case-hero { margin-top: 1.65rem; }

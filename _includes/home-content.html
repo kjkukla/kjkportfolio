@@ -12,8 +12,27 @@
   </div>
 </section>
 <section id="work" class="frame work">
-  <h2>Selected work</h2>
-  {% include work-gallery.html %}
+  <div class="selection-heading">
+    <h2>Selected work</h2>
+    <a class="text-link" href="{{ '/projects/' | relative_url }}">View all {{ site.projects.size }} projects <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="gallery selection">
+    {% for selection in site.data.selected_work %}
+      {% assign key = selection.slug %}
+      {% assign selected_path = '/projects/' | append: key | append: '/' %}
+      {% assign project = site.projects | where: 'permalink', selected_path | first %}
+      {% if project %}
+        {% assign video = site.data.video_runtimes[key] %}
+        {% include project-card.html %}
+      {% endif %}
+    {% endfor %}
+  </div>
+  <div class="collection-link">
+    {% assign projects = site.projects %}
+    {% assign physics = projects | where: "course", "AP Physics 1" %}
+    {% include production-total.html %}
+    <a class="button" href="{{ '/projects/' | relative_url }}">View all {{ projects.size }} projects <span aria-hidden="true">&nbsp; →</span></a>
+  </div>
 </section>
 <section id="about" class="about">
   <div class="frame about-inner">
