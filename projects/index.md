@@ -1,7 +1,7 @@
 ---
 layout: portfolio
 title: All Projects
-description: "Explore an AI-generated coaching prototype, employee orientation, interactive lessons, API documentation, technical guides, and AP Physics videos."
+description: "Explore Kevin J. Kukla’s onboarding sample, interactive math and logic lessons, API documentation, technical guides, and AP Physics videos."
 permalink: /projects/
 ---
 <section id="work" class="frame work archive">

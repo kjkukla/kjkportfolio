@@ -1,7 +1,7 @@
 # List each standalone project once. New AP Physics 1 case studies join the video collection automatically.
 - title: Interactive eLearning
   id: interactive-elearning
-  slugs: [coaching-conversation, aristotle-to-ai, dri-orientation]
+  slugs: [aristotle-to-ai, dri-orientation]
 - title: Technical Writing
   id: technical-writing
   paired: true
