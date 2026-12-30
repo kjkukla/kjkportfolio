@@ -32,7 +32,6 @@
     list.confirmTicket(value);
     byId('square-reminder').hidden = true;
     solution.hidden = !value;
-    byId('ticket-form').hidden = value;
     byId('square-key-pdf').hidden = !value;
     byId('square-pending').hidden = value;
     byId('square-questions-pdf').hidden = value;
@@ -62,7 +61,6 @@
     setComplete(true);
     solution.focus();
   });
-  document.addEventListener('line:submitted', () => setComplete(true));
   restoreCompletion();
   document.addEventListener('square:progress', () => {
     if (!list.canOpen('watch')) film.pause();

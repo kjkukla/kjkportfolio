@@ -450,35 +450,5 @@ html:has(#sq-prompt[open]) { overflow: hidden; }
 .line-table {border-collapse:collapse;font:1.35rem Georgia,serif;min-width:9rem}
 .line-table :is(th,td){text-align:center;padding:.4rem 1.1rem;border:1px solid #709083}
 .line-table th{color:var(--mint)}
-.line-credit{border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.95rem}
-#line-practice,#line-graph{margin-top:1.25rem}
-#line-practice{background:var(--soft);border-radius:.5rem;padding:clamp(1rem,3vw,1.6rem)}
-#line-practice h3{margin:.5rem 0 1rem;font:400 clamp(2rem,4vw,2.6rem)/1.12 var(--serif)}
-.line-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.65rem}
-.line-options button,#ticket-form label{min-height:3.2rem;padding:.7rem .85rem;display:flex;align-items:center;justify-content:center;gap:.75rem;cursor:pointer;background:#fffef9;border:1px solid #abbbaa;border-radius:.35rem;font:600 1.04rem/1.35 var(--sans);color:var(--green)}
-.line-options small{font-weight:700;font-size:.82rem}
-.line-options button:hover,#ticket-form label:hover{border-color:var(--green);background:#edf4df}
-.line-options button.yes,.line-options button[aria-pressed=true],#ticket-form label:has(:checked){color:var(--paper);background:var(--green)}
-.line-options button.retry{background:#fff0dd;color:#773908;border-color:#af7045}
-.line-feedback:not(:empty){margin:.95rem 0;border-left:4px solid #608458;background:#fffef9;padding:.8rem 1rem;font-size:1.02rem}
-.line-feedback p{margin-top:.35rem}
-#line-practice summary{font-size:1rem;cursor:pointer;text-decoration:underline;padding-block:.7rem}
-#line-practice details p{font-size:1rem}
-.case-body button{cursor:pointer}
-.case-body :is(button,input,summary):focus-visible{outline:3px solid #bd571c;outline-offset:3px}
-#line-practice .text-link,#retry-ticket{font-family:inherit;text-decoration:underline;background:transparent;color:inherit;border:0}
-.plot{background:#112e2a;color:#d6e9b5;border-radius:.5rem;padding:1rem .25rem .35rem;margin-bottom:1rem}
-.plot svg{display:block;width:100%}
-.plot text{stroke:none}
-.line-key{display:flex;justify-content:space-around;flex-wrap:wrap;gap:.4rem;padding-inline:.5rem;font:500 clamp(1rem,3vw,1.25rem)/1.35 Georgia,serif}
-#k-rule{color:#ffcf87}
-#shift{display:block;width:100%;height:2.6rem;accent-color:#275646;cursor:pointer;margin:0}
-.presets{grid-template-columns:repeat(5,1fr);gap:.35rem}
-.presets button{min-height:2.8rem}
-#ticket-form fieldset{padding:0;margin:0 0 1.2rem;border:none;min-width:0}
-#ticket-form legend{font-weight:600;margin-bottom:.5rem}
-#ticket-form label{justify-content:flex-start;margin-bottom:.4rem;font-weight:500}
-#ticket-form input{width:1.15rem;height:1.15rem;accent-color:#30624e}
-#ticket-form form,#ticket-feedback:not(:empty){margin-bottom:1.3rem}
-#ticket-feedback ol{padding-left:1.4rem}
-@media(max-width:36rem){.square-guide li .square-math{font-size:1.1rem;white-space:normal}.line-options:not(.presets){grid-template-columns:1fr}.line-key{font-size:.94rem}}
+
+@media(max-width:36rem){.square-guide li .square-math{font-size:1.1rem;white-space:normal}}

@@ -2,16 +2,16 @@
 (() => {
   'use strict';
   const byId = id => document.getElementById(id);
-  const lesson = null; // Practice and the graph live on the project page.
+  const lesson = byId('lesson');
   const guide = lesson ? '../projects/translating-a-line/' : '';
-  const app = '';
+  const app = lesson ? '' : byId('task-practice').getAttribute('href').split('#')[0];
   const items = [
     ['predict', 'Prediction', 'Make a prediction', guide + '#prediction'],
     ['watch', 'Video', 'Watch the video', guide + '#video'],
     ['guide', 'Guided practice', 'Work through the six steps', guide + '#guide'],
     ['practice', 'All six questions', 'Complete the interactive practice', app + '#practice'],
     ['graph', 'Interactive graph', 'Explore the interactive graph', app + '#graph'],
-    ['exit', 'Exit ticket', 'Complete the exit ticket', app + '#exit'],
+    ['exit', 'Exit ticket', 'Complete the exit ticket', app + '#exit-ticket'],
     ['final', 'Final minute', 'Watch the final minute', guide + '#review-video'],
     ['review', 'Guided review', 'Review the guided practice', guide + '#guided-review'],
     ['downloads', 'Downloads', 'Download the learning resources', guide + '#resources']
@@ -44,7 +44,7 @@
   function canMark(id) {
     if (id !== current()) return false;
     if (id === 'exit') return ticketReady;
-    if (id === 'practice' || id === 'graph') return byId(id).dataset.ready === 'true';
+    if (id === 'practice' || id === 'graph') return !!lesson && shared.host.dataset.activity === id && lesson.dataset[id] === 'true';
     if (id === 'final') return !lesson && shared.host.dataset.activity === id;
     return !lesson;
   }
@@ -229,7 +229,9 @@
     panel.setAttribute('aria-label','Lesson checklist after ' + title.toLowerCase());
     button.setAttribute('aria-label','Mark as complete, ' + step + ', ' + title);
     button.hidden = !allowed;
-    host.querySelector('.sq-ticket-note').hidden = !(id === 'exit' && here && !allowed);
+    const note = host.querySelector('.sq-ticket-note');
+    note.hidden = !(id === 'exit' && here && !allowed);
+    if (!note.hidden) note.textContent = 'To check off Step 6, select See results or confirm that you finished on paper or in the PDF.';
     next.hidden = true;
     if (done && count < items.length) {
       next.href = items[count][3];
@@ -242,9 +244,16 @@
       next.setAttribute('aria-label','View completion report');
       next.hidden = false;
     } else if (here && !allowed && (id === 'practice' || id === 'graph')) {
-      const hint = host.querySelector('.sq-ticket-note');
-      hint.hidden = false;
-      hint.textContent = id === 'practice' ? 'Finish the six questions to mark this activity complete.' : 'Test 0, 1 and 3 units to mark this activity complete.';
+      if (lesson) {
+        const hint = host.querySelector('.sq-ticket-note');
+        hint.hidden = false;
+        hint.textContent = id === 'practice' ? 'Finish the six practice questions to mark Step 4 complete.' : 'Test shifts of 0, 1 and 3 units to mark Step 5 complete.';
+        return;
+      }
+      next.href = items[i][3];
+      next.textContent = id === 'practice' ? 'Open practice →' : 'Open graph →';
+      next.setAttribute('aria-label',items[i][2]);
+      next.hidden = false;
     }
   }
   function redraw() {
@@ -306,7 +315,7 @@
     watch: ['the video', 'Watch the example up to the pause at 4:00 before checking it off.'],
     guide: ['guided practice', 'Make sure you’ve worked through all six steps and checked your prediction.'],
     practice: ['interactive practice', 'Check that you’ve answered all six questions and read the feedback.'],
-    graph: ['the graph', 'Check that you’ve tested shifts of 0, 1, and 3 units.'],
+    graph: ['the graph', 'Check that you’ve compared shifts of 0, 1 and 3 units.'],
     exit: ['the exit ticket', 'Check that you’ve answered all three questions on your own.'],
     final: ['the final minute', 'Compare your work with the solution in the final minute before checking it off.'],
     review: ['the guided review', 'Make sure you’ve tried a difficult step again and explained why it works.'],
@@ -340,6 +349,8 @@
     byId('sq-prompt-title').textContent = confirm ? 'Have you completed ' + step + '?' : 'Complete ' + step + ' first';
     byId('sq-prompt-note').textContent = confirm ? note :
       id === 'exit' && !ticketReady ? 'Answer all three questions online, on paper, or in the PDF. Select See results or confirm your paper or PDF work, then mark Step 6 complete.' :
+      lesson && from === id && !canMark(id) && id === 'practice' ? 'Answer all six practice questions correctly, then mark Step 4 complete.' :
+      lesson && from === id && !canMark(id) && id === 'graph' ? 'Test shifts of 0, 1 and 3 units, then mark Step 5 complete.' :
       'Complete the highlighted activity and mark it complete to unlock the next step.';
     const button = byId('sq-confirm');
     button.hidden = !confirm;
@@ -573,7 +584,7 @@
   window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
   window.squareChecklist = {
     ask, canOpen, select, visit, confirmTicket, open: openChecklist,
-    update(id) { draw(viewFor(id)); },
+    update() { draw(shared); },
     get active() { return active; },
     get ticketComplete() { return count > indexOf('exit') || ticketReady; },
     get report() {
