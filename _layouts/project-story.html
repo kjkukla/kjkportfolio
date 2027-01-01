@@ -11,7 +11,7 @@ layout: portfolio
         <p class="lead">{{ page.description }}</p>
         {% if page.case_study_first and page.drive_id %}
         <div class="actions video-actions">
-          {% include sample-link.html item=page %}
+          <a class="button" href="#video">{{ page.sample_label }}</a>
           {% assign media_slug = page.permalink | remove: "/projects/" | remove: "/" %}
           {% assign media_parts = site.data.video_chapters[media_slug] %}
           {% include download-mp4.html file=page.video_src parts=media_parts top=true %}
