@@ -2,7 +2,7 @@
 - title: Interactive eLearning
   id: interactive-elearning
   paired: true
-  slugs: [completing-the-square, translating-a-line, exponential-growth-and-decay, systems-of-linear-equations, interpreting-exponential-functions, one-point-of-intersection, converting-square-units, comparing-circle-areas, choosing-a-linear-model, successive-percent-changes, aristotle-to-ai, dri-orientation]
+  slugs: [completing-the-square, translating-a-line, exponential-growth-and-decay, systems-of-linear-equations, interpreting-exponential-functions, one-point-of-intersection, converting-square-units, comparing-circle-areas, choosing-a-linear-model, successive-percent-changes, points-on-a-line, aristotle-to-ai, dri-orientation]
 - title: Technical Writing
   id: technical-writing
   paired: true
