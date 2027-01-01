@@ -134,6 +134,8 @@ permalink: /projects/converting-square-units/
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
+  {% include algebra/case-actions.html %}
+
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>A certain town has an area of 4.36 square miles. <strong>What is the area, in square yards, of this town?</strong> (1 mile = 1,760 yards)</p></div>
   <div class="system-choices"><span><b>A</b> 404</span><span><b>B</b> 7,674</span><span><b>C</b> 710,459</span><span><b>D</b> 13,505,536</span></div>

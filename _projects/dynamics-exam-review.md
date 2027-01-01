@@ -14,17 +14,17 @@ alt: "Two students stand on a skateboard. A separate diagram shows the forces on
 sample_url: "/projects/dynamics-exam-review/#video"
 sample_label: "Watch the video"
 video_label: "Dynamics Exam Walkthrough — AP Physics 1 multiple-choice and free-response questions"
-video_src: "/assets/portfolio/dynamics-exam-review.mp4"
+video_src: "/assets/portfolio/dynamics-exam-review.mp4?v=e8542a2c"
 video_poster: "/assets/portfolio/dynamics-exam-review-poster.jpg"
 video_caption: "18 min 19 sec · On-screen text only"
-drive_label: "Open original in Google Drive"
-drive_id: "1ktG1-ZtKWkkkFBC1kzu7pC6PUt_xS_QF"
+drive_label: "Open in Google Drive"
+drive_id: "1_JDA774SUOQ0O9AJdibPZDjopQ_C0YU6"
 permalink: /projects/dynamics-exam-review/
 ---
 
 <section class="case-objective" id="case-study" aria-labelledby="objective" tabindex="-1">
   <h2 class="kicker" id="objective">Learning objective</h2>
-  <p>Students will use a block’s motion to check the sizes and directions of the force arrows in a free-body diagram.</p>
+  <p>Students will resolve a force into components and use the block’s acceleration to check the sizes and directions of the forces in a free-body diagram.</p>
 </section>
 
 {% include lesson-video.html %}
@@ -32,11 +32,27 @@ permalink: /projects/dynamics-exam-review/
 <section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 
+### Which part of gravity pulls the block downhill?
+
+My students often mixed up *mg* sin θ and *mg* cos θ. In class, it helped to rotate the axes while keeping the weight arrow pointing straight down. I align one axis with the ramp and the other perpendicular to it. Then I ask, “What happens if we lower the ramp until it’s flat?”
+
+At zero degrees, gravity has no component along the surface. That gives students a way to check their choice. The downhill component is **mg sin θ**. The component into the ramp is **mg cos θ**.
+
+On the 30° ramp, gravity alone would give the 1 kg block an acceleration of about 5 m/s² downhill. We measure 4 m/s² downhill. The difference tells us that friction acts uphill with a force of about 1 N. The block still speeds up as it slides down.
+
+[Watch the ramp example at 16:17](?start=ramp#video)
+
 ### Which diagram matches the motion?
 
 A rope pulls a block up and to the right as the block speeds up along the floor. I show three students’ free-body diagrams side by side so the class can check each drawing against the same motion. Each includes the same four forces. The difference is in the lengths and directions of the arrows.
 
 I draw the horizontal and vertical components of the pull in red. In diagrams 2 and 3, friction cancels the horizontal pull. Only **Student 1’s diagram** leaves a net force to the right while the vertical forces balance.
+
+### Does lifting the rope always increase acceleration?
+
+A steeper pull has a smaller horizontal component, but it also reduces the normal force. As the block slides, less normal force means less kinetic friction. I hold the tension fixed and compare the changes side by side. From 0° to 10° in this example, friction falls more than the forward pull does. From 30° to 40°, the forward pull falls more.
+
+[Compare the rope angles at 6:48](?start=rope#video)
 
 ### Can two students get a skateboard moving by pushing each other?
 

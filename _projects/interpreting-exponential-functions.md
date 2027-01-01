@@ -134,6 +134,8 @@ permalink: /projects/interpreting-exponential-functions/
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
+  {% include algebra/case-actions.html %}
+
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>The equation <i>E</i>(<i>t</i>) = 5(1.8)<sup><i>t</i></sup> gives the estimated number of employees at a restaurant, where <i>t</i> is the number of years since the restaurant opened. <strong>Which of the following is the best interpretation of the number 5 in this context?</strong></p></div>
   <div class="system-choices"><span><b>A</b> The estimated number of employees when the restaurant opened</span><span><b>B</b> The increase in the estimated number of employees per year</span><span><b>C</b> The number of years the restaurant has been open</span><span><b>D</b> The percent increase in the number of employees each year</span></div>

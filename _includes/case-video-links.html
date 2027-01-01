@@ -1,19 +1,7 @@
 <figcaption>
   <span{% if include.student %} id="film-caption"{% endif %}>{{ page.medium | escape }}</span>
   <div class="video-links"{% if include.student %} id="student-video-links" hidden{% endif %}>
-    {% if include.parts and include.parts.size > 1 %}
-    <details class="video-downloads">
-      <summary>Download MP4</summary>
-      <ol>
-      {% for part in include.parts %}
-        {% assign file = part.src | default: page.video_src %}
-        <li><a href="{{ file | relative_url }}" download>{{ part.title | escape }}</a></li>
-      {% endfor %}
-      </ol>
-    </details>
-    {% else %}
-    <a href="{{ include.file | relative_url }}" download>Download MP4</a>
-    {% endif %}
+    {% include download-mp4.html file=include.file parts=include.parts %}
     <a href="https://drive.google.com/file/d/{{ page.drive_id | escape }}/view">Open in Google Drive</a>
   </div>
   {% if include.student %}<span id="video-link-note">Mark Step 6 complete to download the MP4 or open it in Google Drive.</span>{% endif %}

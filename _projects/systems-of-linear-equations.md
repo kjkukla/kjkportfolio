@@ -134,6 +134,8 @@ permalink: /projects/systems-of-linear-equations/
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
+  {% include algebra/case-actions.html %}
+
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>Tank A starts with 12 liters of water and fills at 4 liters per minute. Tank B starts with 42 liters and drains at 2 liters per minute. Both pumps start together. <strong>After how many minutes will the tanks hold the same amount of water?</strong></p></div>
   <div class="system-choices"><span><b>A</b> 3 min</span><span><b>B</b> 5 min</span><span><b>C</b> 7.5 min</span><span><b>D</b> 15 min</span></div>

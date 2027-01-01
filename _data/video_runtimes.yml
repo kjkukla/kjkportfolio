@@ -7,6 +7,7 @@ interpreting-exponential-functions: { seconds: 300 }
 one-point-of-intersection: { seconds: 300 }
 converting-square-units: { seconds: 300 }
 comparing-circle-areas: { seconds: 300 }
+choosing-a-linear-model: { seconds: 300 }
 welcome-to-ap-physics-1: { seconds: 297 }
 motion-sensor-lab: { seconds: 174 }
 atwood-machine: { seconds: 243 }

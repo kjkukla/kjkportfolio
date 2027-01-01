@@ -106,6 +106,8 @@ permalink: /projects/completing-the-square/
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
+  {% include algebra/case-actions.html %}
+
   {% include square-problem.html context="study" %}
 
   {% include algebra/case-objective.html %}

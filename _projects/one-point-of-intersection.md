@@ -134,6 +134,8 @@ permalink: /projects/one-point-of-intersection/
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
+  {% include algebra/case-actions.html %}
+
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>In the <i>xy</i>-plane, the graph of the equation <i>y</i> = −<i>x</i>² + 9<i>x</i> − 100 intersects the line <i>y</i> = <i>c</i> at exactly one point. <strong>What is the value of <i>c</i>?</strong></p></div>
   <div class="system-choices"><span aria-label="A −481/4"><b>A</b> −<em class="fraction"><i>481</i><i>4</i></em></span><span aria-label="B −100"><b>B</b> −100</span><span aria-label="C −319/4"><b>C</b> −<em class="fraction"><i>319</i><i>4</i></em></span><span aria-label="D −9/2"><b>D</b> −<em class="fraction"><i>9</i><i>2</i></em></span></div>

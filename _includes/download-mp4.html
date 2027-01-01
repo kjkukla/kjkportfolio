@@ -1,0 +1,13 @@
+{% if include.parts and include.parts.size > 1 %}
+<details class="video-downloads">
+  <summary>Download MP4</summary>
+  <ol>
+  {% for part in include.parts %}
+    {% assign file = part.src | default: include.file %}
+    <li><a href="{{ file | relative_url }}" download>{{ part.title | escape }}</a></li>
+  {% endfor %}
+  </ol>
+</details>
+{% else %}
+<a href="{{ include.file | relative_url }}" download{% if include.top %} class="text-link"{% endif %}>Download MP4</a>
+{% endif %}

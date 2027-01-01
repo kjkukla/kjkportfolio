@@ -134,6 +134,8 @@ permalink: /projects/comparing-circle-areas/
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
+  {% include algebra/case-actions.html %}
+
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>Circle A has a radius of 3<i>n</i> and circle B has a radius of 129<i>n</i>, where <i>n</i> is a positive constant. <strong>The area of circle B is how many times the area of circle A?</strong></p></div>
   <div class="system-choices"><span><b>A</b> 43</span><span><b>B</b> 86</span><span><b>C</b> 129</span><span><b>D</b> 1,849</span></div>

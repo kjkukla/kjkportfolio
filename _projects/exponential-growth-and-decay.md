@@ -134,6 +134,8 @@ permalink: /projects/exponential-growth-and-decay/
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
+  {% include algebra/case-actions.html %}
+
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>A patch of aquatic plants covers 100 m² of a pond. During the first week, its area increases by 20%. During the second week, its area decreases by 20%. <strong>What area do the plants cover after two weeks?</strong></p></div>
   <div class="pond-choices"><span><b>A</b> 80 m²</span><span><b>B</b> 96 m²</span><span><b>C</b> 100 m²</span><span><b>D</b> 104 m²</span></div>

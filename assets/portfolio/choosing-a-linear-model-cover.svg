@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 600" width="1080" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">Choosing a Linear Model</title>
+  <desc id="desc">The equation y = b + mx beside seven scattered points and a descending line through the group.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".8">
+      <stop stop-color="#f2f4de"/><stop offset="1" stop-color="#c3cfb1"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 36V0H36" fill="none" stroke="#426258" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h1080v600H0z"/>
+  <g transform="translate(285 295) rotate(-6)">
+    <rect x="-235" y="-226" width="492" height="460" rx="22" fill="#15352f"/>
+    <rect x="-218" y="-208" width="458" height="413" rx="9" fill="#fcfcf5"/>
+    <g font-family="Arial, sans-serif" fill="#21433a">
+      <circle cx="-162" cy="-153" r="23" fill="#173a30"/>
+      <text x="-163" y="-142" text-anchor="middle" font-family="Georgia, serif" font-size="32" font-style="italic" fill="#deedbe">K</text>
+      <text x="-121" y="-145" font-weight="600" font-size="20">Kevin J. Kukla, PhD</text>
+    </g>
+    <g fill="#13382f" font-family="Georgia, serif">
+      <text x="-184" y="-29" font-size="66" letter-spacing="-2">Choosing a</text>
+      <text x="-184" y="40" font-size="60" font-style="italic" letter-spacing="-1.8">Linear Model</text>
+      <path stroke="#b9c7b5" stroke-width="2" d="M-180 85H174"/>
+      <text x="-8" y="152" font-size="38" text-anchor="middle">y = b + mx</text>
+    </g>
+  </g>
+  <g transform="translate(765 305) rotate(6)">
+    <rect x="-263" y="-225" width="508" height="464" rx="22" fill="#102e29"/>
+    <path d="M-216-180H216V180H-216Z" fill="url(#grid)" stroke="#45645a"/>
+    <path d="M-216-180V180H216" fill="none" stroke="#e6ecd8" stroke-width="3"/>
+    <path d="M-216-115.2L216 100.8" stroke="#ffcd83" stroke-width="6"/>
+    <g fill="#e3f1bf" stroke="#102e29" stroke-width="3"><circle cx="-180" cy="-108" r="12"/><circle cx="-144" cy="-54.0" r="12"/><circle cx="-72" cy="-72" r="12"/><circle cx="0" cy="36" r="12"/><circle cx="72" cy="0" r="12"/><circle cx="108" cy="36" r="12"/><circle cx="180" cy="108" r="12"/></g>
+  </g>
+</svg>

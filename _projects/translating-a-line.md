@@ -134,6 +134,8 @@ permalink: /projects/translating-a-line/
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
+  {% include algebra/case-actions.html %}
+
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>For line <i>g</i>, the table shows three values of <i>x</i> and their corresponding values of <i>y</i>. Line <i>k</i> is the result of translating line <i>g</i> right 3 units in the <i>xy</i>-plane. <strong>What is the <i>x</i>-intercept of line <i>k</i>?</strong></p></div>
   <table class="line-table" aria-label="Points on line g"><thead><tr><th scope="col"><i>x</i></th><th scope="col"><i>y</i></th></tr></thead><tbody><tr><td>−1</td><td>2</td></tr><tr><td>2</td><td>11</td></tr><tr><td>6</td><td>23</td></tr></tbody></table>
