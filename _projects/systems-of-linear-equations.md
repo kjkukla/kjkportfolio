@@ -8,7 +8,10 @@ title: "Systems of Linear Equations"
 description: "One tank fills while another drains. When will they hold the same amount of water? I ask students to predict a time, write an equation for each tank and explain what both coordinates of the intersection mean."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Interactive lesson · Camtasia video"
+medium: "Camtasia video"
+drive_id: "1NkEg8CCMuoAsk7gSA6Rx-ITBhjJ-UpYT"
+learning_objective: >-
+  By the end of this lesson, I can write and solve a system of linear equations to find when two tanks hold the same amount of water. I can use the graph to explain what each coordinate of the intersection means.
 asset: "systems-of-linear-equations-cover.svg"
 alt: "A rising line for tank A crosses a falling line for tank B on a graph of water volume over time."
 sample_url: "/projects/systems-of-linear-equations/#start"
@@ -42,7 +45,7 @@ permalink: /projects/systems-of-linear-equations/
   </section>
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
-    <p>By the end of this lesson, I can write and solve a system of linear equations to find when two tanks hold the same amount of water. I can use the graph to explain what each coordinate of the intersection means.</p>
+    <p>{{ page.learning_objective }}</p>
     {% include algebra/systems-of-linear-equations.html %}
   </section>
   <section hidden aria-labelledby="success-criteria">
@@ -121,7 +124,7 @@ permalink: /projects/systems-of-linear-equations/
          src="{{ '/assets/portfolio/systems-of-linear-equations.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/systems-of-linear-equations.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>Camtasia video · 5 min · On-screen text only</span></figcaption>
+  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
   <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
@@ -151,8 +154,9 @@ permalink: /projects/systems-of-linear-equations/
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>Tank A starts with 12 liters of water and fills at 4 liters per minute. Tank B starts with 42 liters and drains at 2 liters per minute. Both pumps start together. <strong>After how many minutes will the tanks hold the same amount of water?</strong></p></div>
   <div class="system-choices"><span><b>A</b> 3 min</span><span><b>B</b> 5 min</span><span><b>C</b> 7.5 min</span><span><b>D</b> 15 min</span></div>
-  <p class="square-reason"><strong>Learning objective</strong> &nbsp; Solve a system of linear equations and interpret the intersection as a time and a shared volume.</p>
 </div>
+
+  {% include algebra/case-objective.html %}
 
   {% include algebra/systems-of-linear-equations.html %}
 

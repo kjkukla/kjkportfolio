@@ -8,7 +8,10 @@ title: "Interpreting Exponential Functions"
 description: "Does the 5 in a restaurant’s staffing model tell us how many employees it gains each year? I ask students to test that idea on opening day and on the first anniversary, then use two sliders to see which number moves the starting point."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Interactive lesson · Camtasia video"
+medium: "Camtasia video"
+drive_id: "1EXtViOXki7SErj-P7x-XQij68D7Dw_gT"
+learning_objective: >-
+  By the end of this lesson, I can explain what the 5 in <i>E</i>(<i>t</i>) = 5(1.8)<sup><i>t</i></sup> means for the restaurant. I can use the graph to show how the initial value and the annual growth factor affect the estimate.
 asset: "interpreting-exponential-functions-cover.svg"
 alt: "A restaurant staffing model and its rising exponential curve. The vertical intercept marks opening day."
 sample_url: "/projects/interpreting-exponential-functions/#start"
@@ -42,7 +45,7 @@ permalink: /projects/interpreting-exponential-functions/
   </section>
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
-    <p>By the end of this lesson, I can explain what the 5 in <i>E</i>(<i>t</i>) = 5(1.8)<sup><i>t</i></sup> means for the restaurant. I can use the graph to show how the initial value and the annual growth factor affect the estimate.</p>
+    <p>{{ page.learning_objective }}</p>
     {% include algebra/interpreting-exponential-functions.html %}
   </section>
   <section hidden aria-labelledby="success-criteria">
@@ -121,7 +124,7 @@ permalink: /projects/interpreting-exponential-functions/
          src="{{ '/assets/portfolio/interpreting-exponential-functions.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/interpreting-exponential-functions.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>Camtasia video · 5 min · On-screen text only</span></figcaption>
+  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
   <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
@@ -151,8 +154,9 @@ permalink: /projects/interpreting-exponential-functions/
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>The equation <i>E</i>(<i>t</i>) = 5(1.8)<sup><i>t</i></sup> gives the estimated number of employees at a restaurant, where <i>t</i> is the number of years since the restaurant opened. <strong>Which of the following is the best interpretation of the number 5 in this context?</strong></p></div>
   <div class="system-choices"><span><b>A</b> The estimated number of employees when the restaurant opened</span><span><b>B</b> The increase in the estimated number of employees per year</span><span><b>C</b> The number of years the restaurant has been open</span><span><b>D</b> The percent increase in the number of employees each year</span></div>
-  <p class="square-reason"><strong>Learning objective</strong> &nbsp; Interpret the initial value in context and use a graph to distinguish it from the annual growth factor.</p>
 </div>
+
+  {% include algebra/case-objective.html %}
 
   {% include algebra/interpreting-exponential-functions.html %}
 

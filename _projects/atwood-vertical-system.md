@@ -8,7 +8,7 @@ description: "Which way will the blocks move when you release them, and how quic
 category: "Instructional design"
 course: "AP Physics 1"
 case_study_first: true
-medium: "Camtasia video · Animation"
+medium: "Camtasia video"
 asset: "atwood-vertical-system.jpg"
 alt: "The heavier block m₁ accelerates down on the right of the pulley. The lighter block m₂ accelerates up on the left."
 sample_url: "/projects/atwood-vertical-system/#video"

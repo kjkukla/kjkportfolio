@@ -8,7 +8,7 @@ description: "If two identical blocks stick together, what happens to the speed 
 category: "Instructional design"
 course: "AP Physics 1"
 case_study_first: true
-medium: "Camtasia video · Animation"
+medium: "Camtasia video"
 asset: "inelastic-equal-masses.jpg"
 alt: "One block moves right at speed v toward a stationary block of equal mass. They leave together at half the incoming speed."
 sample_url: "/projects/inelastic-equal-masses/#video"

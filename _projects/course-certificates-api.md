@@ -15,6 +15,11 @@ sample_label: "Try the guide"
 permalink: /projects/course-certificates-api/
 ---
 
+<section class="case-objective" aria-labelledby="objective">
+  <h2 class="kicker" id="objective">Reader Objective</h2>
+  <p>Use the API to check whether a learner qualifies for a certificate, identify any unmet requirements, and retry an interrupted request without issuing a duplicate.</p>
+</section>
+
 <p><a class="text-link" href="{{ '/course-certificates/guide.pdf' | relative_url }}">Read the five-page PDF</a></p>
 
 ## What does a successful request tell us?

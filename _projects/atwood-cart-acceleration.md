@@ -9,7 +9,7 @@ description: "How can you measure a cart’s acceleration with just a distance a
 category: "Instructional design"
 course: "AP Physics 1"
 case_study_first: true
-medium: "Camtasia video · Pivot video lab"
+medium: "Camtasia video"
 asset: "atwood-cart-acceleration.jpg"
 alt: "Two views of a cart on a track mark the release point on the right and the finish on the left, separated by distance d."
 sample_url: "/projects/atwood-cart-acceleration/#video"

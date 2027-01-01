@@ -15,6 +15,11 @@ sample_label: "Start orientation"
 permalink: /projects/dri-orientation/
 ---
 
+<section class="case-objective" aria-labelledby="objective">
+  <h2 class="kicker" id="objective">Learning Objective</h2>
+  <p>Explain how a research project serves a community. Use three values to decide whom to involve. Choose a DRI resource that fits a teacher’s request.</p>
+</section>
+
 <p class="kicker">Independent portfolio sample <span class="sep">/</span> About 6 minutes</p>
 
 ## What would you tell the teacher?

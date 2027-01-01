@@ -14,6 +14,11 @@ sample_label: "Read the guide"
 permalink: /projects/network-foundations/
 ---
 
+<section class="case-objective" aria-labelledby="objective">
+  <h2 class="kicker" id="objective">Reader Objective</h2>
+  <p>Investigate a TrueNAS drive alert, check whether the storage pool is accessible, and use the disk test results to decide what to do next.</p>
+</section>
+
 ## Starting with the alert
 
 When TrueNAS flags an unhealthy drive, a home-lab administrator has two immediate questions. Can the system still access its storage pool? What evidence would justify replacing a disk? I coauthored this guide on a four-person writing team. We designed the opening flowchart around the decisions an administrator faces with the alert still on screen.

@@ -8,7 +8,7 @@ description: "If tension cancels when we add the equations, what pulls the block
 category: "Instructional design"
 course: "AP Physics 1"
 case_study_first: true
-medium: "Camtasia video · Animation"
+medium: "Camtasia video"
 asset: "atwood-table-two-blocks.jpg"
 alt: "One block has tension up and weight down. The block on the table has balanced vertical forces and tension to the right."
 sample_url: "/projects/atwood-table-two-blocks/#video"

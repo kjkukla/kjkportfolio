@@ -7,5 +7,5 @@
     <p class="square-math">3<i>x</i>² − 6<i>x</i> = <i>t</i></p>
     <p class="square-choices"><span>A) −4</span><span>B) −3</span><span>C) −1</span><span>D) 1</span></p>
   </div>
-  <p class="square-reason">{% if include.context == "study" %}<strong>Learning objective</strong> &nbsp; Students complete the square to find which value of <i>t</i> gives no real solutions and use a graph to explain why.{% else %}Write down your choice and one reason for it. Then mark your prediction complete.{% endif %}</p>
+  {% unless include.context == "study" %}<p class="square-reason">Write down your choice and one reason for it. Then mark your prediction complete.</p>{% endunless %}
 </div>

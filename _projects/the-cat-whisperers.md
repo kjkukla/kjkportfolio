@@ -14,6 +14,12 @@ sample_url: "/projects/the-cat-whisperers/#guides"
 sample_label: "View both guides"
 permalink: /projects/the-cat-whisperers/
 ---
+
+<section class="case-objective" aria-labelledby="objective">
+  <h2 class="kicker" id="objective">Reader Objective</h2>
+  <p>Prepare a quiet room for a rescue cat, recognize when the cat is ready to explore, and use a food label to choose a diet for the cat’s life stage.</p>
+</section>
+
 <link rel="stylesheet" href="{{ '/assets/portfolio/cat-whisperers.css' | relative_url }}?v=guides-2">
 <section class="cw-samples" id="guides" aria-labelledby="cw-heading" tabindex="-1">
 <h2 id="cw-heading">Two guides for new cat owners</h2>

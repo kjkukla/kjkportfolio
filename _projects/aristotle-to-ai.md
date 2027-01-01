@@ -14,6 +14,11 @@ sample_label: "Open Lesson 1"
 permalink: /projects/aristotle-to-ai/
 ---
 
+<section class="case-objective" aria-labelledby="objective">
+  <h2 class="kicker" id="objective">Learning Objective</h2>
+  <p>By the end of the course, you will be able to identify the main components of arguments (such as premises and conclusions), evaluate the quality of reasoning in everyday situations, and distinguish valid logical reasoning from persuasive rhetoric.</p>
+</section>
+
 ## What makes a claim convincing?
 
 A political speech can move an audience. Whether its conclusion follows from the reasons the speaker gives is a separate question. I designed the opening lesson of *From Aristotle to AI* around that distinction. It gives learners a reason to study logic before they encounter its formal vocabulary.

@@ -8,7 +8,7 @@ description: "Can the heavier block reverse direction when it hits a lighter blo
 category: "Instructional design"
 course: "AP Physics 1"
 case_study_first: true
-medium: "Camtasia video · Animation"
+medium: "Camtasia video"
 asset: "elastic-unequal-masses.jpg"
 alt: "A block of mass 2m moves right as a block of mass m moves left. After impact, the heavier block moves left at v/3 and the lighter one moves right at 5v/3."
 sample_url: "/projects/elastic-unequal-masses/#video"

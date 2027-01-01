@@ -8,7 +8,10 @@ title: "One Point of Intersection"
 description: "A horizontal line passes through the parabola’s y-intercept. Does it meet the curve anywhere else? I use that question to help students find the vertex and explain why only one height gives exactly one intersection."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Interactive lesson · Camtasia video"
+medium: "Camtasia video"
+drive_id: "1hzr-nfOWVjHmmNB5xzdMaUypGWyhO5-I"
+learning_objective: >-
+  By the end of this lesson, I can find the value of <i>c</i> that makes the line <i>y</i> = <i>c</i> intersect the parabola <i>y</i> = −<i>x</i>² + 9<i>x</i> − 100 at exactly one point. I can use symmetry and the graph to explain why.
 asset: "one-point-of-intersection-cover.svg"
 alt: "A horizontal line touches the downward-opening parabola at its highest point."
 sample_url: "/projects/one-point-of-intersection/#start"
@@ -42,7 +45,7 @@ permalink: /projects/one-point-of-intersection/
   </section>
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
-    <p>By the end of this lesson, I can find the value of <i>c</i> that makes the line <i>y</i> = <i>c</i> intersect the parabola <i>y</i> = −<i>x</i>² + 9<i>x</i> − 100 at exactly one point. I can use symmetry and the graph to explain why.</p>
+    <p>{{ page.learning_objective }}</p>
     {% include algebra/one-point-of-intersection.html %}
   </section>
   <section hidden aria-labelledby="success-criteria">
@@ -121,7 +124,7 @@ permalink: /projects/one-point-of-intersection/
          src="{{ '/assets/portfolio/one-point-of-intersection.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/one-point-of-intersection.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>Camtasia video · 5 min · On-screen text only</span></figcaption>
+  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
   <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
@@ -151,8 +154,9 @@ permalink: /projects/one-point-of-intersection/
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>In the <i>xy</i>-plane, the graph of the equation <i>y</i> = −<i>x</i>² + 9<i>x</i> − 100 intersects the line <i>y</i> = <i>c</i> at exactly one point. <strong>What is the value of <i>c</i>?</strong></p></div>
   <div class="system-choices"><span aria-label="A −481/4"><b>A</b> −<em class="fraction"><i>481</i><i>4</i></em></span><span aria-label="B −100"><b>B</b> −100</span><span aria-label="C −319/4"><b>C</b> −<em class="fraction"><i>319</i><i>4</i></em></span><span aria-label="D −9/2"><b>D</b> −<em class="fraction"><i>9</i><i>2</i></em></span></div>
-  <p class="square-reason"><strong>Learning objective</strong> &nbsp; Use symmetry to find the vertex and explain why its height gives exactly one intersection.</p>
 </div>
+
+  {% include algebra/case-objective.html %}
 
   {% include algebra/one-point-of-intersection.html %}
 

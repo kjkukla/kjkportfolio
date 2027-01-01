@@ -8,7 +8,10 @@ title: "Converting Square Units"
 description: "A mile is 1,760 yards. How many square yards are in a square mile? I start with a grid students can count, then ask them to use the same reasoning to find the area of a town."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Interactive lesson · Camtasia video"
+medium: "Camtasia video"
+drive_id: "1kLh-cehaGaOPfBdOLWFpnMaqT6r8VPHr"
+learning_objective: >-
+  By the end of this lesson, I can convert 4.36 square miles to square yards. I can use a drawing to explain why the conversion factor for length appears twice.
 asset: "converting-square-units-cover.svg"
 alt: "A square mile with each edge labeled 1,760 yards beside the town’s area of 4.36 square miles."
 sample_url: "/projects/converting-square-units/#start"
@@ -42,7 +45,7 @@ permalink: /projects/converting-square-units/
   </section>
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
-    <p>By the end of this lesson, I can convert 4.36 square miles to square yards. I can use a drawing to explain why the conversion factor for length appears twice.</p>
+    <p>{{ page.learning_objective }}</p>
     {% include algebra/converting-square-units.html %}
   </section>
   <section hidden aria-labelledby="success-criteria">
@@ -121,7 +124,7 @@ permalink: /projects/converting-square-units/
          src="{{ '/assets/portfolio/converting-square-units.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/converting-square-units.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>Camtasia video · 5 min · On-screen text only</span></figcaption>
+  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
   <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
@@ -151,8 +154,9 @@ permalink: /projects/converting-square-units/
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>A certain town has an area of 4.36 square miles. <strong>What is the area, in square yards, of this town?</strong> (1 mile = 1,760 yards)</p></div>
   <div class="system-choices"><span><b>A</b> 404</span><span><b>B</b> 7,674</span><span><b>C</b> 710,459</span><span><b>D</b> 13,505,536</span></div>
-  <p class="square-reason"><strong>Learning objective</strong> &nbsp; Convert 4.36 square miles to square yards and use a drawing to explain why the length conversion factor is squared.</p>
 </div>
+
+  {% include algebra/case-objective.html %}
 
   {% include algebra/converting-square-units.html %}
 

@@ -1,12 +1,12 @@
 # Project runtimes in seconds. Multipart lessons include all sections.
-completing-the-square: { seconds: 300, medium: "Interactive lesson" }
-translating-a-line: { seconds: 300, medium: "Interactive lesson" }
-exponential-growth-and-decay: { seconds: 300, medium: "Interactive lesson" }
-systems-of-linear-equations: { seconds: 300, medium: "Interactive lesson" }
-interpreting-exponential-functions: { seconds: 300, medium: "Interactive lesson" }
-one-point-of-intersection: { seconds: 300, medium: "Interactive lesson" }
-converting-square-units: { seconds: 300, medium: "Interactive lesson" }
-comparing-circle-areas: { seconds: 300, medium: "Interactive lesson" }
+completing-the-square: { seconds: 300 }
+translating-a-line: { seconds: 300 }
+exponential-growth-and-decay: { seconds: 300 }
+systems-of-linear-equations: { seconds: 300 }
+interpreting-exponential-functions: { seconds: 300 }
+one-point-of-intersection: { seconds: 300 }
+converting-square-units: { seconds: 300 }
+comparing-circle-areas: { seconds: 300 }
 welcome-to-ap-physics-1: { seconds: 297 }
 motion-sensor-lab: { seconds: 174 }
 atwood-machine: { seconds: 243 }

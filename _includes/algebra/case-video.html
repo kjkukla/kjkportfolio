@@ -6,7 +6,8 @@
          src="{{ case_asset | append: '.mp4' | relative_url }}">
     <a href="{{ case_asset | append: '.mp4' | relative_url }}">Open the video</a>
   </video>
-  <figcaption><span>Camtasia video · 5 min · On-screen text only</span><a href="{{ case_asset | append: '.mp4' | relative_url }}" download>Download MP4</a></figcaption>
+  {% assign movie = case_asset | append: ".mp4" %}
+  {% include case-video-links.html file=movie %}
 </figure>
 <script>
   (() => {

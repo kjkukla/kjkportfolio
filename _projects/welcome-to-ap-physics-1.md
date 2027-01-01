@@ -9,7 +9,7 @@ description: "A video introduction to my 2021–22 course at Henry M. Jackson Hi
 category: "Instructional design"
 course: "AP Physics 1"
 case_study_first: true
-medium: "Camtasia video · Course welcome"
+medium: "Camtasia video"
 asset: "welcome-physics.webp"
 alt: "The title slide for Dr. Kukla’s 2021–22 AP Physics 1 course beside an overhead view of cars on a roundabout."
 sample_url: "/projects/welcome-to-ap-physics-1/#video"

@@ -7,6 +7,7 @@
   <figcaption>{{ visual.context | escape }} <strong>{{ visual.question | escape }}</strong></figcaption>
 </figure>
 {% endif %}
+{% assign sections = site.data.video_chapters[lesson_key] %}
 <figure id="video" class="lesson-video">
   <video controls playsinline preload="metadata" width="736" height="414"
          aria-label="{{ page.video_label | escape }}"
@@ -14,9 +15,8 @@
          src="{{ page.video_src | relative_url }}">
     <a href="{{ page.video_src | relative_url }}">Open the MP4 video</a>
   </video>
-  <figcaption><span>Camtasia video · {{ page.video_caption | escape }}</span><a href="https://drive.google.com/file/d/{{ page.drive_id | escape }}/view">{{ page.drive_label | default: "Open in Google Drive" | escape }}</a></figcaption>
+  {% include case-video-links.html file=page.video_src parts=sections %}
 </figure>
-{% assign sections = site.data.video_chapters[lesson_key] %}
 {% if sections %}
 <link rel="stylesheet" href="{{ '/assets/portfolio/video-chapters.css' | relative_url }}">
 {% capture chapter_menu %}<details class="video-chapters" id="video-chapters">

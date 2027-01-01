@@ -122,7 +122,7 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .archive { min-height: 65vh; }
 .gallery .card-info:has(.runtime) :is(.kicker, h3) { text-wrap: balance; }
 .gallery .runtime { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.gallery .runtime span { margin-inline: .18em; }
+.gallery .video-runtime { margin-top: .3rem; text-transform: none; letter-spacing: .01em; font-weight: 400; }
 .physics-summary {
   grid-column: 1 / -1;
   display: flex;
@@ -172,6 +172,14 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .lesson-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; aspect-ratio: auto 16 / 9; background: var(--green); }
 .lesson-video figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin-top: .7rem; font-size: .94rem; color: var(--muted); }
 .lesson-video a { color: var(--ink); font-weight: 600; }
+.lesson-video .video-links { display: flex; gap: .25rem 1.2rem; flex-wrap: wrap; align-items: baseline; max-width: 100%; }
+.lesson-video .video-links a, .video-downloads summary { display: inline-block; padding-block: .4rem; }
+.lesson-video figcaption > span:first-child { padding-block: .4rem; }
+.video-downloads summary { display: list-item; color: var(--ink); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.video-downloads ol { margin: .3rem 0 .6rem; padding-left: 1.5rem; }
+.video-downloads li a { font-weight: 500; }
+.video-downloads[open] { flex-basis: 100%; }
+.video-links:has(.video-downloads[open]) { flex-basis: 100%; }
 .lesson-chapters { margin: 1.4rem 0; font-size: 1rem; }
 .lesson-chapters .kicker { display: flex; justify-content: space-between; gap: .7rem; padding-inline: .8rem; }
 .lesson-chapters ol { margin: .5rem 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }

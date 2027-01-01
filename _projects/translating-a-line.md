@@ -8,7 +8,10 @@ title: "Translating a Line"
 description: "A table gives three points on line g. Where will the line cross the x-axis after it moves 3 units to the right? Follow one point, then check your answer with the equation."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Interactive lesson · Camtasia video"
+medium: "Camtasia video"
+drive_id: "1jErWHGmrVAB9e7_6tvGiXiIwrv9OmH3l"
+learning_objective: >-
+  By the end of this lesson, I can use a table to find the <i>x</i>-intercept of line <i>k</i> after translating line <i>g</i> three units to the right. I can justify my answer with a graph and an equation.
 asset: "translating-a-line-cover.svg"
 alt: "The crossing on line g moves three units right to line k."
 sample_url: "/projects/translating-a-line/#start"
@@ -42,7 +45,7 @@ permalink: /projects/translating-a-line/
   </section>
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
-    <p>By the end of this lesson, I can use a table to find the <i>x</i>-intercept of line <i>k</i> after translating line <i>g</i> three units to the right. I can justify my answer with a graph and an equation.</p>
+    <p>{{ page.learning_objective }}</p>
     {% include algebra/translating-a-line.html %}
   </section>
   <section hidden aria-labelledby="success-criteria">
@@ -121,7 +124,7 @@ permalink: /projects/translating-a-line/
          src="{{ '/assets/portfolio/translating-a-line.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/translating-a-line.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>Camtasia video · 5 min · On-screen text only</span></figcaption>
+  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
   <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
@@ -151,8 +154,9 @@ permalink: /projects/translating-a-line/
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>For line <i>g</i>, the table shows three values of <i>x</i> and their corresponding values of <i>y</i>. Line <i>k</i> is the result of translating line <i>g</i> right 3 units in the <i>xy</i>-plane. <strong>What is the <i>x</i>-intercept of line <i>k</i>?</strong></p></div>
   <table class="line-table" aria-label="Points on line g"><thead><tr><th scope="col"><i>x</i></th><th scope="col"><i>y</i></th></tr></thead><tbody><tr><td>−1</td><td>2</td></tr><tr><td>2</td><td>11</td></tr><tr><td>6</td><td>23</td></tr></tbody></table>
-  <p class="square-reason"><strong>Learning objective</strong> &nbsp; Use the table to find the translated intercept and verify it with a graph and an equation.</p>
 </div>
+
+  {% include algebra/case-objective.html %}
 
   {% include algebra/translating-a-line.html %}
 

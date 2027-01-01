@@ -8,7 +8,7 @@ description: "A hanging block pulls a second block up a 20° ramp. I use the mot
 category: "Instructional design"
 course: "AP Physics 1"
 case_study_first: true
-medium: "Camtasia video · Animation"
+medium: "Camtasia video"
 asset: "atwood-ramp-system.webp"
 alt: "A blue block on a 20° ramp connects over a pulley to a red hanging block. Four equations give the acceleration of the system."
 sample_url: "/projects/atwood-ramp-system/#video"

@@ -9,7 +9,7 @@ description: "How can a row of dots show that a car is speeding up? I slow down 
 category: "Instructional design"
 course: "AP Physics 1"
 case_study_first: true
-medium: "Camtasia video · Animation"
+medium: "Camtasia video"
 asset: "motion-dots.jpg"
 alt: "A row of dots spreads out to the right. A bracket under a later gap is longer than the bracket under an earlier one."
 sample_url: "/projects/motion-dots/#video"

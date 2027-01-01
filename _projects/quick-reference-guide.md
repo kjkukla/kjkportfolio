@@ -14,6 +14,11 @@ sample_label: "Open the two-page PDF"
 permalink: /projects/quick-reference-guide/
 ---
 
+<section class="case-objective" aria-labelledby="objective">
+  <h2 class="kicker" id="objective">Reader Objective</h2>
+  <p>Identify the premises and conclusion in a short passage, write the argument in symbols, and compare its form with a rule of inference.</p>
+</section>
+
 ## From a sentence to its logical form
 
 A student might recognize the word “because” in a passage and still wonder which claim supplies the reason and which claim it supports. I wrote and designed this two-page reference so a learner can keep an example beside the argument they are analyzing. It brings definitions, worked examples, and symbolic forms together on a printable sheet.

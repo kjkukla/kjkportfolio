@@ -8,7 +8,7 @@ description: "Why does the first block stop when it hits an identical block at r
 category: "Instructional design"
 course: "AP Physics 1"
 case_study_first: true
-medium: "Camtasia video · Animation"
+medium: "Camtasia video"
 asset: "elastic-equal-masses.jpg"
 alt: "Two identical blocks exchange velocities. The first stops and the second leaves to the right at the incoming speed."
 sample_url: "/projects/elastic-equal-masses/#video"

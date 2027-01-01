@@ -8,7 +8,10 @@ title: "Exponential Growth and Decay"
 description: "If a patch of pond plants grows by 20% and then shrinks by 20%, will it cover the same area? I ask students to predict the result, test it with an equation and compare the graph with a fixed change of 20 square meters."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Interactive lesson · Camtasia video"
+medium: "Camtasia video"
+drive_id: "1w3LtL-3CKwfG8wycrONuqb59vYVJ0OTJ"
+learning_objective: >-
+  By the end of this lesson, I can find the area of a patch of pond plants after a 20% increase and a 20% decrease. I can use an equation and a graph to explain whether the two changes cancel.
 asset: "exponential-growth-and-decay-cover.svg"
 alt: "Two graphs compare a weekly change of 20% with a weekly change of 20 square meters."
 sample_url: "/projects/exponential-growth-and-decay/#start"
@@ -42,7 +45,7 @@ permalink: /projects/exponential-growth-and-decay/
   </section>
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
-    <p>By the end of this lesson, I can find the area of a patch of pond plants after a 20% increase and a 20% decrease. I can use an equation and a graph to explain whether the two changes cancel.</p>
+    <p>{{ page.learning_objective }}</p>
     {% include algebra/exponential-growth-and-decay.html %}
   </section>
   <section hidden aria-labelledby="success-criteria">
@@ -121,7 +124,7 @@ permalink: /projects/exponential-growth-and-decay/
          src="{{ '/assets/portfolio/exponential-growth-and-decay.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/exponential-growth-and-decay.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>Camtasia video · 5 min · On-screen text only</span></figcaption>
+  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
   <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
@@ -151,8 +154,9 @@ permalink: /projects/exponential-growth-and-decay/
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>A patch of aquatic plants covers 100 m² of a pond. During the first week, its area increases by 20%. During the second week, its area decreases by 20%. <strong>What area do the plants cover after two weeks?</strong></p></div>
   <div class="pond-choices"><span><b>A</b> 80 m²</span><span><b>B</b> 96 m²</span><span><b>C</b> 100 m²</span><span><b>D</b> 104 m²</span></div>
-  <p class="square-reason"><strong>Learning objective</strong> &nbsp; Find the area after both changes and use an equation and a graph to explain why the percentages don’t cancel.</p>
 </div>
+
+  {% include algebra/case-objective.html %}
 
   {% include algebra/exponential-growth-and-decay.html %}
 

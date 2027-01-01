@@ -8,7 +8,10 @@ title: "Comparing Circle Areas"
 description: "Circle A has a radius of 3n. Circle B has a radius of 129n. Can we compare their areas without knowing n? I start with a prediction, then use a pair of circles and a graph to show where the square comes from."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Interactive lesson · Camtasia video"
+medium: "Camtasia video"
+drive_id: "1b9yZsS3geK-UrxMEHfBV6Z8ob1dSuk9l"
+learning_objective: >-
+  By the end of this lesson, I can use the radii 3<i>n</i> and 129<i>n</i> to find how many times as large the area of circle B is as the area of circle A. I can explain why the ratio stays the same for any positive <i>n</i>.
 asset: "comparing-circle-areas-cover.svg"
 alt: "The circle area formula beside two circles with radii 3n and 129n, drawn schematically."
 sample_url: "/projects/comparing-circle-areas/#start"
@@ -42,7 +45,7 @@ permalink: /projects/comparing-circle-areas/
   </section>
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
-    <p>By the end of this lesson, I can use the radii 3<i>n</i> and 129<i>n</i> to find how many times as large the area of circle B is as the area of circle A. I can explain why the ratio stays the same for any positive <i>n</i>.</p>
+    <p>{{ page.learning_objective }}</p>
     {% include algebra/comparing-circle-areas.html %}
   </section>
   <section hidden aria-labelledby="success-criteria">
@@ -121,7 +124,7 @@ permalink: /projects/comparing-circle-areas/
          src="{{ '/assets/portfolio/comparing-circle-areas.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/comparing-circle-areas.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>Camtasia video · 5 min · On-screen text only</span></figcaption>
+  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
   <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
@@ -151,8 +154,9 @@ permalink: /projects/comparing-circle-areas/
   <div class="square-prompt" role="group" aria-labelledby="case-question">
   <div><h2 class="kicker" style="color:var(--mint)" id="case-question">The student question</h2><p>Circle A has a radius of 3<i>n</i> and circle B has a radius of 129<i>n</i>, where <i>n</i> is a positive constant. <strong>The area of circle B is how many times the area of circle A?</strong></p></div>
   <div class="system-choices"><span><b>A</b> 43</span><span><b>B</b> 86</span><span><b>C</b> 129</span><span><b>D</b> 1,849</span></div>
-  <p class="square-reason"><strong>Learning objective</strong> &nbsp; Compare the areas of two circles using their radii and explain why the result holds for every positive value of <i>n</i>.</p>
 </div>
+
+  {% include algebra/case-objective.html %}
 
   {% include algebra/comparing-circle-areas.html %}
 
