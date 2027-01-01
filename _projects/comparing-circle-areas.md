@@ -173,7 +173,6 @@ permalink: /projects/comparing-circle-areas/
   <h3 id="look-for" class="kicker">What I’d Look For</h3>
   <p>Can students explain why the two factors of 43 appear? I listen for a connection between the radius in the diagram and each factor in π × <i>r</i> × <i>r</i>.</p>
   <p>If a student gives 50 feet for the larger radius, I ask, “What would the ratio of the areas be if the radius really grew by a factor of 25?”</p>
-  <p><small>Production note · The current cut uses on-screen text. I’ll make the next edit in Camtasia.</small></p>
   <div class="actions"><a class="button" href="#start">Start the Lesson</a></div>
 </section>
 
