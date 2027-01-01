@@ -43,16 +43,7 @@ permalink: /projects/translating-a-line/
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
     <p>By the end of this lesson, I can use a table to find the <i>x</i>-intercept of line <i>k</i> after translating line <i>g</i> three units to the right. I can justify my answer with a graph and an equation.</p>
-    <figure class="sq-objective-graph">
-    <svg viewBox="0 0 400 230" role="img" aria-label="Two parallel lines. A horizontal arrow connects two points at the same height, three units apart.">
-    <path d="M20 150H380M175 12V217" stroke="#61756b" stroke-width="2"/>
-    <path d="M55 210L235 30" stroke="#17483b" stroke-width="4"/>
-    <path d="M163 210L343 30" stroke="#98500d" stroke-width="4" stroke-dasharray="9 5"/>
-    <path d="M139 126H247m-12 -8 12 8-12 8" stroke="#17483b" stroke-width="3" fill="none"/>
-    <circle cx="139" cy="126" r="6" fill="#17483b"/><circle cx="247" cy="126" r="6" fill="#98500d"/>
-    <g font-family="Georgia,serif" font-size="22" fill="#15352f"><text x="363" y="174">x</text><text x="152" y="24">y</text><text x="237" y="27">g</text><text x="345" y="28">k</text><text x="195" y="112">+3</text></g>
-    </svg>
-    <figcaption>Follow (−1, 2) on <i>g</i> to (2, 2) on <i>k</i>. <strong>Which coordinate changes? What happens to the <i>x</i>-intercept?</strong></figcaption></figure>
+    {% include algebra/translating-a-line.html %}
   </section>
   <section hidden aria-labelledby="success-criteria">
     <h2 class="kicker" id="success-criteria">Success Criteria</h2>
@@ -163,7 +154,9 @@ permalink: /projects/translating-a-line/
   <p class="square-reason"><strong>Learning objective</strong> &nbsp; Use the table to find the translated intercept and verify it with a graph and an equation.</p>
 </div>
 
-  <p class="kicker">5-minute instructional video · On-screen text only</p>
+  {% include algebra/translating-a-line.html %}
+
+  <p class="kicker" style="margin-block: 1.5rem .55rem">5-minute instructional video · On-screen text only</p>
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 

@@ -122,7 +122,9 @@ permalink: /projects/completing-the-square/
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
   {% include square-problem.html context="study" %}
 
-  <p class="kicker">Camtasia video · 5 min</p>
+  {% include algebra/completing-the-square.html context="study" %}
+
+  <p class="kicker" style="margin-block: 1.5rem .55rem">Camtasia video · 5 min</p>
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 

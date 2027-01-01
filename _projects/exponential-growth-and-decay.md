@@ -43,15 +43,7 @@ permalink: /projects/exponential-growth-and-decay/
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
     <p>By the end of this lesson, I can find the area of a patch of pond plants after a 20% increase and a 20% decrease. I can use an equation and a graph to explain whether the two changes cancel.</p>
-    <figure class="sq-objective-graph">
-    <svg viewBox="0 0 400 216" role="img" aria-label="A patch of 100 square meters grows by one fifth. The second week starts with the larger patch. Which area will lose one fifth?">
-      <g fill="#17483b"><rect x="24" y="60" width="94" height="100"/><rect x="155" y="60" width="94" height="100"/></g>
-      <rect x="155" y="40" width="94" height="20" fill="#98500d"/>
-      <path d="M24 80h94M24 100h94M24 120h94M24 140h94M155 80h94M155 100h94M155 120h94M155 140h94M155 60h94" stroke="#cbdac1"/>
-      <path d="M124 105h24m-8-6 8 6-8 6M256 105h24m-8-6 8 6-8 6" fill="none" stroke="#17483b" stroke-width="2"/>
-      <g font-family="Georgia,serif" font-size="20" text-anchor="middle" fill="#15352f"><text x="71" y="45">100 m²</text><text x="202" y="29">+20%</text><text x="330" y="29">−20%</text><text x="330" y="121" font-size="62" fill="#98500d">?</text><text x="71" y="190">Start</text><text x="202" y="190">Week 1</text><text x="330" y="190">Week 2</text></g>
-    </svg>
-    <figcaption>Each green strip represents one fifth of the original patch. <strong>Which area should you divide into fifths for week 2?</strong></figcaption></figure>
+    {% include algebra/exponential-growth-and-decay.html %}
   </section>
   <section hidden aria-labelledby="success-criteria">
     <h2 class="kicker" id="success-criteria">Success Criteria</h2>
@@ -162,7 +154,9 @@ permalink: /projects/exponential-growth-and-decay/
   <p class="square-reason"><strong>Learning objective</strong> &nbsp; Find the area after both changes and use an equation and a graph to explain why the percentages don’t cancel.</p>
 </div>
 
-  <p class="kicker">5-minute instructional video · On-screen text only</p>
+  {% include algebra/exponential-growth-and-decay.html %}
+
+  <p class="kicker" style="margin-block: 1.5rem .55rem">5-minute instructional video · On-screen text only</p>
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 

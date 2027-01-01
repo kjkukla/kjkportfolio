@@ -43,20 +43,7 @@ permalink: /projects/converting-square-units/
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
     <p>By the end of this lesson, I can convert 4.36 square miles to square yards. I can use a drawing to explain why the conversion factor for length appears twice.</p>
-    <figure class="sq-objective-graph">
-    <svg viewBox="0 0 420 236" role="img" aria-label="A one-mile edge beside a square measuring one mile across and one mile down. How many square yards cover the square?">
-      <g stroke="#17483b" stroke-width="3" fill="none">
-        <path d="M18 112H166M18 104V120M166 104V120"/>
-        <rect x="246" y="38" width="148" height="148" fill="#dce9c8"/>
-      </g>
-      <g font-family="Georgia,serif" text-anchor="middle" fill="#15352f" font-size="21">
-        <text x="92" y="94">1 mile</text><text x="92" y="147">1,760 yards</text>
-        <text x="320" y="26">1 mile</text><text transform="translate(231 112) rotate(-90)">1 mile</text>
-        <text x="320" y="122" font-size="32">? yd²</text>
-        <text x="92" y="219">Length</text><text x="320" y="219">Area</text>
-      </g>
-    </svg>
-    <figcaption>One mile tells us the length of an edge. <strong>How many one-yard squares would it take to cover the entire region?</strong></figcaption></figure>
+    {% include algebra/converting-square-units.html %}
   </section>
   <section hidden aria-labelledby="success-criteria">
     <h2 class="kicker" id="success-criteria">Success Criteria</h2>
@@ -167,7 +154,9 @@ permalink: /projects/converting-square-units/
   <p class="square-reason"><strong>Learning objective</strong> &nbsp; Convert 4.36 square miles to square yards and use a drawing to explain why the length conversion factor is squared.</p>
 </div>
 
-  <p class="kicker">5-minute instructional video · On-screen text only</p>
+  {% include algebra/converting-square-units.html %}
+
+  <p class="kicker" style="margin-block: 1.5rem .55rem">5-minute instructional video · On-screen text only</p>
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 

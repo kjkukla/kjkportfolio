@@ -43,22 +43,7 @@ permalink: /projects/interpreting-exponential-functions/
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
     <p>By the end of this lesson, I can explain what the 5 in <i>E</i>(<i>t</i>) = 5(1.8)<sup><i>t</i></sup> means for the restaurant. I can use the graph to show how the initial value and the annual growth factor affect the estimate.</p>
-    <figure class="sq-objective-graph">
-    <svg viewBox="0 0 420 236" role="img" aria-label="A restaurant on opening day. The equation is E of t equals five times 1.8 to the power t. What is E of zero?">
-      <g stroke="#17483b" stroke-width="3" stroke-linejoin="round" fill="#fcfcf5">
-        <path d="M34 87H186V187H34Z"/><path d="M56 187V108H96V187M113 108h53v46h-53z" fill="#dce9c8"/>
-        <path d="M38 45H182L198 77H22Z" fill="#f7f6ea"/>
-        <path d="M22 77H198" />
-        <path d="M22 77l16-32h21L47 77a12.5 12.5 0 0 1-25 0M72 77l7-32h21L97 77a12.5 12.5 0 0 1-25 0M123 77l-3-32h21l7 32a12.5 12.5 0 0 1-25 0M173 77l-12-32h21l16 32a12.5 12.5 0 0 1-25 0" fill="#236552"/>
-        <path d="M47 77a12.5 12.5 0 0 0 25 0M97 77a13 13 0 0 0 26 0M148 77a12.5 12.5 0 0 0 25 0M21 187H199"/>
-      </g>
-      <g font-family="Georgia,serif" text-anchor="middle" fill="#15352f">
-        <text x="139" y="136" font-size="15">OPEN</text><text x="110" y="217" font-size="18">Opening day</text>
-        <text x="310" y="89" font-size="25">E(t) = 5(1.8)<tspan dy="-11" font-size="17">t</tspan></text>
-        <path d="M224 112H397" stroke="#9aad93"/><text x="310" y="160" font-size="30" fill="#864403">E(0) = ?</text>
-      </g>
-    </svg>
-    <figcaption>The restaurant has just opened. <strong>How can we tell where a quantity started simply by looking at its equation?</strong></figcaption></figure>
+    {% include algebra/interpreting-exponential-functions.html %}
   </section>
   <section hidden aria-labelledby="success-criteria">
     <h2 class="kicker" id="success-criteria">Success Criteria</h2>
@@ -169,7 +154,9 @@ permalink: /projects/interpreting-exponential-functions/
   <p class="square-reason"><strong>Learning objective</strong> &nbsp; Interpret the initial value in context and use a graph to distinguish it from the annual growth factor.</p>
 </div>
 
-  <p class="kicker">5-minute instructional video · On-screen text only</p>
+  {% include algebra/interpreting-exponential-functions.html %}
+
+  <p class="kicker" style="margin-block: 1.5rem .55rem">5-minute instructional video · On-screen text only</p>
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 

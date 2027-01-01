@@ -13,30 +13,7 @@
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
     <p>By the end of this lesson, I can complete the square to determine which of the four values of <i>t</i> makes <span class="sq-equation">3<i>x</i>² − 6<i>x</i> = <i>t</i></span> have no real solutions. I can use a graph to explain why.</p>
-    <figure class="sq-objective-graph">
-      <svg viewBox="0 0 400 216" role="img" aria-labelledby="sq-graph-title" aria-describedby="sq-graph-desc" focusable="false" xmlns="http://www.w3.org/2000/svg">
-        <title id="sq-graph-title">Where the line meets the parabola</title>
-        <desc id="sq-graph-desc">The dashed horizontal line y equals t crosses the upward-opening parabola y equals 3 x squared minus 6 x at two marked points, one on each side of the lowest point.</desc>
-        <g fill="none" stroke="#71867a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 126H378m-7-4 7 4-7 4M120 200V14m-4 7 4-7 4 7"/>
-        </g>
-        <g font-family="Georgia, serif" font-size="22" font-style="italic" fill="#445d52">
-          <text x="367" y="150">x</text>
-          <text x="101" y="25">y</text>
-        </g>
-        <path d="M70 21Q200 359 330 21" fill="none" stroke="#17483b" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M20 90H380" stroke="#a3540f" stroke-width="3" stroke-dasharray="9 6"/>
-        <g fill="#ffcf87" stroke="#74390a" stroke-width="2.8">
-          <circle cx="100" cy="90" r="7"/>
-          <circle cx="300" cy="90" r="7"/>
-        </g>
-        <g font-family="Georgia, serif" font-size="24">
-          <text x="215" y="47" text-anchor="middle" fill="#17483b"><tspan font-style="italic">y</tspan> = 3<tspan font-style="italic">x</tspan>² − 6<tspan font-style="italic">x</tspan></text>
-          <text x="378" y="76" text-anchor="end" fill="#874008"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">t</tspan></text>
-        </g>
-      </svg>
-      <figcaption>The <i>x</i>-coordinate of each intersection is a real solution. <strong>How does the number of solutions change as the line moves down?</strong></figcaption>
-    </figure>
+    {% include algebra/completing-the-square.html context="sq" %}
   </section>
   <section hidden aria-labelledby="success-criteria">
     <h2 class="kicker" id="success-criteria">Success Criteria</h2>

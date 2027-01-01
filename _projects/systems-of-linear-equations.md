@@ -43,21 +43,7 @@ permalink: /projects/systems-of-linear-equations/
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
     <p>By the end of this lesson, I can write and solve a system of linear equations to find when two tanks hold the same amount of water. I can use the graph to explain what each coordinate of the intersection means.</p>
-    <figure class="sq-objective-graph">
-    <svg viewBox="0 0 420 236" role="img" aria-label="At the start, tank A has 12 liters and gains 4 per minute. Tank B has 42 liters and loses 2 per minute. Both tanks use the same scale.">
-      <g fill="#15352f" font-family="Georgia,serif" text-anchor="middle" font-size="21">
-        <text x="112" y="25">Tank A</text><text x="308" y="25">Tank B</text>
-        <text x="112" y="222">+4 L/min</text><text x="308" y="222">−2 L/min</text>
-      </g>
-      <path d="M38 45V183H186V45M234 45V183H382V45" stroke="#17483b" stroke-width="3" fill="none"/>
-      <path d="M42 149h140v30H42z" fill="#236552"/><path d="M238 74h140v105H238z" fill="#98500d"/>
-      <g font-family="Georgia,serif" font-size="21" fill="#fff" text-anchor="middle"><text x="112" y="171">12 L</text><text x="308" y="171">42 L</text></g>
-      <g fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M112 131V73m-11 11 11-11 11 11" stroke="#236552"/>
-        <path d="M308 88v49m-11-11 11 11 11-11" stroke="#fff"/>
-      </g>
-    </svg>
-    <figcaption>One tank fills while the other drains. <strong>How does the difference between their volumes change each minute?</strong></figcaption></figure>
+    {% include algebra/systems-of-linear-equations.html %}
   </section>
   <section hidden aria-labelledby="success-criteria">
     <h2 class="kicker" id="success-criteria">Success Criteria</h2>
@@ -168,7 +154,9 @@ permalink: /projects/systems-of-linear-equations/
   <p class="square-reason"><strong>Learning objective</strong> &nbsp; Solve a system of linear equations and interpret the intersection as a time and a shared volume.</p>
 </div>
 
-  <p class="kicker">5-minute instructional video · On-screen text only</p>
+  {% include algebra/systems-of-linear-equations.html %}
+
+  <p class="kicker" style="margin-block: 1.5rem .55rem">5-minute instructional video · On-screen text only</p>
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 

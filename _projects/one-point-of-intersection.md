@@ -43,15 +43,7 @@ permalink: /projects/one-point-of-intersection/
   <section hidden class="case-objective" aria-labelledby="objective" tabindex="-1">
     <h2 class="kicker" id="objective">Learning Objective</h2>
     <p>By the end of this lesson, I can find the value of <i>c</i> that makes the line <i>y</i> = <i>c</i> intersect the parabola <i>y</i> = −<i>x</i>² + 9<i>x</i> − 100 at exactly one point. I can use symmetry and the graph to explain why.</p>
-    <figure class="sq-objective-graph">
-    <svg viewBox="0 0 420 236" role="img" aria-label="A horizontal line crosses a downward-opening parabola twice. Arrows show that the line can move up or down.">
-      <g fill="none" stroke="#cfdbca" stroke-width="1.3"><path d="M38 61H388M38 96H388M38 131H388M38 166H388M38 201H388M74 42V212M144 42V212M214 42V212M284 42V212M354 42V212"/></g>
-      <path d="M74 207Q214 -109 354 207" fill="none" stroke="#195040" stroke-width="4"/>
-      <path d="M38 128H387" stroke="#8f4e0d" stroke-width="3" stroke-dasharray="8 5"/>
-      <g fill="#8f4e0d" stroke="#fff" stroke-width="2"><circle cx="115.005" cy="128" r="6.5"/><circle cx="312.995" cy="128" r="6.5"/></g>
-      <path d="M371 87V169m-7-7 7 7 7-7m-14-68 7-7 7 7" stroke-width="2.8" fill="none" stroke="#8f4e0d"/>
-      <g font-family="Georgia,serif" font-size="20"><text x="214" y="26" text-anchor="middle" fill="#15352f">y = −x² + 9x − 100</text><text x="43" y="115" fill="#824610" font-style="italic">y = c</text></g>
-    </svg><figcaption>The line crosses the curve twice. <strong>Which way would you move the line to bring the two points together?</strong></figcaption></figure>
+    {% include algebra/one-point-of-intersection.html %}
   </section>
   <section hidden aria-labelledby="success-criteria">
     <h2 class="kicker" id="success-criteria">Success Criteria</h2>
@@ -162,7 +154,9 @@ permalink: /projects/one-point-of-intersection/
   <p class="square-reason"><strong>Learning objective</strong> &nbsp; Use symmetry to find the vertex and explain why its height gives exactly one intersection.</p>
 </div>
 
-  <p class="kicker">5-minute instructional video · On-screen text only</p>
+  {% include algebra/one-point-of-intersection.html %}
+
+  <p class="kicker" style="margin-block: 1.5rem .55rem">5-minute instructional video · On-screen text only</p>
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 
