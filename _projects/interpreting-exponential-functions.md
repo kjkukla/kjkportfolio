@@ -8,7 +8,7 @@ title: "Interpreting Exponential Functions"
 description: "Does the 5 in a restaurant’s staffing model tell us how many employees it gains each year? I ask students to test that idea on opening day and on the first anniversary, then use two sliders to see which number moves the starting point."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Interactive lesson · Instructional video"
+medium: "Interactive lesson · Camtasia video"
 asset: "interpreting-exponential-functions-cover.svg"
 alt: "A restaurant staffing model and its rising exponential curve. The vertical intercept marks opening day."
 sample_url: "/projects/interpreting-exponential-functions/#start"
@@ -121,8 +121,8 @@ permalink: /projects/interpreting-exponential-functions/
          src="{{ '/assets/portfolio/interpreting-exponential-functions.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/interpreting-exponential-functions.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>5 min · On-screen text only</span></figcaption>
-  <p id="square-timing">Pause at 4:00 and work through the six steps below. Save the final minute for after the exit ticket.</p>
+  <figcaption id="film-caption"><span>Camtasia video · 5 min · On-screen text only</span></figcaption>
+  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
   </div>
@@ -156,7 +156,7 @@ permalink: /projects/interpreting-exponential-functions/
 
   {% include algebra/interpreting-exponential-functions.html %}
 
-  <p class="kicker" style="margin-block: 1.5rem .55rem">5-minute instructional video · On-screen text only</p>
+  {% include algebra/case-video.html %}
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 

@@ -8,7 +8,7 @@ description: "Why does a falling block accelerate more slowly when it pulls a se
 category: "Instructional design"
 course: "AP Physics 1"
 case_study_first: true
-medium: "Camtasia animation"
+medium: "Camtasia video · Animation"
 asset: "atwood-table-system.jpg"
 alt: "A hanging block labeled m₁ accelerates down as a block labeled m₂ accelerates right across a level table."
 sample_url: "/projects/atwood-table-system/#video"

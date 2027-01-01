@@ -8,7 +8,7 @@ title: "Systems of Linear Equations"
 description: "One tank fills while another drains. When will they hold the same amount of water? I ask students to predict a time, write an equation for each tank and explain what both coordinates of the intersection mean."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Interactive lesson · Instructional video"
+medium: "Interactive lesson · Camtasia video"
 asset: "systems-of-linear-equations-cover.svg"
 alt: "A rising line for tank A crosses a falling line for tank B on a graph of water volume over time."
 sample_url: "/projects/systems-of-linear-equations/#start"
@@ -121,8 +121,8 @@ permalink: /projects/systems-of-linear-equations/
          src="{{ '/assets/portfolio/systems-of-linear-equations.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/systems-of-linear-equations.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>5 min · On-screen text only</span></figcaption>
-  <p id="square-timing">Pause at 4:00 and work through the six steps below. Save the final minute for after the exit ticket.</p>
+  <figcaption id="film-caption"><span>Camtasia video · 5 min · On-screen text only</span></figcaption>
+  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
   </div>
@@ -156,7 +156,7 @@ permalink: /projects/systems-of-linear-equations/
 
   {% include algebra/systems-of-linear-equations.html %}
 
-  <p class="kicker" style="margin-block: 1.5rem .55rem">5-minute instructional video · On-screen text only</p>
+  {% include algebra/case-video.html %}
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 

@@ -8,7 +8,7 @@ title: "Translating a Line"
 description: "A table gives three points on line g. Where will the line cross the x-axis after it moves 3 units to the right? Follow one point, then check your answer with the equation."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Interactive lesson · Instructional video"
+medium: "Interactive lesson · Camtasia video"
 asset: "translating-a-line-cover.svg"
 alt: "The crossing on line g moves three units right to line k."
 sample_url: "/projects/translating-a-line/#start"
@@ -121,8 +121,8 @@ permalink: /projects/translating-a-line/
          src="{{ '/assets/portfolio/translating-a-line.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/translating-a-line.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>5 min · On-screen text only</span></figcaption>
-  <p id="square-timing">Pause at 4:00 and work through the six steps below. Save the final minute for after the exit ticket.</p>
+  <figcaption id="film-caption"><span>Camtasia video · 5 min · On-screen text only</span></figcaption>
+  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
   </div>
@@ -156,7 +156,7 @@ permalink: /projects/translating-a-line/
 
   {% include algebra/translating-a-line.html %}
 
-  <p class="kicker" style="margin-block: 1.5rem .55rem">5-minute instructional video · On-screen text only</p>
+  {% include algebra/case-video.html %}
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 

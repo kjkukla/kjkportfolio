@@ -8,7 +8,7 @@ description: "How can the same string lift one block while the other block falls
 category: "Instructional design"
 course: "AP Physics 1"
 case_study_first: true
-medium: "Camtasia animation"
+medium: "Camtasia video · Animation"
 asset: "atwood-vertical-two-blocks.jpg"
 alt: "Both upward tension arrows have the same length. The heavier block’s weight exceeds tension and the lighter block’s weight is smaller."
 sample_url: "/projects/atwood-vertical-two-blocks/#video"

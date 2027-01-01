@@ -8,11 +8,11 @@ title: "Deriving UAM 3"
 tab_title: "UAM 3"
 description: "How can we determine final velocity without knowing elapsed time? I use the slope and area of a velocity–time graph to derive the third kinematic equation for uniformly accelerated motion and show where the factor of 2 comes from."
 category: "AP Physics 1"
-medium: "Kinematics · Kukla/Hall"
-card_medium: "AP Physics 1 · Kinematics · Kukla/Hall"
+medium: "Kinematics · Kukla"
+card_medium: "AP Physics 1 · Kinematics · Kukla"
 asset: "uam-3.jpg"
-alt: "Kukla/Hall’s UAM 3 handout pairs the velocity equation with the two areas under a velocity–time graph."
-sample_url: "/assets/docs/UAM-3-Kukla-Hall.pdf"
+alt: "Kukla’s UAM 3 handout pairs the velocity equation with the two areas under a velocity–time graph."
+sample_url: "/assets/docs/UAM-3-Kukla.pdf"
 sample_label: "Open the handout (PDF)"
 permalink: /projects/uam-3/
 ---
@@ -55,7 +55,7 @@ permalink: /projects/uam-3/
 </section>
 <p>The square root gives the speed. Choose the sign of the velocity from the final direction of motion. If the cart is at rest, its velocity is zero.</p>
 </details>
-<a class="text-link" download href="{{ '/assets/docs/UAM-3-Kukla-Hall.pdf' | relative_url }}">Download the Kukla/Hall handout (PDF)</a>
+<a class="text-link" download href="{{ '/assets/docs/UAM-3-Kukla.pdf' | relative_url }}">Download the Kukla handout (PDF)</a>
 <h2>Check your reasoning</h2>
 <p>The cart starts at +2 m/s and accelerates at a constant +2 m/s². After a displacement of +8 m, what is its velocity? Explain how you chose the sign.</p>
 <details><summary>Check your answer</summary>

@@ -8,7 +8,7 @@ title: "Exponential Growth and Decay"
 description: "If a patch of pond plants grows by 20% and then shrinks by 20%, will it cover the same area? I ask students to predict the result, test it with an equation and compare the graph with a fixed change of 20 square meters."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Interactive lesson · Instructional video"
+medium: "Interactive lesson · Camtasia video"
 asset: "exponential-growth-and-decay-cover.svg"
 alt: "Two graphs compare a weekly change of 20% with a weekly change of 20 square meters."
 sample_url: "/projects/exponential-growth-and-decay/#start"
@@ -121,8 +121,8 @@ permalink: /projects/exponential-growth-and-decay/
          src="{{ '/assets/portfolio/exponential-growth-and-decay.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/exponential-growth-and-decay.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>5 min · On-screen text only</span></figcaption>
-  <p id="square-timing">Pause at 4:00 and work through the six steps below. Save the final minute for after the exit ticket.</p>
+  <figcaption id="film-caption"><span>Camtasia video · 5 min · On-screen text only</span></figcaption>
+  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
   </div>
@@ -156,7 +156,7 @@ permalink: /projects/exponential-growth-and-decay/
 
   {% include algebra/exponential-growth-and-decay.html %}
 
-  <p class="kicker" style="margin-block: 1.5rem .55rem">5-minute instructional video · On-screen text only</p>
+  {% include algebra/case-video.html %}
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 

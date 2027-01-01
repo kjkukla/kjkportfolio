@@ -6,11 +6,12 @@ systems-of-linear-equations: { seconds: 300, medium: "Interactive lesson" }
 interpreting-exponential-functions: { seconds: 300, medium: "Interactive lesson" }
 one-point-of-intersection: { seconds: 300, medium: "Interactive lesson" }
 converting-square-units: { seconds: 300, medium: "Interactive lesson" }
+comparing-circle-areas: { seconds: 300, medium: "Interactive lesson" }
 welcome-to-ap-physics-1: { seconds: 297 }
 motion-sensor-lab: { seconds: 174 }
 atwood-machine: { seconds: 243 }
-atwood-ramp-system: { seconds: 4, medium: "Camtasia animation" }
-atwood-ramp-two-blocks: { seconds: 10, medium: "Camtasia animation" }
+atwood-ramp-system: { seconds: 4 }
+atwood-ramp-two-blocks: { seconds: 10 }
 dynamics-multiple-choice: { seconds: 138 }
 dynamics-exam-review: { seconds: 1099 }
 actual-vs-apparent-weight: { seconds: 961 }
@@ -25,15 +26,15 @@ hookes-law-pivot-lab: { seconds: 639 }
 energy-walkthrough-part-1: { seconds: 2787 }
 energy-walkthrough-part-2: { seconds: 902 }
 momentum-and-impulse: { seconds: 474 }
-atwood-table-system: { seconds: 4, medium: "Camtasia animation" }
-atwood-table-two-blocks: { seconds: 7, medium: "Camtasia animation" }
-atwood-vertical-system: { seconds: 4, medium: "Camtasia animation" }
-atwood-vertical-two-blocks: { seconds: 8, medium: "Camtasia animation" }
-atwood-cart-acceleration: { seconds: 11, medium: "Pivot video lab" }
-motion-dots: { seconds: 2, medium: "Animation" }
-work-from-area: { seconds: 101, medium: "Camtasia video" }
-inelastic-equal-masses: { seconds: 7, medium: "Animation" }
-elastic-unequal-masses: { seconds: 4, medium: "Animation" }
-elastic-equal-masses: { seconds: 5, medium: "Animation" }
-elastic-collision-derivation: { seconds: 652, medium: "Camtasia video" }
-systems-and-gravitational-energy: { seconds: 841, medium: "Camtasia video" }
+atwood-table-system: { seconds: 4 }
+atwood-table-two-blocks: { seconds: 7 }
+atwood-vertical-system: { seconds: 4 }
+atwood-vertical-two-blocks: { seconds: 8 }
+atwood-cart-acceleration: { seconds: 11 }
+motion-dots: { seconds: 2 }
+work-from-area: { seconds: 101 }
+inelastic-equal-masses: { seconds: 7 }
+elastic-unequal-masses: { seconds: 4 }
+elastic-equal-masses: { seconds: 5 }
+elastic-collision-derivation: { seconds: 652 }
+systems-and-gravitational-energy: { seconds: 841 }

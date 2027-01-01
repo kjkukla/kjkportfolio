@@ -8,7 +8,7 @@ description: "I solve the ramp problem a second way. Writing a separate equation
 category: "Instructional design"
 course: "AP Physics 1"
 case_study_first: true
-medium: "Camtasia video"
+medium: "Camtasia video · Animation"
 asset: "atwood-ramp-two-blocks.webp"
 alt: "Red equations describe the hanging block, and blue equations describe the block on the incline. The hanging block has reached the floor."
 sample_url: "/projects/atwood-ramp-two-blocks/#video"

@@ -8,7 +8,7 @@ title: "One Point of Intersection"
 description: "A horizontal line passes through the parabola’s y-intercept. Does it meet the curve anywhere else? I use that question to help students find the vertex and explain why only one height gives exactly one intersection."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Interactive lesson · Instructional video"
+medium: "Interactive lesson · Camtasia video"
 asset: "one-point-of-intersection-cover.svg"
 alt: "A horizontal line touches the downward-opening parabola at its highest point."
 sample_url: "/projects/one-point-of-intersection/#start"
@@ -121,8 +121,8 @@ permalink: /projects/one-point-of-intersection/
          src="{{ '/assets/portfolio/one-point-of-intersection.mp4' | relative_url }}">
     <a href="{{ '/assets/portfolio/one-point-of-intersection.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
-  <figcaption id="film-caption"><span>5 min · On-screen text only</span></figcaption>
-  <p id="square-timing">Pause at 4:00 and work through the six steps below. Save the final minute for after the exit ticket.</p>
+  <figcaption id="film-caption"><span>Camtasia video · 5 min · On-screen text only</span></figcaption>
+  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
   </div>
@@ -156,7 +156,7 @@ permalink: /projects/one-point-of-intersection/
 
   {% include algebra/one-point-of-intersection.html %}
 
-  <p class="kicker" style="margin-block: 1.5rem .55rem">5-minute instructional video · On-screen text only</p>
+  {% include algebra/case-video.html %}
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 

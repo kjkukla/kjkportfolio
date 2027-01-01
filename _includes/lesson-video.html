@@ -14,7 +14,7 @@
          src="{{ page.video_src | relative_url }}">
     <a href="{{ page.video_src | relative_url }}">Open the MP4 video</a>
   </video>
-  <figcaption><span>{{ page.video_caption | escape }}</span><a href="https://drive.google.com/file/d/{{ page.drive_id | escape }}/view">{{ page.drive_label | default: "Open in Google Drive" | escape }}</a></figcaption>
+  <figcaption><span>Camtasia video · {{ page.video_caption | escape }}</span><a href="https://drive.google.com/file/d/{{ page.drive_id | escape }}/view">{{ page.drive_label | default: "Open in Google Drive" | escape }}</a></figcaption>
 </figure>
 {% assign sections = site.data.video_chapters[lesson_key] %}
 {% if sections %}

@@ -94,7 +94,7 @@ permalink: /projects/completing-the-square/
     <a href="{{ '/assets/portfolio/completing-the-square.mp4' | relative_url }}#t=0,240">Open the worked example</a>
   </video>
   <figcaption id="film-caption"><span>Camtasia video · 5 min · On-screen text only</span></figcaption>
-  <p id="square-timing">Pause at 4:00 and work through the six steps below. Save the final minute for after the exit ticket.</p>
+  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
   <div id="square-stop" role="status" hidden>
     <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
   </div>
@@ -124,7 +124,7 @@ permalink: /projects/completing-the-square/
 
   {% include algebra/completing-the-square.html context="study" %}
 
-  <p class="kicker" style="margin-block: 1.5rem .55rem">Camtasia video · 5 min</p>
+  {% include algebra/case-video.html %}
 
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 
