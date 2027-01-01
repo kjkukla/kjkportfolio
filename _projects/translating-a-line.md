@@ -10,6 +10,20 @@ category: "Instructional design"
 course: "High school algebra"
 medium: "Camtasia video"
 drive_id: "1jErWHGmrVAB9e7_6tvGiXiIwrv9OmH3l"
+ticket_key: "kjkportfolio.translate.ticket.v1"
+lesson_chapters:
+  - [0, "Make a prediction"]
+  - [20, "Read the table"]
+  - [40, "Identify the intercept"]
+  - [60, "Find the slope"]
+  - [82, "Check the rate"]
+  - [100, "Find the equation of g"]
+  - [124, "Find the original crossing"]
+  - [148, "Move the crossing right"]
+  - [168, "Add the fractions"]
+  - [190, "Explain the minus sign"]
+  - [218, "Check your prediction"]
+  - [240, "Review the exit ticket"]
 learning_objective: >-
   By the end of this lesson, I can use a table to find the <i>x</i>-intercept of line <i>k</i> after translating line <i>g</i> three units to the right. I can justify my answer with a graph and an equation.
 asset: "translating-a-line-cover.svg"
@@ -116,38 +130,7 @@ permalink: /projects/translating-a-line/
 </section>
 <div hidden class="sq-local" data-activity="predict"></div>
 
-<figure id="video" hidden class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
-  <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
-         aria-label="Translating a Line, a worked example with on-screen text"
-         aria-describedby="square-timing film-caption"
-         poster="{{ '/assets/portfolio/translating-a-line-poster.jpg' | relative_url }}"
-         src="{{ '/assets/portfolio/translating-a-line.mp4' | relative_url }}">
-    <a href="{{ '/assets/portfolio/translating-a-line.mp4' | relative_url }}#t=0,240">Open the worked example</a>
-  </video>
-  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
-  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
-  <div id="square-stop" role="status" hidden>
-    <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
-  </div>
-  <details id="sq-chapters">
-    <summary><strong>Video chapters</strong><span>Replay a step</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="m4 7 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-    <ol aria-label="Jump to a point in the video">
-      <li><button type="button" data-time="0" aria-controls="review-video"><span>0:00</span>Make a prediction</button></li>
-      <li><button type="button" data-time="20" aria-controls="review-video"><span>0:20</span>Read the table</button></li>
-      <li><button type="button" data-time="40" aria-controls="review-video"><span>0:40</span>Identify the intercept</button></li>
-      <li><button type="button" data-time="60" aria-controls="review-video"><span>1:00</span>Find the slope</button></li>
-      <li><button type="button" data-time="82" aria-controls="review-video"><span>1:22</span>Check the rate</button></li>
-      <li><button type="button" data-time="100" aria-controls="review-video"><span>1:40</span>Find the equation of g</button></li>
-      <li><button type="button" data-time="124" aria-controls="review-video"><span>2:04</span>Find the original crossing</button></li>
-      <li><button type="button" data-time="148" aria-controls="review-video"><span>2:28</span>Move the crossing right</button></li>
-      <li><button type="button" data-time="168" aria-controls="review-video"><span>2:48</span>Add the fractions</button></li>
-      <li><button type="button" data-time="190" aria-controls="review-video"><span>3:10</span>Explain the minus sign</button></li>
-      <li><button type="button" data-time="218" aria-controls="review-video"><span>3:38</span>Check your prediction</button></li>
-      <li><button type="button" data-time="240" aria-controls="review-video" disabled aria-describedby="chapter-lock"><span>4:00</span>Review the exit ticket</button></li>
-    </ol>
-    <p id="chapter-lock">Mark the exit ticket complete in Step 6 to unlock the final minute.</p>
-  </details>
-</figure>
+{% include algebra/student-video.html %}
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
@@ -288,6 +271,6 @@ permalink: /projects/translating-a-line/
 </section>
 
 <script src="{{ page.lesson_url | relative_url }}checklist.js?v=9" defer></script>
-<script src="{{ page.lesson_url | relative_url }}guide.js?v=9" defer></script>
+<script src="{{ '/assets/portfolio/algebra-video.js' | relative_url }}" data-ticket-key="{{ page.ticket_key | escape }}" defer></script>
 
 <script src="{{ page.lesson_url | relative_url }}report.js?v=6" defer></script>

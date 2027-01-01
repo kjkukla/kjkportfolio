@@ -1,0 +1,26 @@
+{% assign student_asset = page.lesson_url | remove: "/" | prepend: "/assets/portfolio/" %}
+{% assign student_movie = student_asset | append: ".mp4" %}
+<figure id="video" hidden class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
+  <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
+         aria-label="{{ page.title | escape }}, a worked example with on-screen text"
+         aria-describedby="square-timing film-caption"
+         poster="{{ student_asset | append: "-poster.jpg" | relative_url }}"
+         src="{{ student_movie | relative_url }}">
+    <a href="{{ student_movie | relative_url }}#t=0,240">Open the worked example</a>
+  </video>
+  {% include case-video-links.html file=student_movie student="true" %}
+  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
+  <div id="square-stop" role="status" hidden>
+    <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
+  </div>
+  <details id="sq-chapters">
+    <summary><strong>Video chapters</strong><span>Replay a step</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="m4 7 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+    <ol aria-label="Jump to a point in the video">
+      {% for cue in page.lesson_chapters %}
+      {% assign seconds = cue[0] | modulo: 60 %}
+      <li><button type="button" data-time="{{ cue[0] }}" aria-controls="review-video"{% if forloop.last %} disabled aria-describedby="chapter-lock"{% endif %}><span>{{ cue[0] | divided_by: 60 | floor }}:{% if seconds < 10 %}0{% endif %}{{ seconds }}</span>{{ cue[1] | escape }}</button></li>
+      {% endfor %}
+    </ol>
+    <p id="chapter-lock">Mark the exit ticket complete in Step 6 to unlock the final minute.</p>
+  </details>
+</figure>

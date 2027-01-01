@@ -10,6 +10,20 @@ category: "Instructional design"
 course: "High school algebra"
 medium: "Camtasia video"
 drive_id: "1b9yZsS3geK-UrxMEHfBV6Z8ob1dSuk9l"
+ticket_key: "kjkportfolio.circleareas.ticket.v1"
+lesson_chapters:
+  - [0, "Make a prediction"]
+  - [20, "Compare B with A"]
+  - [40, "Cancel the common factor"]
+  - [60, "Double a radius"]
+  - [80, "Divide the two areas"]
+  - [100, "Square the radius ratio"]
+  - [120, "Check with n = 1"]
+  - [140, "Why might 86 look right?"]
+  - [165, "Read the graph"]
+  - [190, "Change both radii"]
+  - [215, "Check the prediction"]
+  - [240, "Review the exit ticket"]
 learning_objective: >-
   By the end of this lesson, I can use the radii 3<i>n</i> and 129<i>n</i> to find how many times as large the area of circle B is as the area of circle A. I can explain why the ratio stays the same for any positive <i>n</i>.
 asset: "comparing-circle-areas-cover.svg"
@@ -116,38 +130,7 @@ permalink: /projects/comparing-circle-areas/
 </section>
 <div hidden class="sq-local" data-activity="predict"></div>
 
-<figure id="video" hidden class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
-  <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
-         aria-label="Comparing Circle Areas, a worked example with on-screen text"
-         aria-describedby="square-timing film-caption"
-         poster="{{ '/assets/portfolio/comparing-circle-areas-poster.jpg' | relative_url }}"
-         src="{{ '/assets/portfolio/comparing-circle-areas.mp4' | relative_url }}">
-    <a href="{{ '/assets/portfolio/comparing-circle-areas.mp4' | relative_url }}#t=0,240">Open the worked example</a>
-  </video>
-  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
-  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
-  <div id="square-stop" role="status" hidden>
-    <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
-  </div>
-  <details id="sq-chapters">
-    <summary><strong>Video chapters</strong><span>Replay a step</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="m4 7 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-    <ol aria-label="Jump to a point in the video">
-      <li><button type="button" data-time="0" aria-controls="review-video"><span>0:00</span>Make a prediction</button></li>
-      <li><button type="button" data-time="20" aria-controls="review-video"><span>0:20</span>Compare B with A</button></li>
-      <li><button type="button" data-time="40" aria-controls="review-video"><span>0:40</span>Cancel the common factor</button></li>
-      <li><button type="button" data-time="60" aria-controls="review-video"><span>1:00</span>Double a radius</button></li>
-      <li><button type="button" data-time="80" aria-controls="review-video"><span>1:20</span>Divide the two areas</button></li>
-      <li><button type="button" data-time="100" aria-controls="review-video"><span>1:40</span>Square the radius ratio</button></li>
-      <li><button type="button" data-time="120" aria-controls="review-video"><span>2:00</span>Check with n = 1</button></li>
-      <li><button type="button" data-time="140" aria-controls="review-video"><span>2:20</span>Why might 86 look right?</button></li>
-      <li><button type="button" data-time="165" aria-controls="review-video"><span>2:45</span>Read the graph</button></li>
-      <li><button type="button" data-time="190" aria-controls="review-video"><span>3:10</span>Change both radii</button></li>
-      <li><button type="button" data-time="215" aria-controls="review-video"><span>3:35</span>Check the prediction</button></li>
-      <li><button type="button" data-time="240" aria-controls="review-video" disabled aria-describedby="chapter-lock"><span>4:00</span>Review the exit ticket</button></li>
-    </ol>
-    <p id="chapter-lock">Mark the exit ticket complete in Step 6 to unlock the final minute.</p>
-  </details>
-</figure>
+{% include algebra/student-video.html %}
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
@@ -286,6 +269,6 @@ permalink: /projects/comparing-circle-areas/
 </section>
 
 <script src="{{ page.lesson_url | relative_url }}checklist.js?v=9" defer></script>
-<script src="{{ page.lesson_url | relative_url }}guide.js?v=9" defer></script>
+<script src="{{ '/assets/portfolio/algebra-video.js' | relative_url }}" data-ticket-key="{{ page.ticket_key | escape }}" defer></script>
 
 <script src="{{ page.lesson_url | relative_url }}report.js?v=6" defer></script>

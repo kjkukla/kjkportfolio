@@ -10,6 +10,20 @@ category: "Instructional design"
 course: "High school algebra"
 medium: "Camtasia video"
 drive_id: "1hzr-nfOWVjHmmNB5xzdMaUypGWyhO5-I"
+ticket_key: "kjkportfolio.onepoint.ticket.v1"
+lesson_chapters:
+  - [0, "Make a prediction"]
+  - [20, "Test the line y = −100"]
+  - [40, "Find both crossings"]
+  - [60, "Find the axis of symmetry"]
+  - [80, "Substitute x = 9/2"]
+  - [100, "Read the height of the vertex"]
+  - [120, "Prove there is only one point"]
+  - [140, "Count the real solutions"]
+  - [165, "Move the horizontal line"]
+  - [190, "Compare the four choices"]
+  - [215, "Check the prediction"]
+  - [240, "Review the exit ticket"]
 learning_objective: >-
   By the end of this lesson, I can find the value of <i>c</i> that makes the line <i>y</i> = <i>c</i> intersect the parabola <i>y</i> = −<i>x</i>² + 9<i>x</i> − 100 at exactly one point. I can use symmetry and the graph to explain why.
 asset: "one-point-of-intersection-cover.svg"
@@ -116,38 +130,7 @@ permalink: /projects/one-point-of-intersection/
 </section>
 <div hidden class="sq-local" data-activity="predict"></div>
 
-<figure id="video" hidden class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
-  <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
-         aria-label="One Point of Intersection, a worked example with on-screen text"
-         aria-describedby="square-timing film-caption"
-         poster="{{ '/assets/portfolio/one-point-of-intersection-poster.jpg' | relative_url }}"
-         src="{{ '/assets/portfolio/one-point-of-intersection.mp4' | relative_url }}">
-    <a href="{{ '/assets/portfolio/one-point-of-intersection.mp4' | relative_url }}#t=0,240">Open the worked example</a>
-  </video>
-  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
-  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
-  <div id="square-stop" role="status" hidden>
-    <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
-  </div>
-  <details id="sq-chapters">
-    <summary><strong>Video chapters</strong><span>Replay a step</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="m4 7 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-    <ol aria-label="Jump to a point in the video">
-      <li><button type="button" data-time="0" aria-controls="review-video"><span>0:00</span>Make a prediction</button></li>
-      <li><button type="button" data-time="20" aria-controls="review-video"><span>0:20</span>Test the line y = −100</button></li>
-      <li><button type="button" data-time="40" aria-controls="review-video"><span>0:40</span>Find both crossings</button></li>
-      <li><button type="button" data-time="60" aria-controls="review-video"><span>1:00</span>Find the axis of symmetry</button></li>
-      <li><button type="button" data-time="80" aria-controls="review-video"><span>1:20</span>Substitute x = 9/2</button></li>
-      <li><button type="button" data-time="100" aria-controls="review-video"><span>1:40</span>Read the height of the vertex</button></li>
-      <li><button type="button" data-time="120" aria-controls="review-video"><span>2:00</span>Prove there is only one point</button></li>
-      <li><button type="button" data-time="140" aria-controls="review-video"><span>2:20</span>Count the real solutions</button></li>
-      <li><button type="button" data-time="165" aria-controls="review-video"><span>2:45</span>Move the horizontal line</button></li>
-      <li><button type="button" data-time="190" aria-controls="review-video"><span>3:10</span>Compare the four choices</button></li>
-      <li><button type="button" data-time="215" aria-controls="review-video"><span>3:35</span>Check the prediction</button></li>
-      <li><button type="button" data-time="240" aria-controls="review-video" disabled aria-describedby="chapter-lock"><span>4:00</span>Review the exit ticket</button></li>
-    </ol>
-    <p id="chapter-lock">Mark the exit ticket complete in Step 6 to unlock the final minute.</p>
-  </details>
-</figure>
+{% include algebra/student-video.html %}
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
@@ -286,6 +269,6 @@ permalink: /projects/one-point-of-intersection/
 </section>
 
 <script src="{{ page.lesson_url | relative_url }}checklist.js?v=9" defer></script>
-<script src="{{ page.lesson_url | relative_url }}guide.js?v=9" defer></script>
+<script src="{{ '/assets/portfolio/algebra-video.js' | relative_url }}" data-ticket-key="{{ page.ticket_key | escape }}" defer></script>
 
 <script src="{{ page.lesson_url | relative_url }}report.js?v=6" defer></script>

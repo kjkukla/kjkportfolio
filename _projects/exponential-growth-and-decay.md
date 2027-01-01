@@ -10,6 +10,20 @@ category: "Instructional design"
 course: "High school algebra"
 medium: "Camtasia video"
 drive_id: "1w3LtL-3CKwfG8wycrONuqb59vYVJ0OTJ"
+ticket_key: "kjkportfolio.growth.ticket.v1"
+lesson_chapters:
+  - [0, "Make a prediction"]
+  - [20, "Identify the starting area"]
+  - [40, "Convert the percentage"]
+  - [60, "Build the growth factor"]
+  - [80, "Find the area after week 1"]
+  - [100, "Build the decay factor"]
+  - [120, "Check the prediction"]
+  - [140, "Repeat the multiplier"]
+  - [165, "Compare the two models"]
+  - [190, "Write a rule for both phases"]
+  - [215, "Connect the factors to algebra"]
+  - [240, "Review the exit ticket"]
 learning_objective: >-
   By the end of this lesson, I can find the area of a patch of pond plants after a 20% increase and a 20% decrease. I can use an equation and a graph to explain whether the two changes cancel.
 asset: "exponential-growth-and-decay-cover.svg"
@@ -116,38 +130,7 @@ permalink: /projects/exponential-growth-and-decay/
 </section>
 <div hidden class="sq-local" data-activity="predict"></div>
 
-<figure id="video" hidden class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
-  <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
-         aria-label="Exponential Growth and Decay, a worked example with on-screen text"
-         aria-describedby="square-timing film-caption"
-         poster="{{ '/assets/portfolio/exponential-growth-and-decay-poster.jpg' | relative_url }}"
-         src="{{ '/assets/portfolio/exponential-growth-and-decay.mp4' | relative_url }}">
-    <a href="{{ '/assets/portfolio/exponential-growth-and-decay.mp4' | relative_url }}#t=0,240">Open the worked example</a>
-  </video>
-  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
-  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
-  <div id="square-stop" role="status" hidden>
-    <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
-  </div>
-  <details id="sq-chapters">
-    <summary><strong>Video chapters</strong><span>Replay a step</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="m4 7 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-    <ol aria-label="Jump to a point in the video">
-      <li><button type="button" data-time="0" aria-controls="review-video"><span>0:00</span>Make a prediction</button></li>
-      <li><button type="button" data-time="20" aria-controls="review-video"><span>0:20</span>Identify the starting area</button></li>
-      <li><button type="button" data-time="40" aria-controls="review-video"><span>0:40</span>Convert the percentage</button></li>
-      <li><button type="button" data-time="60" aria-controls="review-video"><span>1:00</span>Build the growth factor</button></li>
-      <li><button type="button" data-time="80" aria-controls="review-video"><span>1:20</span>Find the area after week 1</button></li>
-      <li><button type="button" data-time="100" aria-controls="review-video"><span>1:40</span>Build the decay factor</button></li>
-      <li><button type="button" data-time="120" aria-controls="review-video"><span>2:00</span>Check the prediction</button></li>
-      <li><button type="button" data-time="140" aria-controls="review-video"><span>2:20</span>Repeat the multiplier</button></li>
-      <li><button type="button" data-time="165" aria-controls="review-video"><span>2:45</span>Compare the two models</button></li>
-      <li><button type="button" data-time="190" aria-controls="review-video"><span>3:10</span>Write a rule for both phases</button></li>
-      <li><button type="button" data-time="215" aria-controls="review-video"><span>3:35</span>Connect the factors to algebra</button></li>
-      <li><button type="button" data-time="240" aria-controls="review-video" disabled aria-describedby="chapter-lock"><span>4:00</span>Review the exit ticket</button></li>
-    </ol>
-    <p id="chapter-lock">Mark the exit ticket complete in Step 6 to unlock the final minute.</p>
-  </details>
-</figure>
+{% include algebra/student-video.html %}
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
@@ -286,6 +269,6 @@ permalink: /projects/exponential-growth-and-decay/
 </section>
 
 <script src="{{ page.lesson_url | relative_url }}checklist.js?v=9" defer></script>
-<script src="{{ page.lesson_url | relative_url }}guide.js?v=9" defer></script>
+<script src="{{ '/assets/portfolio/algebra-video.js' | relative_url }}" data-ticket-key="{{ page.ticket_key | escape }}" defer></script>
 
 <script src="{{ page.lesson_url | relative_url }}report.js?v=6" defer></script>

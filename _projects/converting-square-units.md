@@ -10,6 +10,20 @@ category: "Instructional design"
 course: "High school algebra"
 medium: "Camtasia video"
 drive_id: "1kLh-cehaGaOPfBdOLWFpnMaqT6r8VPHr"
+ticket_key: "kjkportfolio.squareunits.ticket.v1"
+lesson_chapters:
+  - [0, "Make a prediction"]
+  - [20, "Draw one square mile"]
+  - [40, "Count rows and columns"]
+  - [60, "Convert both sides"]
+  - [80, "Find the area of one square mile"]
+  - [100, "Convert the town’s area"]
+  - [120, "Check the bounds"]
+  - [140, "Explain the 7,674 prediction"]
+  - [165, "Read the conversion graph"]
+  - [190, "Account for the 0.36"]
+  - [215, "Check the prediction"]
+  - [240, "Review the exit ticket"]
 learning_objective: >-
   By the end of this lesson, I can convert 4.36 square miles to square yards. I can use a drawing to explain why the conversion factor for length appears twice.
 asset: "converting-square-units-cover.svg"
@@ -116,38 +130,7 @@ permalink: /projects/converting-square-units/
 </section>
 <div hidden class="sq-local" data-activity="predict"></div>
 
-<figure id="video" hidden class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
-  <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
-         aria-label="Converting Square Units, a worked example with on-screen text"
-         aria-describedby="square-timing film-caption"
-         poster="{{ '/assets/portfolio/converting-square-units-poster.jpg' | relative_url }}"
-         src="{{ '/assets/portfolio/converting-square-units.mp4' | relative_url }}">
-    <a href="{{ '/assets/portfolio/converting-square-units.mp4' | relative_url }}#t=0,240">Open the worked example</a>
-  </video>
-  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
-  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
-  <div id="square-stop" role="status" hidden>
-    <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
-  </div>
-  <details id="sq-chapters">
-    <summary><strong>Video chapters</strong><span>Replay a step</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="m4 7 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-    <ol aria-label="Jump to a point in the video">
-      <li><button type="button" data-time="0" aria-controls="review-video"><span>0:00</span>Make a prediction</button></li>
-      <li><button type="button" data-time="20" aria-controls="review-video"><span>0:20</span>Draw one square mile</button></li>
-      <li><button type="button" data-time="40" aria-controls="review-video"><span>0:40</span>Count rows and columns</button></li>
-      <li><button type="button" data-time="60" aria-controls="review-video"><span>1:00</span>Convert both sides</button></li>
-      <li><button type="button" data-time="80" aria-controls="review-video"><span>1:20</span>Find the area of one square mile</button></li>
-      <li><button type="button" data-time="100" aria-controls="review-video"><span>1:40</span>Convert the town’s area</button></li>
-      <li><button type="button" data-time="120" aria-controls="review-video"><span>2:00</span>Check the bounds</button></li>
-      <li><button type="button" data-time="140" aria-controls="review-video"><span>2:20</span>Explain the 7,674 prediction</button></li>
-      <li><button type="button" data-time="165" aria-controls="review-video"><span>2:45</span>Read the conversion graph</button></li>
-      <li><button type="button" data-time="190" aria-controls="review-video"><span>3:10</span>Account for the 0.36</button></li>
-      <li><button type="button" data-time="215" aria-controls="review-video"><span>3:35</span>Check the prediction</button></li>
-      <li><button type="button" data-time="240" aria-controls="review-video" disabled aria-describedby="chapter-lock"><span>4:00</span>Review the exit ticket</button></li>
-    </ol>
-    <p id="chapter-lock">Mark the exit ticket complete in Step 6 to unlock the final minute.</p>
-  </details>
-</figure>
+{% include algebra/student-video.html %}
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
@@ -286,6 +269,6 @@ permalink: /projects/converting-square-units/
 </section>
 
 <script src="{{ page.lesson_url | relative_url }}checklist.js?v=9" defer></script>
-<script src="{{ page.lesson_url | relative_url }}guide.js?v=9" defer></script>
+<script src="{{ '/assets/portfolio/algebra-video.js' | relative_url }}" data-ticket-key="{{ page.ticket_key | escape }}" defer></script>
 
 <script src="{{ page.lesson_url | relative_url }}report.js?v=6" defer></script>

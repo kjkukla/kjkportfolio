@@ -10,6 +10,20 @@ category: "Instructional design"
 course: "High school algebra"
 medium: "Camtasia video"
 drive_id: "1NkEg8CCMuoAsk7gSA6Rx-ITBhjJ-UpYT"
+ticket_key: "kjkportfolio.systems.ticket.v1"
+lesson_chapters:
+  - [0, "Make a prediction"]
+  - [20, "Define the two variables"]
+  - [40, "Write the equation for tank A"]
+  - [60, "Write the equation for tank B"]
+  - [80, "Set the volumes equal"]
+  - [100, "Solve for the time"]
+  - [120, "Check both volumes"]
+  - [140, "Explain the changing gap"]
+  - [165, "Read the intersection"]
+  - [190, "Compare before and after"]
+  - [215, "Check the prediction"]
+  - [240, "Review the exit ticket"]
 learning_objective: >-
   By the end of this lesson, I can write and solve a system of linear equations to find when two tanks hold the same amount of water. I can use the graph to explain what each coordinate of the intersection means.
 asset: "systems-of-linear-equations-cover.svg"
@@ -116,38 +130,7 @@ permalink: /projects/systems-of-linear-equations/
 </section>
 <div hidden class="sq-local" data-activity="predict"></div>
 
-<figure id="video" hidden class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
-  <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
-         aria-label="Systems of Linear Equations, a worked example with on-screen text"
-         aria-describedby="square-timing film-caption"
-         poster="{{ '/assets/portfolio/systems-of-linear-equations-poster.jpg' | relative_url }}"
-         src="{{ '/assets/portfolio/systems-of-linear-equations.mp4' | relative_url }}">
-    <a href="{{ '/assets/portfolio/systems-of-linear-equations.mp4' | relative_url }}#t=0,240">Open the worked example</a>
-  </video>
-  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
-  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
-  <div id="square-stop" role="status" hidden>
-    <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
-  </div>
-  <details id="sq-chapters">
-    <summary><strong>Video chapters</strong><span>Replay a step</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="m4 7 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-    <ol aria-label="Jump to a point in the video">
-      <li><button type="button" data-time="0" aria-controls="review-video"><span>0:00</span>Make a prediction</button></li>
-      <li><button type="button" data-time="20" aria-controls="review-video"><span>0:20</span>Define the two variables</button></li>
-      <li><button type="button" data-time="40" aria-controls="review-video"><span>0:40</span>Write the equation for tank A</button></li>
-      <li><button type="button" data-time="60" aria-controls="review-video"><span>1:00</span>Write the equation for tank B</button></li>
-      <li><button type="button" data-time="80" aria-controls="review-video"><span>1:20</span>Set the volumes equal</button></li>
-      <li><button type="button" data-time="100" aria-controls="review-video"><span>1:40</span>Solve for the time</button></li>
-      <li><button type="button" data-time="120" aria-controls="review-video"><span>2:00</span>Check both volumes</button></li>
-      <li><button type="button" data-time="140" aria-controls="review-video"><span>2:20</span>Explain the changing gap</button></li>
-      <li><button type="button" data-time="165" aria-controls="review-video"><span>2:45</span>Read the intersection</button></li>
-      <li><button type="button" data-time="190" aria-controls="review-video"><span>3:10</span>Compare before and after</button></li>
-      <li><button type="button" data-time="215" aria-controls="review-video"><span>3:35</span>Check the prediction</button></li>
-      <li><button type="button" data-time="240" aria-controls="review-video" disabled aria-describedby="chapter-lock"><span>4:00</span>Review the exit ticket</button></li>
-    </ol>
-    <p id="chapter-lock">Mark the exit ticket complete in Step 6 to unlock the final minute.</p>
-  </details>
-</figure>
+{% include algebra/student-video.html %}
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
@@ -286,6 +269,6 @@ permalink: /projects/systems-of-linear-equations/
 </section>
 
 <script src="{{ page.lesson_url | relative_url }}checklist.js?v=9" defer></script>
-<script src="{{ page.lesson_url | relative_url }}guide.js?v=9" defer></script>
+<script src="{{ '/assets/portfolio/algebra-video.js' | relative_url }}" data-ticket-key="{{ page.ticket_key | escape }}" defer></script>
 
 <script src="{{ page.lesson_url | relative_url }}report.js?v=6" defer></script>

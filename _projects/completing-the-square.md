@@ -10,6 +10,20 @@ category: "Instructional design"
 course: "High school algebra"
 medium: "Camtasia video"
 drive_id: "1qWFbtoTGDsKKg8cXYQ3KS60lRim9BqaH"
+ticket_key: "kjkportfolio.square.ticket.v1"
+lesson_chapters:
+  - [0, "Make a prediction"]
+  - [22, "Can a square be negative?"]
+  - [45, "Divide every term by 3"]
+  - [73, "Halve −2, then square it"]
+  - [103, "Add 1 to both sides"]
+  - [115, "Rewrite the left side as a square"]
+  - [135, "Look for a negative right side"]
+  - [164, "Solve the inequality"]
+  - [186, "Test the boundary"]
+  - [195, "Count intersections on the graph"]
+  - [220, "Check your prediction"]
+  - [240, "Review the exit ticket"]
 learning_objective: >-
   By the end of this lesson, I can complete the square to determine which of the four values of <i>t</i> makes <span class="sq-equation">3<i>x</i>² − 6<i>x</i> = <i>t</i></span> have no real solutions. I can use a graph to explain why.
 asset: "completing-the-square-cover.svg"
@@ -88,38 +102,7 @@ permalink: /projects/completing-the-square/
 </section>
 <div hidden class="sq-local" data-activity="predict"></div>
 
-<figure id="video" hidden class="lesson-video lesson-example" tabindex="-1" aria-label="Worked example">
-  <video id="review-video" controls playsinline preload="metadata" width="1600" height="900"
-         aria-label="Completing the Square, a worked example with on-screen text"
-         aria-describedby="square-timing film-caption"
-         poster="{{ '/assets/portfolio/completing-the-square-poster.jpg' | relative_url }}"
-         src="{{ '/assets/portfolio/completing-the-square.mp4' | relative_url }}">
-    <a href="{{ '/assets/portfolio/completing-the-square.mp4' | relative_url }}#t=0,240">Open the worked example</a>
-  </video>
-  <figcaption id="film-caption"><span>{{ page.medium }}</span></figcaption>
-  <p id="square-timing">The video pauses at 4:00 for guided practice. Watch the final minute after the exit ticket.</p>
-  <div id="square-stop" role="status" hidden>
-    <strong>Paused at 4:00.</strong> Check off Step 2 below, then <a href="#guide">work through the six steps</a>.
-  </div>
-  <details id="sq-chapters">
-    <summary><strong>Video chapters</strong><span>Replay a step</span><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="m4 7 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-    <ol aria-label="Jump to a point in the video">
-      <li><button type="button" data-time="0" aria-controls="review-video"><span>0:00</span>Make a prediction</button></li>
-      <li><button type="button" data-time="22" aria-controls="review-video"><span>0:22</span>Can a square be negative?</button></li>
-      <li><button type="button" data-time="45" aria-controls="review-video"><span>0:45</span>Divide every term by 3</button></li>
-      <li><button type="button" data-time="73" aria-controls="review-video"><span>1:13</span>Halve −2, then square it</button></li>
-      <li><button type="button" data-time="103" aria-controls="review-video"><span>1:43</span>Add 1 to both sides</button></li>
-      <li><button type="button" data-time="115" aria-controls="review-video"><span>1:55</span>Rewrite the left side as a square</button></li>
-      <li><button type="button" data-time="135" aria-controls="review-video"><span>2:15</span>Look for a negative right side</button></li>
-      <li><button type="button" data-time="164" aria-controls="review-video"><span>2:44</span>Solve the inequality</button></li>
-      <li><button type="button" data-time="186" aria-controls="review-video"><span>3:06</span>Test the boundary</button></li>
-      <li><button type="button" data-time="195" aria-controls="review-video"><span>3:15</span>Count intersections on the graph</button></li>
-      <li><button type="button" data-time="220" aria-controls="review-video"><span>3:40</span>Check your prediction</button></li>
-      <li><button type="button" data-time="240" aria-controls="review-video" disabled aria-describedby="chapter-lock"><span>4:00</span>Review the exit ticket</button></li>
-    </ol>
-    <p id="chapter-lock">Mark the exit ticket complete in Step 6 to unlock the final minute.</p>
-  </details>
-</figure>
+{% include algebra/student-video.html %}
 <div hidden class="sq-local" data-activity="watch"></div>
 
 <section hidden id="case-study" style="scroll-margin-top: 16rem" class="case-rationale" aria-labelledby="case-question" markdown="1">
@@ -286,6 +269,6 @@ I gradually remove the **scaffolding** as students practice. At four minutes, I 
 </section>
 
 <script src="{{ page.lesson_url | relative_url }}checklist.js?v=8" defer></script>
-<script src="{{ page.lesson_url | relative_url }}guide.js?v=8" defer></script>
+<script src="{{ '/assets/portfolio/algebra-video.js' | relative_url }}" data-ticket-key="{{ page.ticket_key | escape }}" defer></script>
 
 <script src="{{ page.lesson_url | relative_url }}report.js?v=6" defer></script>

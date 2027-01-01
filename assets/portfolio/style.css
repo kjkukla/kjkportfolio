@@ -172,8 +172,15 @@ figcaption cite { font-family: var(--serif); font-size: 1.13rem; }
 .lesson-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; aspect-ratio: auto 16 / 9; background: var(--green); }
 .lesson-video figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin-top: .7rem; font-size: .94rem; color: var(--muted); }
 .lesson-video a { color: var(--ink); font-weight: 600; }
-.lesson-video .video-links { display: flex; gap: .25rem 1.2rem; flex-wrap: wrap; align-items: baseline; max-width: 100%; }
+.lesson-video .video-links[hidden] { display: none; }
+#video-link-note { padding-block: .4rem; }
+.lesson-video .video-links { display: flex; gap: .25rem 1rem; flex-wrap: wrap; align-items: baseline; max-width: 100%; }
 .lesson-video .video-links a, .video-downloads summary { display: inline-block; padding-block: .4rem; }
+@media (max-width: 36rem) {
+  .lesson-video figcaption { row-gap: 0; }
+  .lesson-video .video-links { gap: .125rem .95rem; }
+  .lesson-video .video-links a, .video-downloads summary { padding-block: .6rem; }
+}
 .lesson-video figcaption > span:first-child { padding-block: .4rem; }
 .video-downloads summary { display: list-item; color: var(--ink); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .video-downloads ol { margin: .3rem 0 .6rem; padding-left: 1.5rem; }
