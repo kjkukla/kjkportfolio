@@ -1,0 +1,508 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="../assets/portfolio/k-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/portfolio/k-touch.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#112e2a">
+<title>KjK · Successive Percent Changes · Interactive lesson</title>
+<meta name="description" content="Work through two percent changes. Adjust the decrease and increase and compare the amounts in a bar graph.">
+<!-- Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
+<style>@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/portfolio/fonts/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../assets/portfolio/fonts/instrument-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../assets/portfolio/fonts/instrument-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --ink: #142c28;
+  --green: #112e2a;
+  --mint: #d6e9b5;
+  --paper: #fafaf6;
+  --soft: #e9ede3;
+  --muted: #485951;
+  --line: #cdd5c8;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1.2rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.58 var(--sans); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid #bd571c; outline-offset: 5px; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.02; }
+img { display: block; max-width: 100%; }
+.frame { width: min(78rem, calc(100% - clamp(2.5rem, 11vw, 10rem))); margin-inline: auto; }
+.skip { position: fixed; z-index: 10; inset: .5rem auto auto .5rem; transform: translateY(-180%); padding: .65rem 1rem; background: white; color: var(--ink); }
+.skip:focus { transform: none; }
+.mast, .hero, .footer { background: var(--green); color: var(--paper); }
+.mast-inner { min-height: 5.1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #506660; }
+.signature { display: inline-flex; align-items: center; gap: .72rem; font-weight: 500; font-size: 1.12rem; text-decoration: none; }
+.monogram { display: grid; place-content: center; width: 2.32rem; height: 2.32rem; border-radius: 50%; background: var(--mint); color: var(--green); font: italic 1.95rem/.9 var(--serif); padding-right: .13em; }
+.mast nav, .footer nav { display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 2.8rem); }
+.mast nav a, .footer nav a { font-size: .95rem; text-decoration: none; padding-block: .5rem; }
+.mast nav a:hover, .footer nav a:hover { text-decoration: underline; }
+.mast nav .contact-nav { padding: .43rem 1.1rem; border: 1px solid #8da198; border-radius: 2rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.85rem; border: 1px solid var(--green); background: var(--green); color: var(--paper); font: 600 .92rem/1.25 var(--sans); text-decoration: none; border-radius: .35rem; padding: .76rem 1.26rem; transition: background .15s ease, color .15s ease; }
+.button:hover { background: #274e43; }
+.button.light { color: var(--green); background: var(--mint); border-color: var(--mint); }
+.button.light:hover { background: #ecf5d9; }
+.kicker { font-size: .81rem; font-weight: 600; line-height: 1.45; letter-spacing: .075em; text-transform: uppercase; color: #475b50; }
+:root{--gold:#ffcf87;--blue:#395d50}
+[hidden]{display:none!important}
+.frame{max-width:71rem}
+button,input,summary{cursor:pointer;color:inherit;font:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;padding:0;background:none;border:0;font-weight:600;line-height:1.35}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c06b23;outline-offset:4px}
+h2[tabindex]:focus,main:focus{outline:0}
+button:disabled{opacity:.36;cursor:default}
+.mast-inner{min-height:4.45rem}
+.mast nav{gap:1.5rem}
+.intro,.watch,.player,.controls,.foot,.legend,.range label,.ornament,.review-item {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.intro{padding:2.15rem 0 2.5rem}
+.kicker{letter-spacing:.115em;font-size:.76rem}
+.kicker span{opacity:.6;padding:0 .45rem}
+.intro .kicker{color:var(--mint)}
+h1{font-size:clamp(3.5rem,5.45vw,5.05rem);letter-spacing:-.029em;margin-top:.5rem}
+h1 em{color:var(--mint)}
+.watch{min-width:14rem;display:grid;gap:.52rem}
+.watch .button{gap:.7rem;padding-inline:1.1rem}
+.watch .button span{font-size:.87rem}
+.player{gap:.82rem}
+.player small{font-size:.83rem;color:#e3ebdf;font-variant-numeric:tabular-nums}
+input[type=range]{min-width:0;display:block;margin:0;accent-color:var(--green);background:transparent;height:1.8rem}
+.player input{width:7rem;accent-color:var(--mint)}
+#sq-interactive-position{margin:1.5rem 0 .45rem}
+#mode{font-size:.92rem;color:var(--muted);margin:.28rem 0 1.4rem}
+#stage{display:grid;grid-template-columns:1fr 1fr;border-radius:.57rem;overflow:hidden;background:var(--soft);min-height:25.6rem}
+.reading,.board{min-width:0;padding:clamp(1.75rem,3.1vw,2.85rem)}
+.reading{display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+h2{font-size:clamp(2.5rem,3.65vw,3.5rem);line-height:1.04;letter-spacing:-.022em}
+.reading h2{margin:.68rem 0 1rem;text-wrap:balance}
+.reading p,.notes{font-size:1.055rem;line-height:1.54}
+.reading p i,.notes i,.math,.eq,.legend,.range output{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+.reading p i,.notes i{font-size:1.12em}
+.math{font-size:1.11em}
+.choices,.presets{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.3rem}
+.choices button,.presets button{flex:1 1 3.6rem;min-height:3.35rem;background:#fffef9;border:1px solid #abbbaa;border-radius:.34rem;gap:.5rem;padding:.62rem .48rem;font:500 1.16rem/1.3 var(--sans)}
+.choices small{font-size:.8rem;color:#496455;font-weight:650}
+.choices button:hover,.presets button:hover,.review-item:hover{background:#f2f7e9;border-color:#37654d}
+.choices .correct,.choices .chosen,.presets button[aria-pressed=true]{color:var(--paper);background:var(--green);border-color:var(--green)}
+.choices .chosen small,.choices .correct small{color:var(--mint)}
+.choices .retry{background:#ffeed7;border-color:#9c581f;color:#773908}
+.choices .retry small{color:inherit}
+.choices.long{display:grid;gap:.45rem}
+.choices.long button{justify-content:flex-start;font-size:1rem;padding:.6rem .9rem;min-height:2.85rem}
+.choices button span{white-space:nowrap}
+.choices.long button span{white-space:normal;text-align:left}
+.choices:has(button:nth-child(3):last-child) button{flex-basis:auto;font-size:1rem}
+.feedback:not(:empty),.reading .summary-note{margin-top:1rem;border-left:3px solid #638654;padding-left:.9rem;line-height:1.47;font-size:.98rem}
+.feedback.caution{border-color:#a65f28}
+.reading .recall,.reading .help{margin-top:.75rem;font-size:.93rem;color:var(--muted)}
+.board{display:flex;flex-direction:column;background:var(--green);color:var(--paper);justify-content:space-between;gap:1.55rem}
+.board .kicker{color:var(--mint)}
+.work{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.15rem;align-items:stretch}
+.eq{text-align:center;font-size:clamp(1.72rem,2.6vw,2.45rem);line-height:1.22}
+.board .row+.row{border-top:1px solid #456059;padding-top:1.05rem}
+.row small{display:block;color:#d6e2d7;text-align:center;font-size:.88rem;margin-bottom:.55rem}
+.frac{display:inline-flex;flex-direction:column;text-align:center;font-size:.81em;vertical-align:middle;align-items:stretch;line-height:1.03;transform:translateY(-.03em)}
+.frac span{padding:0 .13em .09em}
+.frac span:last-child{border-top:1.5px solid;padding-top:.085em}
+mark{background:none;color:var(--gold)}
+.hole{display:inline-block;border:1px dashed var(--gold);color:var(--gold);border-radius:.3rem;padding:0 .3em}
+.caption,.graph-label{color:#deeadf;font-size:.98rem;line-height:1.5;padding-top:1.05rem;border-top:1px solid #49645b}
+.ornament{justify-content:center;color:var(--gold);font-size:1.05rem;gap:.85rem}
+.ornament span{width:18%;background:#8d9e79;height:1px}
+.goal{font-size:1.1rem;text-align:center;max-width:17rem;margin-inline:auto;color:#ebf2e5}
+#stage:has(.ornament) .eq{font-size:clamp(2.55rem,4vw,3.8rem)}
+#stage:has(.ornament) .work{gap:1.45rem}
+.range{margin-top:1.1rem}
+.range label{font-weight:600}
+.range output{font-size:1.5rem}
+.range input{width:100%;height:2.4rem}
+.presets{margin-top:.3rem}
+.presets button{min-height:2.83rem}
+.graph{gap:.1rem;padding:clamp(1.45rem,2.5vw,2rem)}
+.legend{font-size:1.25rem;padding-inline:.4rem}
+.legend span:before{display:inline-block;width:1.35rem;content:"";border-top:3px solid var(--mint);vertical-align:middle;margin-right:.48rem}
+.legend span+span:before{border-color:var(--gold);border-style:dashed;border-width:3px 0 0}
+.graph svg{display:block;width:100%;height:auto;margin-bottom:.5rem;touch-action:pinch-zoom;cursor:ns-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#chart .graph-label strong{display:block}
+#level{touch-action:pan-y pinch-zoom}
+.graph-label strong{color:var(--gold)}
+.graph-label{min-height:3.45rem}
+.controls{padding:1.3rem 0 2.2rem}
+.controls .button{min-width:7.9rem;text-align:center}
+@media(max-width:25rem){
+ .controls{flex-wrap:wrap}
+ .controls .button{flex:1 1 100%}
+}
+.quiet{font-size:.95rem;min-height:2.75rem;text-decoration:underline;text-underline-offset:.26rem}
+.quiet:hover{color:#496855}
+#reset{margin-right:auto;font-weight:400;margin-left:1rem}
+#review{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;border-top:1px solid var(--line);padding:3rem 0 4.5rem}
+#review h2{margin:.8rem 0}
+summary{font-weight:600;padding:1.05rem 0;list-style:none;display:flex;gap:.8rem;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:1.5rem;font-weight:400;line-height:1}
+details[open] summary:after{content:'−'}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+.inner{padding-bottom:1.25rem}
+.inner p+p,.inner li+li{margin-top:.55rem}
+.inner ol{padding-left:1.3rem}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:.94rem;margin-top:1rem}
+td,th{padding:.45rem;border-bottom:1px solid var(--line)}
+th{background:var(--soft)}
+.review-links{margin-top:.85rem}
+.review-item{width:100%;border-top:1px solid #bdccba;text-align:left;padding:.76rem 0;font-size:.94rem}
+.review-item b{font-size:.88rem;color:#3c5937;flex-shrink:0}
+.foot{min-height:6rem;flex-wrap:wrap;font-size:.94rem;color:var(--mint)}
+@media(max-width:61rem){
+ .frame{width:calc(100% - 3.5rem)}
+ .reading,.board{padding:1.55rem}
+ .choices button{gap:.33rem}
+ .choices{gap:.38rem}
+ .intro{gap:.8rem}
+ .eq{font-size:1.68rem}
+ .watch{min-width:12.5rem}
+ .player input{width:6.25rem}
+}
+@media(max-width:48rem){
+ .frame{width:calc(100% - 2.4rem)}
+ .mast-inner{min-height:4rem}
+ .mast nav{gap:1rem}
+ .signature{font-size:1rem}
+ .intro{padding:1.45rem 0 1.65rem;display:block}
+ h1{font-size:clamp(2.52rem,9.9vw,3.75rem);margin:.55rem 0 1.2rem}
+ .watch{display:flex;gap:1rem;justify-content:flex-start}
+ .watch .button{min-height:2.7rem;font-size:.91rem;gap:.55rem;padding:.65rem .9rem}
+ .player{flex:1;max-width:16rem;align-items:stretch;gap:.15rem;flex-direction:column}
+ .player input{width:100%;height:1.15rem}
+ .player small{font-size:.75rem}
+ #mode{font-size:.86rem;margin:.1rem 0 1rem}
+ #stage,#review{grid-template-columns:minmax(0,1fr);min-height:0}
+ .board,.reading{padding:1.42rem}
+ .reading{justify-content:flex-start}
+ .reading p,.notes{font-size:1rem}
+ h2{font-size:2.4rem}
+ .reading h2{margin:.52rem 0 .85rem}
+ .choices{margin-top:1rem}
+ .choices button{min-height:2.95rem}
+ .board{gap:1.2rem}
+ .eq{font-size:clamp(1.7rem,6.7vw,2.1rem)}
+ .graph{padding:1.1rem}
+ .graph-label{min-height:0}
+ .controls{padding:1rem 0 1.7rem;gap:.72rem}
+ .controls .button{min-width:6.2rem;padding-inline:.75rem}
+ #reset{margin-left:0}
+ #review{gap:1rem;padding:2rem 0 3.35rem}
+ #review h2{margin-bottom:0}
+ .foot{justify-content:flex-start;padding-block:1.3rem}
+}
+@media(max-width:34rem){
+ .mast-inner{flex-wrap:wrap;gap:.35rem 1rem;padding-block:.75rem}
+ .mast nav{flex:1 0 auto;justify-content:flex-end;flex-wrap:wrap}
+ .mast nav a{font-size:.87rem}
+ .mast nav a:first-child{text-decoration:underline;text-underline-offset:.2em}
+ .mast .signature{gap:.48rem}
+ .monogram{width:1.9rem;height:1.9rem;font-size:1.55rem}
+ .mast nav .contact-nav{font-size:.87rem;padding:.4rem .78rem}
+ .frame{width:calc(100% - 2rem)}
+ .board,.reading{padding:1.15rem}
+ .board.graph{padding:1rem}
+ .board .row+.row{padding-top:.9rem}
+ .kicker{font-size:.71rem}
+ .legend{font-size:1.09rem}
+ .choices small{font-size:.73rem}
+ .choices button{flex-basis:3rem;font-size:1.06rem;padding:.62rem .35rem}
+ .controls .quiet,.controls .button{font-size:.875rem}
+ .foot{font-size:.85rem}
+ .reading .feedback{font-size:.95rem}
+ #stage:has(.ornament) .eq{font-size:2.25rem}
+ .board .eq{font-size:clamp(1.4rem,6.4vw,1.85rem)}
+}
+@media(max-width:28rem){
+ .mast nav{flex-basis:100%;justify-content:space-between}
+}
+@media(max-width:23rem){
+ .frame{width:calc(100% - 1.5rem)}
+ .mast .degree{display:none}
+ .board,.reading{padding:1rem}
+ .choices button{font-size:1rem}
+ .choices:has(button:nth-child(3):last-child) button{font-size:.91rem}
+ .controls{gap:.55rem}
+ .controls .button{min-width:0}
+}
+button.reveal{align-self:flex-start;font-size:.89rem;min-height:2.3rem;margin-top:.48rem;font-weight:500}
+.sr-only{position:absolute;width:1px;height:1px;padding:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:48rem){
+ #stage>.board{order:-1;gap:.8rem}
+ #stage>.board .work{gap:.72rem}
+ #stage>.board .row+.row{padding-top:.55rem}
+ #stage>.board .row small{margin-bottom:.27rem}
+ #stage>.board .caption{padding-top:.72rem;font-size:.92rem}
+ #stage:has(.ornament) .ornament,#stage:has(.ornament) .goal{display:none}
+ #stage:has(.ornament) .caption{font-size:.9rem}
+ #stage:has(.ornament) .work{gap:0}
+ .board.graph{align-items:stretch}
+ #chart svg{max-height:34vh}
+ .graph-label{padding-top:.65rem;font-size:.91rem}
+ .reading:has(.range) h2{font-size:2.07rem}
+ .reading .range{order:-1;margin:0 0 .9rem;padding-bottom:.9rem;border-bottom:1px solid #bdcbbb}
+ .reading:has(.range)>.kicker{display:none}
+ .reading:has(.range) h2{margin-top:0}
+ #lesson:has(.range) #mode{margin-bottom:.75rem}
+ body:has(.range) .intro{padding-block:1rem}
+ body:has(.range) .intro h1{margin-block:.35rem .8rem}
+ .reading .range input{height:2rem}
+}
+@media(max-width:23rem){
+ #stage>.board{padding:.95rem}
+ .watch{gap:.7rem}
+ .player{min-width:0}
+ .player small{white-space:nowrap}
+ .reading h2{font-size:2rem}
+ .reading p{font-size:.96rem}
+ #stage>.board .eq{font-size:1.33rem}
+ #stage:has(.ornament) .eq{font-size:2rem}
+}
+.study-links{display:grid;gap:.58rem;font-size:.96rem;font-weight:600;margin-top:.85rem}
+.study-links a{width:fit-content}
+.ticket-review{margin-top:1rem;font-weight:600}
+.reading .ticket-review{font-size:.95rem}
+#play:disabled{opacity:1;cursor:default;background:var(--soft);border-color:var(--soft)}
+#resource-link{text-align:center}
+@media(max-width:34rem){.controls:has(#resource-link:not([hidden])){flex-wrap:wrap}#resource-link{flex-basis:100%}}
+@media print{
+ .mast nav,.watch,#interactive,.footer,.skip,#print,.mast-inner,.study-links,summary:after{display:none!important}
+ .mast,body{color:#111;background:white}
+ .frame{width:100%}
+ .intro{padding:0 0 1rem}
+ .intro .kicker,h1 em,.kicker{color:#111}
+ h1{font-size:32pt;margin:0}
+ #review{display:block;padding:.5rem 0}
+ #review h2{font-size:20pt;margin:.25rem 0 .5rem}
+ #review .kicker{display:none}
+ .notes,table{font-size:10pt;line-height:1.35}
+ summary{padding:.5rem 0}
+ .inner{padding-bottom:.5rem}
+ .inner ol{margin:.4rem 0}
+ .inner li+li{margin-top:.22rem}
+ details{break-inside:avoid}
+}
+.graph svg{cursor:ew-resize;touch-action:pan-y pinch-zoom}
+.legend{flex-wrap:wrap;font-size:clamp(.95rem,2.2vw,1.15rem);column-gap:.6rem;row-gap:.35rem}
+.graph text{stroke:none}
+.board .points{font:1.45rem Georgia,serif;margin:0}
+.board .points :is(th,td){background:transparent;text-align:center;border-color:#456059}
+.board .points th{font-style:italic;color:var(--mint)}
+.range .presets button{min-width:0;flex:1 1 0}
+.range #trials{margin-top:.7rem;font-size:.93rem}
+@media(max-width:30rem){.legend{font-size:.92rem}.legend span::before{width:.8rem;margin-right:.22rem}.notes td,.notes th{padding:.35rem .18rem}}
+@media screen { .intro h1{font-size:clamp(2.5rem,5.8vw,5.2rem)} }
+.graph .legend{font-size:clamp(.92rem,1.7vw,1.12rem)}
+.graph .legend span{white-space:nowrap}
+.graph-label {font-variant-numeric:tabular-nums}
+#stage .choices button {white-space:nowrap}
+@media(max-width:31rem){#stage .choices:not(.long) button{flex-basis:41%}.graph .legend{font-size:.85rem;padding:0}}
+#stage .choices.long button {white-space:normal}
+.range .presets {margin-top:.45rem}
+.range .presets button {font-size:.95rem;min-height:2.7rem;padding:.45rem .25rem}
+.range label+input {cursor:pointer}
+.range output {min-width:2em;text-align:right}
+.graph .legend {font-family:var(--sans);font-size:1rem;gap:.45rem}
+.graph-label {font-variant-numeric:tabular-nums}
+.graph-label strong {margin-bottom:.25rem}
+.graph .legend span::before {width:1.15rem;margin-right:.35rem}
+.graph .legend span+span::before {border-width:3px 0 0}
+#stage .graph {min-width:0}
+@media(max-width:36rem){.graph .legend{font-size:.87rem}.range .presets button{font-size:.86rem}.graph-label{font-size:.91rem}}
+#stage .graph svg{cursor:default;touch-action:auto}
+.board .work svg{width:100%;height:auto;display:block}
+.board .eq{overflow-wrap:anywhere}
+#stage .range .presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#stage .range .presets button{font:1.04rem Georgia,serif}
+#stage .range .presets button small{font:600 .8rem var(--sans);margin-right:.32em}
+@media(max-width:25rem){#stage .range .presets{grid-template-columns:1fr}}
+#stage #chart .eq{font-size:clamp(1.3rem,2.5vw,2rem);text-align:center;margin-bottom:.4rem}
+.plot-review .system-choices b{color:#dcebb7}
+.notes .plot-review{margin:.9rem 0}
+
+</style>
+<link rel="stylesheet" href="checklist.css?v=9">
+</head>
+<body id="top">
+<a class="skip" href="#lesson">Skip to lesson</a>
+<header class="mast">
+  <div class="frame mast-inner">
+    <a class="signature" href="https://kjkukla.github.io/kjkportfolio/" aria-label="Kevin J. Kukla, PhD, portfolio"><span class="monogram" aria-hidden="true">K</span><span>Kevin J. Kukla<span class="degree">, PhD</span></span></a>
+    <nav aria-label="Portfolio"><a href="../projects/successive-percent-changes/#checklist">Lesson checklist</a><a class="contact-nav" id="sq-notes" href="#review">Study notes</a></nav>
+  </div>
+  <div class="frame intro">
+    <div><div class="kicker">Interactive lesson <span>/</span> Algebra</div><h1>Successive <em>Percent Changes</em></h1></div>
+    <div class="watch" hidden id="watch">
+      <button id="play" class="button light" type="button"><span aria-hidden="true">▶</span> Play lesson</button>
+      <div class="player"><small id="time">0:00 / 5:00</small><input id="progress" type="range" min="0" max="300" step="1" value="0" aria-label="Lesson playback position"></div>
+    </div>
+  </div>
+</header>
+
+<main class="frame" id="lesson" tabindex="-1">
+<noscript><h2>Successive Percent Changes</h2><p>The number <i>a</i> is 50% greater than the number <i>b</i>. The number <i>b</i> is 60% less than 85. <strong>What is the value of <i>a</i>?</strong> Turn on JavaScript to use the interactive lesson.</p></noscript>
+  <section id="interactive" hidden aria-label="Interactive lesson">
+    <p class="kicker" id="sq-interactive-position"></p>
+    <div id="mode">Choose an answer and read the feedback. Work at your own pace, or press Play for a guided example.</div>
+    <div id="stage"></div>
+    <div class="controls">
+      <button type="button" class="quiet" id="prev">← Back</button>
+      <button type="button" class="quiet" id="reset" title="Clear answers and go to the beginning">Start over</button>
+      <button type="button" class="button" id="next">Next →</button>
+      <a class="button" id="resource-link" href="../projects/successive-percent-changes/#review-video" hidden>Watch the final minute →</a>
+    </div>
+  </section>
+  <div class="sq-local" data-activity="predict" id="activity-checklist"></div>
+  <section id="review" hidden aria-labelledby="notes-title">
+    <div><div class="kicker">Study notes</div><h2 id="notes-title">Check your reasoning</h2><button class="quiet" id="print" hidden>Print study notes ↗</button>
+      <nav class="study-links" aria-label="Lesson resources">
+        <a href="../projects/successive-percent-changes/#checklist">Lesson checklist</a>
+        <a href="../projects/successive-percent-changes/#guide">Six-step guide</a>
+        <a href="../projects/successive-percent-changes/#resources">Download lesson notes and exit ticket</a>
+      </nav></div>
+    <div class="notes">
+      <details id="worked"><summary>How do the steps fit together?</summary>
+      <div class="inner">
+<p>The number <i>a</i> is 50% greater than the number <i>b</i>. The number <i>b</i> is 60% less than 85. <strong>What is the value of <i>a</i>?</strong></p><ol><li><strong>Start with the known amount.</strong> Read the second sentence first. You need the value of <i>b</i> before you can find <i>a</i>. 85 → <i>b</i> → <i>a</i></li><li><strong>Find the share left.</strong> Imagine the whole bar cut into ten equal pieces. Remove six pieces. Four remain. 100% − 60% = 40%</li><li><strong>Calculate <i>b</i>.</strong> Keep 40% of 85. Check that the 34 you keep and the 51 you remove add to 85. <i>b</i> = 0.40 × 85 = 34</li><li><strong>Identify the new whole.</strong> The first sentence compares <i>a</i> with <i>b</i>. The increase is half of 34. 0.50 × 34 = 17</li><li><strong>Add the increase.</strong> Keep the full 34 and add 17. You now have 150% of the new whole. <i>a</i> = 34 + 17 = 51</li><li><strong>Check both changes.</strong> Combine the multipliers. You finish with 60% of the original amount, so the overall decrease is 40%. 0.40 × 1.50 = 0.60</li></ol>
+<p>Choice C, <strong>51</strong>, is the result of multiplying 85 by 0.40 and then by 1.50.</p></div></details>
+<details><summary>Why do I see 51 twice?</summary><div class="inner"><p>The first 51 is what you took away. You had 34 left. Adding half of 34 brings you back to 51. Change the second percentage and the two numbers can be different.</p></div></details>
+<details><summary>What changes when I move a slider?</summary><div class="inner"><p>Moving the decrease slider changes both the amount left and the final amount. Moving the increase slider changes only the final bar. Both changes start from the amount shown just above them.</p></div></details>
+<details><summary>How do I check the overall change?</summary><div class="inner"><p>Subtract the original amount from the final amount. Divide the difference by the original amount and express it as a percent.</p>
+<table><thead><tr><th>Start</th><th>Final</th><th>Change</th><th>Overall</th></tr></thead><tbody>
+<tr><td>85</td><td>51</td><td>−34</td><td>−40%</td></tr>
+<tr><td>85</td><td>68</td><td>−17</td><td>−20%</td></tr>
+<tr><td>85</td><td>85</td><td>0</td><td>0%</td></tr>
+</tbody></table></div></details>
+<details id="ticket-worked" hidden><summary>Exit ticket and worked answer</summary><div class="inner"><p>A store discounts an $80 jacket by 25%. It then raises the sale price by 20%. Find the sale price, the final price and the overall percent change from the original price.</p>    <p>After a 25% discount, you pay 75% of $80. The sale price is <strong>0.75 × $80 = $60</strong>.</p>
+    <p>The increase is 20% of $60, or $12. The final price is <strong>$60 + $12 = $72</strong>.</p>
+    <p>The price fell by $8 from $80. Since $8 ÷ $80 = 0.10, the overall change is a <strong>10% decrease</strong>.</p></div></details>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="frame foot"><a href="https://kjkukla.github.io/kjkportfolio/#work">Kevin J. Kukla, PhD · Portfolio</a><a href="../projects/successive-percent-changes/#case-study">Case study</a><a href="#top">Back to top ↑</a></div></footer>
+<script src="checklist.js?v=9"></script>
+<script src="activities.js?v=9"></script>
+</body>
+</html>
