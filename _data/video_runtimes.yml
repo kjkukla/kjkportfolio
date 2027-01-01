@@ -5,6 +5,7 @@ exponential-growth-and-decay: { seconds: 300, medium: "Interactive lesson" }
 systems-of-linear-equations: { seconds: 300, medium: "Interactive lesson" }
 interpreting-exponential-functions: { seconds: 300, medium: "Interactive lesson" }
 one-point-of-intersection: { seconds: 300, medium: "Interactive lesson" }
+converting-square-units: { seconds: 300, medium: "Interactive lesson" }
 welcome-to-ap-physics-1: { seconds: 297 }
 motion-sensor-lab: { seconds: 174 }
 atwood-machine: { seconds: 243 }
