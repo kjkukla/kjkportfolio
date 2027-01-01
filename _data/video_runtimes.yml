@@ -10,6 +10,7 @@ comparing-circle-areas: { seconds: 300 }
 choosing-a-linear-model: { seconds: 300 }
 successive-percent-changes: { seconds: 300 }
 points-on-a-line: { seconds: 300 }
+points-on-a-circle: { seconds: 300 }
 welcome-to-ap-physics-1: { seconds: 297 }
 motion-sensor-lab: { seconds: 174 }
 atwood-machine: { seconds: 243 }
