@@ -8,7 +8,7 @@ title: "Zeros of a Polynomial"
 description: "A curve touches the axis and turns back. Does that point count as a zero? Students use the factors of a polynomial to predict where the graph will cross or turn, then check their reasoning with a slider."
 category: "Instructional design"
 course: "High school algebra"
-medium: "Instructional video"
+medium: "Camtasia video"
 drive_id: "113dbTi2NPPCx0Pde8M7KoZmYosVLefcZ"
 ticket_key: "kjkportfolio.polynomialzeros.ticket.v1"
 lesson_chapters:
