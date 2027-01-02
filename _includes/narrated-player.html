@@ -1,0 +1,6 @@
+<video class="voice-player" controls playsinline preload="none" width="736" height="414"
+       aria-label="{{ voice.title | escape }} narrated by Kevin J. Kukla"
+       poster="{{ voice_path | append: '.jpg' | relative_url }}" src="{{ movie | relative_url }}">
+  <track kind="captions" label="English" srclang="en" src="{{ voice_path | append: '.vtt' | relative_url }}">
+  <a href="{{ movie | relative_url }}">Open the MP4 video</a>
+</video>

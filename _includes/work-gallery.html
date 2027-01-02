@@ -10,6 +10,7 @@
         <li><a href="#{{ group.id }}"><span>{{ group.title }}{% if group.course %} · <span class="toc-course">{{ group.course }}</span>{% endif %}</span><span class="toc-count">{{ total }} <span class="work-sr">project{% unless total == 1 %}s{% endunless %}</span></span><span aria-hidden="true">↓</span></a></li>
       {% endfor %}
     </ol>
+    <div class="actions"><a class="text-link" href="{{ '/projects/guide/' | relative_url }}">Portfolio guide</a><a class="text-link" href="#narrated-clips">Watch all six narrated clips (5:24)</a></div>
   </nav>
   {% include production-total.html %}
 </div>

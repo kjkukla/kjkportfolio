@@ -23,6 +23,11 @@ layout: portfolio
         {% else %}
         {% include sample-link.html item=page %}
         {% endif %}
+        {% assign clip_key = page.permalink | remove: "/projects/" | remove: "/" %}
+        {% assign voice = site.data.narrated_clips[clip_key] %}
+        {% if voice %}
+        <div class="voice-jump"><a class="text-link" href="#narrated">Watch the narrated clip ({{ voice.time }})</a> <span>{{ voice.title | escape }}</span></div>
+        {% endif %}
       </div>
       <div class="case-art"><img src="{{ '/assets/portfolio/' | append: page.asset | relative_url }}" alt="{{ page.alt | escape }}"></div>
     </div>

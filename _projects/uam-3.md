@@ -25,6 +25,9 @@ permalink: /projects/uam-3/
 <img width="384" height="216" src="{{ '/assets/portfolio/velocity-time.svg' | relative_url }}" alt="A line rises from initial velocity v zero to final velocity v. Rectangle A extends up to v zero. The remaining triangle B has height v minus v zero. Both span time t.">
 <figcaption>Imagine the cart kept its initial velocity. <strong>Which area would disappear?</strong></figcaption>
 </figure>
+
+{% include narrated-clip.html %}
+
 <section class="uam-body" aria-labelledby="uam-read">
 <h2 id="uam-read">Read the graph</h2>
 <p>Take right as positive. The cart moves to the right with constant acceleration. The signed area under the line gives its displacement.</p>

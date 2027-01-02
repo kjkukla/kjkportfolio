@@ -28,6 +28,9 @@ permalink: /projects/conical-pendulum/
 
 {% include lesson-video.html %}
 
+
+{% include narrated-clip.html %}
+
 <section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 

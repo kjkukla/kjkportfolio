@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.310 --> 00:00:03.080
+Now, this is a horizontal launch,
+
+00:00:03.080 --> 00:00:08.080
+which means the initial vertical velocity is zero.
+
+00:00:08.080 --> 00:00:13.620
+That’s what they’re trying to assess, at least in part.
+
+00:00:13.620 --> 00:00:16.140
+So it begins at zero.
+
+00:00:16.140 --> 00:00:21.070
+And this will be negative velocity
+
+00:00:21.070 --> 00:00:25.480
+because it is immediately going to start moving
+
+00:00:25.480 --> 00:00:28.900
+in the downward direction.
+
+00:00:28.900 --> 00:00:32.770
+So I’ll just do something like that.
+
+00:00:32.770 --> 00:00:37.510
+And we had, just like before, this would be T.
+
+00:00:37.510 --> 00:00:40.550
+Down here is when the event ends.
+
+00:00:40.550 --> 00:00:45.600
+T is the time at which it is going to hit
+
+00:00:45.600 --> 00:00:47.620
+the target there.
+
+00:00:47.620 --> 00:00:51.340
+Okay. So, constant slope.
+
+00:00:51.340 --> 00:00:57.150
+We know this tells us we wouldn’t need to write this.
+
+00:00:57.150 --> 00:01:00.780
+Right, constant
+
+00:01:00.780 --> 00:01:03.100
+negative slope.
+
+00:01:07.720 --> 00:01:12.930
+So therefore, constant
+
+00:01:12.930 --> 00:01:16.800
+negative acceleration.
+

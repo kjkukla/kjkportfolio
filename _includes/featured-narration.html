@@ -1,0 +1,20 @@
+{% assign voice = site.data.narrated_clips[key] %}
+{% assign voice_path = '/assets/portfolio/narrated/' | append: voice.file %}
+{% assign movie = voice_path | append: '.mp4' %}
+
+<article id="project-{{ key }}" tabindex="-1" class="work-card featured voice-feature">
+  <div class="card-art lesson-video">
+    {% include narrated-player.html %}
+  </div>
+  <div class="card-info">
+    <p class="kicker"><span class="featured-label">Featured clip</span><span class="sep">/</span><span class="video-medium">Camtasia video</span></p>
+    <p class="video-runtime kicker"><span class="runtime">Runtime <time datetime="PT{{ voice.seconds }}S">{{ voice.time }}</time></span> · Narrated by Kevin J. Kukla</p>
+    <h3><a href="{{ project.url | relative_url }}#narrated">{{ voice.title | escape }}</a></h3>
+    <p>Can you see a two-degree difference on graph paper? I use a ruler to check whether the sum of two vectors points at 32°, just above the first vector at 30°.</p>
+    <div class="actions lesson-actions">
+      <a class="button" data-play-voice href="{{ movie | relative_url }}">Play clip ({{ voice.time }})</a>
+      <a class="text-link" href="{{ project.url | relative_url }}#narrated">Case study and transcript</a>
+    </div>
+    <a class="sample-secondary" href="{{ '/projects/#narrated-clips' | relative_url }}">Watch all six narrated clips (5:24)</a>
+  </div>
+</article>

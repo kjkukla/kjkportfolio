@@ -1,0 +1,338 @@
+conical-pendulum:
+  title: Vector Addition
+  file: vector-addition
+  seconds: 52
+  time: "0:52"
+  intro: The calculation gives 32°. One of the original vectors points at 30°. Can you see the difference when I line
+    up the ruler? Now imagine adding the two components of tension in the pendulum diagram.
+  question: Which way does the tension point?
+  answer: The vertical and inward components add back to a single force along the string, directed toward the support.
+    A scale drawing can help you check the direction, just as the ruler does here.
+  cues:
+  - - 0.35
+    - "0:00"
+    - There it is. Look at that.
+  - - 2.02
+    - "0:02"
+    - Oh, just about.
+  - - 5.09
+    - "0:05"
+    - So that one ends up with a resultant vector
+  - - 10.97
+    - "0:10"
+    - right there.
+  - - 12.34
+    - "0:12"
+    - You can see just a little bit more than this 30-degree angle.
+  - - 16.25
+    - "0:16"
+    - And you can see we drew it well enough
+  - - 19.35
+    - "0:19"
+    - to capture that distinction,
+  - - 22.13
+    - "0:22"
+    - that this is approximately 32 degrees
+  - - 27.0
+    - "0:27"
+    - right there.
+  - - 28.73
+    - "0:28"
+    - And that looks like
+  - - 32.64
+    - "0:32"
+    - it is good.
+  - - 35.0
+    - "0:35"
+    - So let’s highlight that.
+  - - 38.38
+    - "0:38"
+    - And we got a resultant vector
+  - - 41.42
+    - "0:41"
+    - of a magnitude of 390 [Corrected magnitude ≈ 449.]
+  - - 44.23
+    - "0:44"
+    - at an angle or direction of 32 degrees
+  - - 47.61
+    - "0:47"
+    - above the horizontal.
+  note: At 0:41 I say 390. The components give √(379.5² + 240.2²) ≈ 449. The direction is 32° above the horizontal.
+energy-walkthrough-part-2:
+  title: Robot Launcher
+  file: robot-launcher
+  seconds: 77
+  time: '1:17'
+  intro: A robot launches a ball horizontally. Compare its vertical motion with the ball in the energy graph above. How
+    can the launched ball be moving when the pink line starts at zero?
+  question: Why does only one graph start at zero?
+  answer: At launch the ball has horizontal velocity. Its vertical velocity starts at zero and becomes negative when
+    up is positive. For the dropped ball, doubling the fall time doubles the speed and quadruples the kinetic energy,
+    assuming negligible air resistance.
+  cues:
+  - - 0.31
+    - "0:00"
+    - Now, this is a horizontal launch,
+  - - 3.08
+    - "0:03"
+    - which means the initial vertical velocity is zero.
+  - - 8.08
+    - "0:08"
+    - That’s what they’re trying to assess, at least in part.
+  - - 13.62
+    - "0:13"
+    - So it begins at zero.
+  - - 16.14
+    - "0:16"
+    - And this will be negative velocity
+  - - 21.07
+    - "0:21"
+    - because it is immediately going to start moving
+  - - 25.48
+    - "0:25"
+    - in the downward direction.
+  - - 28.9
+    - "0:28"
+    - So I’ll just do something like that.
+  - - 32.77
+    - "0:32"
+    - And we had, just like before, this would be T.
+  - - 37.51
+    - "0:37"
+    - Down here is when the event ends.
+  - - 40.55
+    - "0:40"
+    - T is the time at which it is going to hit
+  - - 45.6
+    - "0:45"
+    - the target there.
+  - - 47.62
+    - "0:47"
+    - Okay. So, constant slope.
+  - - 51.34
+    - "0:51"
+    - We know this tells us we wouldn’t need to write this.
+  - - 57.15
+    - "0:57"
+    - Right, constant
+  - - 60.78
+    - '1:00'
+    - negative slope.
+  - - 67.72
+    - '1:07'
+    - So therefore, constant
+  - - 72.93
+    - '1:12'
+    - negative acceleration.
+uam-3:
+  title: Deriving the Kinematic Equations
+  file: kinematic-equations
+  seconds: 68
+  time: '1:08'
+  intro: The first step in deriving UAM 3 is to find displacement. I split the area under the velocity–time graph into
+    a rectangle and a triangle. Which area accounts for the change in velocity?
+  question: Which area needs the factor of one-half?
+  answer: The rectangle contributes v₀t. The triangle contributes ½t times the change in velocity, or ½at² for constant
+    acceleration. Only the triangle disappears when the velocity stays constant.
+  cues:
+  - - 0.42
+    - "0:00"
+    - Let’s call this, or let’s annotate that,
+  - - 4.25
+    - "0:04"
+    - as the displacement of the triangle is what?
+  - - 9.07
+    - "0:09"
+    - The displacement of the triangle is one-half
+  - - 13.0
+    - "0:13"
+    - acceleration multiplied by time squared.
+  - - 17.72
+    - "0:17"
+    - So down here,
+  - - 20.19
+    - "0:20"
+    - well, we know that the area
+  - - 24.08
+    - "0:24"
+    - of a velocity–time graph is base times height,
+  - - 27.15
+    - "0:27"
+    - or one-half base times height.
+  - - 29.87
+    - "0:29"
+    - This is just base times height.
+  - - 32.92
+    - "0:32"
+    - So we don’t have the one-half,
+  - - 35.62
+    - "0:35"
+    - which makes this simple.
+  - - 37.74
+    - "0:37"
+    - So we can write this as delta x,
+  - - 42.21
+    - "0:42"
+    - rectangle, equals what?
+  - - 46.66
+    - "0:46"
+    - The initial velocity
+  - - 49.41
+    - "0:49"
+    - multiplied by the change in time.
+  - - 53.73
+    - "0:53"
+    - And now, if we add up
+  - - 58.44
+    - "0:58"
+    - those two together,
+  - - 61.15
+    - '1:01'
+    - we will get the total displacement
+  - - 64.72
+    - '1:04'
+    - of the object there.
+motion-dots:
+  title: Kinematic Graphs in Excel
+  file: kinematic-graphs-in-excel
+  seconds: 39
+  time: "0:39"
+  intro: Think of three consecutive dots as three rows in a spreadsheet. To estimate velocity at the middle time, which
+    two positions would you use? Watch how I check the result against the other velocities.
+  question: Why skip the middle position?
+  answer: The first and third positions span two equal time steps centered on the middle one. Divide the change in position
+    by twice the time step. The fitted line in Excel estimates velocity over the full run.
+  cues:
+  - - 0.16
+    - "0:00"
+    - And to enter math mode, we hit the equality sign.
+  - - 4.34
+    - "0:04"
+    - Shift nine.
+  - - 6.31
+    - "0:06"
+    - Now we can type in, right,
+  - - 9.26
+    - "0:09"
+    - the y₃ minus the y₁
+  - - 12.13
+    - "0:12"
+    - divided by the x₃ minus the x₁.
+  - - 16.0
+    - "0:16"
+    - But what you can do is you can also
+  - - 20.18
+    - "0:20"
+    - just click on it.
+  - - 21.36
+    - "0:21"
+    - And once you highlight the cell,
+  - - 23.63
+    - "0:23"
+    - it will copy or print the cell location there.
+  - - 29.03
+    - "0:29"
+    - All right, so now this says the average velocity
+  - - 32.14
+    - "0:32"
+    - is 0.2322 meters per second.
+  - - 35.14
+    - "0:35"
+    - That looks good, right?
+  - - 36.62
+    - "0:36"
+    - Because look at them all right there.
+motion-sensor-lab:
+  title: Graphing with Excel
+  file: graphing-with-excel
+  seconds: 36
+  time: "0:36"
+  intro: Here I use a different set of position measurements in Excel. Compare the slope with the one in the motion sensor
+    lab. What do the sign and units tell you?
+  question: Why are the two slopes different?
+  answer: The Excel example gives 2.3 m/s. The selected sensor interval gives approximately 0.295 m/s. The objects move
+    at different speeds. Both graphs give velocity in meters per second.
+  cues:
+  - - 0.42
+    - "0:00"
+    - Remember, in physics, slope is not some abstraction
+  - - 4.47
+    - "0:04"
+    - like in math.
+  - - 6.04
+    - "0:06"
+    - This is a real physical quantity,
+  - - 8.4
+    - "0:08"
+    - and that quantity is velocity.
+  - - 11.66
+    - "0:11"
+    - What’s the y-intercept?
+  - - 14.72
+    - "0:14"
+    - Remember that? That means approximately
+  - - 18.02
+    - "0:18"
+    - zero, zero meters.
+  - - 20.92
+    - "0:20"
+    - So what this graph tells us
+  - - 23.49
+    - "0:23"
+    - is that there’s a linear relationship between position and time
+  - - 27.43
+    - "0:27"
+    - such that the object moves to the right
+  - - 30.39
+    - "0:30"
+    - with a constant velocity of 2.3 meters per second.
+dynamics-exam-review:
+  title: Vector Addition · Tip to Tail
+  file: tip-to-tail
+  seconds: 40
+  time: "0:40"
+  intro: Before adding the forces on the block in the angled-pull problem, try this with two arrows. I slide the orange
+    arrow until its tail touches the tip of the pink one. Which properties of the arrow stay the same?
+  question: What stays fixed?
+  answer: Sliding the vector into place preserves its magnitude, direction and components in the same axes. In the block
+    problem, an upward pull and the normal force together balance the weight. The horizontal forces can still be unbalanced.
+  cues:
+  - - 0.35
+    - "0:00"
+    - So this takes us up to this tip here
+  - - 3.15
+    - "0:03"
+    - at the end of our pink vector.
+  - - 6.28
+    - "0:06"
+    - Now, since we want to add these, they’re going to go tip to tail.
+  - - 10.09
+    - "0:10"
+    - And we have to figure out the components
+  - - 12.16
+    - "0:12"
+    - for our vector B, the orange one now.
+  - - 15.74
+    - "0:15"
+    - We still use the same x, y orientation.
+  - - 19.24
+    - "0:19"
+    - We just now have to calculate those horizontal
+  - - 22.52
+    - "0:22"
+    - and vertical components.
+  - - 25.17
+    - "0:25"
+    - We saw that we moved to the left.
+  - - 27.33
+    - "0:27"
+    - That’s negative 16.
+  - - 29.0
+    - "0:29"
+    - That was because of the 240-degree angle.
+  - - 33.02
+    - "0:33"
+    - And then we’re told to move vertically down.
+  - - 36.39
+    - "0:36"
+    - And that would be where the vector is.

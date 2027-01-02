@@ -1,0 +1,61 @@
+---
+layout: portfolio
+title: Portfolio Guide
+description: "Start with six narrated physics clips, then find the case study for any of Kevin J. Kukla’s projects."
+permalink: /projects/guide/
+---
+{% assign projects = site.projects | sort: 'order' %}
+{% assign physics = projects | where: "course", "AP Physics 1" %}
+{% assign clips = site.data.narrated_clips %}
+{% assign selected = site.data.selected_work | map: 'slug' %}
+<section class="frame work portfolio-guide">
+  <p class="kicker">Kevin J. Kukla · Portfolio guide</p>
+  <h1>Start with the latest videos</h1>
+  <p class="guide-lead">I’ve added six short clips from my physics lessons. Watch them together or choose a title to see the clip and its transcript in the original case study.</p>
+  <div class="actions lesson-actions">
+    <a class="button" href="{{ '/projects/#narrated-clips' | relative_url }}">Watch all six (5:24)</a>
+    <a class="text-link" href="{{ '/assets/portfolio/narrated/highlights.mp4' | relative_url }}">Open MP4</a>
+    <a class="text-link" href="#directory">Browse all {{ projects.size }} projects</a>
+  </div>
+  <ol class="guide-list guide-new">
+    {% for pair in clips %}
+      {% assign path = '/projects/' | append: pair[0] | append: '/' %}
+      {% assign project = projects | where: 'permalink', path | first %}
+      <li><a href="{{ path | relative_url }}#narrated"><span>{{ pair[1].title | escape }}</span><small>{{ project.card_title | escape }}</small><time datetime="PT{{ pair[1].seconds }}S">{{ pair[1].time }}</time></a></li>
+    {% endfor %}
+  </ol>
+  <section class="guide-key" id="directory" tabindex="-1">
+    <h2>{{ projects.size }} projects, {{ site.data.video_runtimes.size | plus: clips.size }} videos</h2>
+    <p>Each entry in <a href="{{ '/projects/' | relative_url }}">All Projects</a> is one case study. Some include more than one video. The {{ selected.size }} entries marked <a href="{{ '/#work' | relative_url }}">Selected Work</a> also appear on the homepage.</p>
+    <p>The video count includes {{ physics.size }} AP Physics 1 videos and animations, {{ site.data.video_runtimes.size | minus: physics.size }} algebra videos and {{ clips.size }} narrated clips. The highlights video collects the six clips, so each counts only once.</p>
+    <p><b>Camtasia video</b> identifies the production tool. <b>Narrated</b> means you can hear me teach. Select a runtime to play a narrated clip.</p>
+    <nav aria-label="Portfolio sections">
+      {% for group in site.data.project_groups %}
+      <a href="#guide-{{ group.id }}">{{ group.title }} ({% if group.course %}{{ physics.size }}{% else %}{{ group.slugs.size }}{% endif %})</a>
+      {% endfor %}
+    </nav>
+  </section>
+  {% for group in site.data.project_groups %}
+    <section class="guide-section" id="guide-{{ group.id }}">
+      <h2><a href="{{ '/projects/' | relative_url }}#{{ group.id }}">{{ group.title }}</a></h2>
+      <ol class="guide-list">
+        {% for project in projects %}
+          {% assign key = project.permalink | remove: "/projects/" | remove: "/" %}
+          {% if group.course %}
+            {% unless project.course == group.course %}{% continue %}{% endunless %}
+          {% else %}
+            {% unless group.slugs contains key %}{% continue %}{% endunless %}
+          {% endif %}
+          {% assign runtime = site.data.video_runtimes[key] %}
+          {% assign narration = clips[key] %}
+          <li>
+            <a href="{{ project.url | relative_url }}">{{ project.card_title | escape }}</a>
+            <small>{% if selected contains key %}<b>Selected Work</b> · {% endif %}{{ project.medium | escape }}{% if runtime %}{% assign tail = runtime.seconds | modulo: 60 %} · {{ runtime.seconds | divided_by: 60 | floor }}:{% if tail < 10 %}0{% endif %}{{ tail }}{% endif %}</small>
+            {% if narration %}<a class="guide-jump" href="{{ project.url | relative_url }}#narrated" aria-label="Narrated clip, {{ narration.title | escape }}, {{ narration.time }}">Narrated {{ narration.time }}</a>{% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+      <a class="text-link" href="#directory">Back to the guide</a>
+    </section>
+  {% endfor %}
+</section>

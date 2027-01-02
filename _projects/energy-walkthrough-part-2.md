@@ -47,6 +47,9 @@ permalink: /projects/energy-walkthrough-part-2/
   </details>
 </section>
 
+
+{% include narrated-clip.html %}
+
 <p><a class="text-link" href="../energy-walkthrough-part-1/">Back to Part 1 — The full walkthrough and worked examples</a></p>
 
 <section class="case-rationale" aria-labelledby="design-rationale" markdown="1">

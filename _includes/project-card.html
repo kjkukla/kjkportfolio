@@ -28,5 +28,9 @@
       {% else %}
         <div class="actions">{% if project.featured %}{% include sample-link.html item=project %}{% endif %}<a class="text-link" href="{{ project.url | relative_url }}" aria-label="Read the case study for {{ project.card_title | escape }}">Read case study</a>{% unless project.featured %}{% assign sample = selection.sample_url | default: project.sample_url %}{% assign sample_text = selection.sample_label | default: project.sample_label %}{% assign prefix = sample | slice: 0, 1 %}{% if prefix == '/' %}{% assign sample = sample | relative_url %}{% endif %}<a class="sample-secondary" href="{{ sample }}" aria-label="{{ sample_text | escape }}{% if project.course == 'AP Physics 1' %} · {{ project.card_title | escape }}{% endif %}">{{ sample_text }}</a>{% endunless %}</div>
       {% endif %}
+      {% assign voice = site.data.narrated_clips[key] %}
+      {% if voice and page.url == '/projects/' %}
+      <div class="voice-jump"><a href="{{ project.url | relative_url }}#narrated" class="text-link">{{ voice.title | escape }} ({{ voice.time }})</a><span>Camtasia video · Narrated by Kevin J. Kukla</span></div>
+      {% endif %}
     </div>
   </article>

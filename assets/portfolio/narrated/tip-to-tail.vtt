@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.150
+So this takes us up to this tip here
+
+00:00:03.150 --> 00:00:06.280
+at the end of our pink vector.
+
+00:00:06.280 --> 00:00:10.090
+Now, since we want to add these, they’re going to go tip to tail.
+
+00:00:10.090 --> 00:00:12.160
+And we have to figure out the components
+
+00:00:12.160 --> 00:00:15.740
+for our vector B, the orange one now.
+
+00:00:15.740 --> 00:00:19.240
+We still use the same x, y orientation.
+
+00:00:19.240 --> 00:00:22.520
+We just now have to calculate those horizontal
+
+00:00:22.520 --> 00:00:25.170
+and vertical components.
+
+00:00:25.170 --> 00:00:27.330
+We saw that we moved to the left.
+
+00:00:27.330 --> 00:00:29.000
+That’s negative 16.
+
+00:00:29.000 --> 00:00:33.020
+That was because of the 240-degree angle.
+
+00:00:33.020 --> 00:00:36.390
+And then we’re told to move vertically down.
+
+00:00:36.390 --> 00:00:39.670
+And that would be where the vector is.
+

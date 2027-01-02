@@ -23,7 +23,11 @@
       {% assign project = site.projects | where: 'permalink', selected_path | first %}
       {% if project %}
         {% assign video = site.data.video_runtimes[key] %}
-        {% include project-card.html %}
+        {% if selection.narrated %}
+          {% include featured-narration.html %}
+        {% else %}
+          {% include project-card.html %}
+        {% endif %}
       {% endif %}
     {% endfor %}
   </div>

@@ -45,6 +45,9 @@ permalink: "/projects/motion-dots/"
 <p><a class="text-link" href="{{ '/assets/docs/motion-dots.pdf' | relative_url }}">Open the one-page worked example (PDF)</a></p>
 </section>
 
+
+{% include narrated-clip.html %}
+
 <p><a class="text-link" href="../atwood-cart-acceleration/">Use distance and time to measure a cart’s acceleration</a></p>
 
 <section class="case-rationale" aria-labelledby="design-rationale">

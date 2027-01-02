@@ -1,4 +1,6 @@
 # Homepage order and optional introductions. The full catalog uses project_groups.yml.
+- slug: conical-pendulum
+  narrated: true
 - slug: completing-the-square
 - slug: course-certificates-api
 - slug: dri-orientation

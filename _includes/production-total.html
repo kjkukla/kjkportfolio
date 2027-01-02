@@ -15,6 +15,10 @@
     {% endfor %}
   {% endif %}
 {% endfor %}
+{% comment %}Count each narration once. The highlights reel repeats the same clips.{% endcomment %}
+{% for pair in site.data.narrated_clips %}
+  {% assign produced = produced | plus: pair[1].seconds %}
+{% endfor %}
 {% assign combined = produced | round %}
 {% assign produced_hours = combined | divided_by: 3600 | floor %}
 {% assign produced_minutes = combined | divided_by: 60 | floor | modulo: 60 %}
@@ -25,7 +29,8 @@
   </div>
   <details>
     <summary>How I counted production time</summary>
-    <p>The full {{ produced_hours }} hr {{ produced_minutes }} min {{ produced_seconds }} sec includes {{ physics.size }} AP Physics 1 videos and animations and {{ case_count | minus: physics.size }} algebra videos. I counted the Hooke’s Law lab once, even though it appears in two projects.</p>
+    <p>{{ projects.size }} projects include {{ case_count | plus: site.data.narrated_clips.size }} individual videos and animations. The narrated clips belong to existing projects.</p>
+    <p>The full {{ produced_hours }} hr {{ produced_minutes }} min {{ produced_seconds }} sec includes {{ physics.size }} AP Physics 1 videos and animations, {{ site.data.narrated_clips.size }} narrated clips and {{ case_count | minus: physics.size }} algebra videos. I counted the Hooke’s Law lab once, even though it appears in two projects. The highlights reel repeats the six clips, so it adds no extra time.</p>
   </details>
   {% unless page.url == '/' %}
   <p class="kicker">Watch a sample</p>

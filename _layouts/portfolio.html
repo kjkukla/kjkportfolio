@@ -13,6 +13,11 @@
   <meta property="og:description" content="{{ page.description | escape }}">
   <meta property="og:image" content="{{ '/assets/portfolio/philosophers.webp' | absolute_url }}">
   <link rel="stylesheet" href="{{ '/assets/portfolio/style.css' | relative_url }}?v=video-links-2">
+  {% assign clip_key = page.permalink | remove: "/projects/" | remove: "/" %}
+  {% if page.url == '/' or page.url == '/projects/' or page.url == '/projects/guide/' or site.data.narrated_clips[clip_key] %}
+  <link rel="stylesheet" href="{{ '/assets/portfolio/narrated.css' | relative_url }}">
+  <script defer src="{{ '/assets/portfolio/narrated.js' | relative_url }}"></script>
+  {% endif %}
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>

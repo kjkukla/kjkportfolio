@@ -28,8 +28,28 @@ The spring lesson includes the Pivot lab, which can also be viewed on its own.{%
   <p class="physics-intro">I made these videos for my AP Physics 1 students. In this <a href="{{ energy.video_src | relative_url | escape }}{{ energy.sample_fragment | escape }}">83-second excerpt from <cite>Energy Walkthrough</cite></a>, I use one ball toss to show four ways to define a system. What changes when we include Earth? <a href="{{ energy.url | relative_url }}#ap-practice">Try the question and see how the AP exam tested this idea.</a></p>
   <details class="viewing-time">
     <summary>How I counted viewing time</summary>
-    <p>Running totals follow the videos in order. The Hooke’s Law lab plays twice if you watch the full collection, once in the spring lesson and once on its own.</p>
+    <p>Running totals follow the main videos in order. The six optional narrated clips add 5 min 12 sec beyond these totals. The Hooke’s Law lab plays twice if you watch the full collection, once in the spring lesson and once on its own.</p>
   </details>
+  <div id="narrated-clips" tabindex="-1" class="voice-collection">
+    <div class="lesson-video">
+      <video controls playsinline preload="none" width="736" height="414" aria-label="Six narrated physics clips by Kevin J. Kukla" poster="{{ '/assets/portfolio/narrated/vector-addition.jpg' | relative_url }}" src="{{ '/assets/portfolio/narrated/highlights.mp4' | relative_url }}">
+        <track kind="captions" label="English" srclang="en" src="{{ '/assets/portfolio/narrated/highlights.vtt' | relative_url }}">
+        <a href="{{ '/assets/portfolio/narrated/highlights.mp4' | relative_url }}">Open all six clips</a>
+      </video>
+      <div class="video-links">{% include download-mp4.html file="/assets/portfolio/narrated/highlights.mp4" %}<a href="{{ '/assets/portfolio/narrated/highlights.mp4' | relative_url }}">Open MP4</a></div>
+    </div>
+    <div>
+      <p class="kicker">Camtasia video</p>
+      <h3>Six narrated physics clips</h3>
+      <p>Narrated by Kevin J. Kukla · <time datetime="PT324S">5:24</time></p>
+      <p>Watch all six here or open a case study for the individual clip and transcript.</p>
+      <nav aria-label="Narrated clips and transcripts">
+        {% for pair in site.data.narrated_clips %}
+          <a href="{{ '/projects/' | append: pair[0] | append: '/#narrated' | relative_url }}"><span>{{ pair[1].title | escape }}</span> <time datetime="PT{{ pair[1].seconds }}S">{{ pair[1].time }}</time></a>
+        {% endfor %}
+      </nav>
+    </div>
+  </div>
   <nav class="video-topics" aria-label="Jump to a physics topic">
     <a href="#project-motion-dots">Motion</a>
     <a href="#project-atwood-machine">Forces</a>
