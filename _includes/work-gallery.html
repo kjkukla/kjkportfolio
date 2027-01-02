@@ -7,7 +7,7 @@
       {% for group in site.data.project_groups %}
         {% assign total = group.slugs.size %}
         {% if group.course %}{% assign total = physics.size %}{% endif %}
-        <li><a href="#{{ group.id }}"><span>{{ group.title }}</span><span class="toc-count">{{ total }} <span class="work-sr">project{% unless total == 1 %}s{% endunless %}</span></span><span aria-hidden="true">↓</span></a></li>
+        <li><a href="#{{ group.id }}"><span>{{ group.title }}{% if group.course %} · <span class="toc-course">{{ group.course }}</span>{% endif %}</span><span class="toc-count">{{ total }} <span class="work-sr">project{% unless total == 1 %}s{% endunless %}</span></span><span aria-hidden="true">↓</span></a></li>
       {% endfor %}
     </ol>
   </nav>
@@ -21,6 +21,9 @@
   {% else %}
     <h2 id="{{ group.id }}-title">{{ group.title }}</h2>
   {% endif %}
+  {% if group.series %}
+    {% include algebra-series.html %}
+  {% endif %}
   <div class="gallery">
   {% for project in projects %}
     {% assign key = project.permalink | remove: "/projects/" | remove: "/" %}
@@ -28,6 +31,7 @@
       {% unless project.course == group.course %}{% continue %}{% endunless %}
     {% else %}
       {% unless group.slugs contains key %}{% continue %}{% endunless %}
+      {% if group.series and project.course == group.series %}{% continue %}{% endif %}
     {% endif %}
     {% assign video = site.data.video_runtimes[key] %}
     {% if video and project.course == "AP Physics 1" %}

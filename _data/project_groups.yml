@@ -1,8 +1,7 @@
 # List each standalone project once. New AP Physics 1 case studies join the video collection automatically.
-- title: Interactive eLearning
-  id: interactive-elearning
-  paired: true
-  slugs: [completing-the-square, translating-a-line, exponential-growth-and-decay, systems-of-linear-equations, interpreting-exponential-functions, one-point-of-intersection, converting-square-units, comparing-circle-areas, choosing-a-linear-model, successive-percent-changes, points-on-a-line, points-on-a-circle, zeros-of-a-polynomial, aristotle-to-ai, dri-orientation]
+- title: Instructional Video Production
+  id: physics-collection
+  course: AP Physics 1
 - title: Technical Writing
   id: technical-writing
   paired: true
@@ -11,9 +10,11 @@
   id: job-aids
   paired: true
   slugs: [quick-reference-guide, the-cat-whisperers]
+- title: Interactive eLearning
+  id: interactive-elearning
+  paired: true
+  series: High school algebra
+  slugs: [completing-the-square, translating-a-line, exponential-growth-and-decay, systems-of-linear-equations, interpreting-exponential-functions, one-point-of-intersection, converting-square-units, comparing-circle-areas, choosing-a-linear-model, successive-percent-changes, points-on-a-line, points-on-a-circle, zeros-of-a-polynomial, aristotle-to-ai, dri-orientation]
 - title: Curriculum and Assessment Design
   id: curriculum-and-assessment
   slugs: [uam-3]
-- title: Instructional Video Production
-  id: physics-collection
-  course: AP Physics 1

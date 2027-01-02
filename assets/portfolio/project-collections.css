@@ -1,0 +1,35 @@
+.toc-course { white-space: nowrap; }
+.physics-summary .physics-intro { font-size: 1.08rem; color: var(--ink); text-wrap: pretty; }
+.viewing-time { flex-basis: 100%; color: var(--muted); font-size: .93rem; margin-block: -.5rem; }
+.viewing-time summary { width: fit-content; font-weight: 500; padding-block: .3rem; }
+.viewing-time p { margin-top: .3rem; }
+.viewing-time summary, .algebra-series summary { cursor: pointer; }
+.viewing-time summary:hover, .algebra-series summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+.viewing-time summary:focus-visible, .algebra-series summary:focus-visible { outline: 3px solid #bd571c; outline-offset: 4px; }
+
+.algebra-series { margin-top: clamp(1.6rem, 2.8vw, 2.6rem); }
+.series-overview { display: grid; grid-template-columns: 1.08fr 1fr; background: var(--soft); }
+.series-intro, .series-example { display: grid; align-content: center; gap: 1rem; padding: clamp(1.7rem, 3.35vw, 3.6rem); text-wrap: pretty; }
+.series-intro h3 { font-size: clamp(2.5rem, 3.75vw, 3.95rem); letter-spacing: -.026em; }
+.series-intro p:last-child { color: var(--muted); max-width: 38rem; }
+.series-example { background: var(--green); color: var(--paper); }
+.series-example .kicker { color: var(--mint); }
+.series-example figcaption { max-width: 26rem; }
+.series-math { display: flex; align-items: center; gap: .2em; font: 400 clamp(3rem, 5vw, 5rem)/1 var(--serif); max-width: 25rem; padding-block: .5rem; }
+.series-math span { flex: 1; position: relative; text-align: center; color: var(--mint); font: 500 1rem/1.25 var(--sans); padding-bottom: .45rem; margin-bottom: 1.65em; border-bottom: 1px solid; }
+.series-math span::before { content: attr(data-change); position: absolute; top: calc(100% + .45rem); left: 0; width: 100%; color: var(--paper); }
+.series-math span::after { content: ""; position: absolute; right: 0; bottom: 0; width: .48rem; height: .48rem; border: solid; border-width: 1px 1px 0 0; transform: translateY(calc(50% + .5px)) rotate(45deg); }
+
+.algebra-series summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem clamp(1.7rem, 3.35vw, 3.6rem); color: var(--green); background: var(--soft); border-block: 1px solid var(--line); font-weight: 600; list-style: none; }
+.algebra-series summary::-webkit-details-marker { display: none; }
+.algebra-series summary::after { content: ""; flex: none; width: .65rem; height: .65rem; border: solid; border-width: 0 2px 2px 0; transform: translateY(-25%) rotate(45deg); }
+.algebra-series details[open] summary::after { transform: translateY(25%) rotate(225deg); }
+.algebra-series .series-hide, .algebra-series details[open] .series-show { display: none; }
+.algebra-series details[open] .series-hide { display: inline; }
+@media (max-width: 54rem) {
+  .series-overview { grid-template-columns: minmax(0, 1fr); }
+  .series-intro, .series-example, .algebra-series summary { padding-inline: clamp(1.15rem, 5vw, 2rem); }
+  .series-example figcaption { max-width: 36rem; }
+  .series-math { font-size: clamp(2.3rem, 11vw, 4rem); }
+  .series-math span { font-size: .88rem; }
+}

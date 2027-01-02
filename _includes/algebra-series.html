@@ -1,0 +1,43 @@
+{% assign lessons = projects | where: "course", group.series %}
+<section class="algebra-series" id="algebra-lessons" tabindex="-1" aria-labelledby="algebra-title">
+  <div class="series-overview">
+    <div class="series-intro">
+      <p class="kicker">{{ lessons.size }} interactive lessons</p>
+      <h3 id="algebra-title">Algebra Lesson Series</h3>
+      <p>I use the same nine steps so students learn the routine once and can focus on each new problem. Whether they’re shifting a line or comparing two circles, they make a prediction, test it on a graph, and complete an exit ticket on their own.</p>
+    </div>
+    <figure class="series-example">
+      <p class="kicker">From <a href="#project-successive-percent-changes">Successive Percent Changes</a></p>
+      <div class="series-math" aria-hidden="true">
+        85<span data-change="−51">−60%</span>34<span data-change="+17">+50%</span>51
+      </div>
+      <figcaption><span class="work-sr">Start with 85. Subtract 60% of 85, or 51, to get 34. Add 50% of 34, or 17, to get 51. </span>Why does 51 appear twice? First it’s the amount you lose. Then it’s the amount you have.</figcaption>
+    </figure>
+  </div>
+  <details id="algebra-collection">
+    <summary><span class="series-show">Browse all {{ lessons.size }} algebra lessons</span><span class="series-hide">Hide algebra lessons</span></summary>
+    <div class="gallery">
+      {% for project in lessons %}
+        {% assign key = project.permalink | remove: "/projects/" | remove: "/" %}
+        {% unless group.slugs contains key %}{% continue %}{% endunless %}
+        {% assign video = site.data.video_runtimes[key] %}
+        {% include project-card.html %}
+      {% endfor %}
+    </div>
+    <a class="text-link contents-return" href="#algebra-lessons">Back to algebra series <span aria-hidden="true">↑</span></a>
+  </details>
+</section>
+<script>
+  (() => {
+    const collection = document.getElementById('algebra-collection');
+    function revealLesson() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target || !target.matches('.work-card') || !collection.contains(target)) return;
+      collection.open = true;
+      target.focus({preventScroll: true});
+      target.scrollIntoView();
+    }
+    window.addEventListener('hashchange', revealLesson);
+    revealLesson();
+  })();
+</script>

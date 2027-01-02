@@ -24,7 +24,12 @@ The spring lesson includes the Pivot lab, which can also be viewed on its own.{%
     <li><strong>{{ hours }} <span>hr</span> {{ minutes_left }} <span>min</span></strong> Viewing time</li>
     <li><strong>{{ links }}</strong> Chapter links</li>
   </ul>
-  <p>Running totals follow the videos in order. The Hooke’s Law lab plays twice if you watch the full collection, once in the spring lesson and once on its own.</p>
+  {% assign energy = physics | where: "permalink", "/projects/energy-walkthrough-part-1/" | first %}
+  <p class="physics-intro">I made these videos for my AP Physics 1 students. In this <a href="{{ energy.video_src | relative_url | escape }}#t=183,266">83-second excerpt from <cite>Energy Walkthrough</cite></a>, I use a single toss of a ball to show four ways to define a system. Should we study the ball alone or include the hand, Earth, or both?</p>
+  <details class="viewing-time">
+    <summary>How I counted viewing time</summary>
+    <p>Running totals follow the videos in order. The Hooke’s Law lab plays twice if you watch the full collection, once in the spring lesson and once on its own.</p>
+  </details>
   <nav class="video-topics" aria-label="Jump to a physics topic">
     <a href="#project-motion-dots">Motion</a>
     <a href="#project-atwood-machine">Forces</a>
