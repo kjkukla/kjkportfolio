@@ -447,3 +447,6 @@ html:has(#sq-prompt[open]) { overflow: hidden; }
   #sq-intro-nav .button { padding-inline: .85rem; }
   #sq-intro-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
+.choices button:is(.correct,.chosen):hover {background:var(--green);color:var(--paper)}
+.choices button.retry:hover {background:#ffeed7;color:#773908}
+.skip:not(:focus){clip-path:inset(50%)}

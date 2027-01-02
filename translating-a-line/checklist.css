@@ -452,3 +452,6 @@ html:has(#sq-prompt[open]) { overflow: hidden; }
 .line-table th{color:var(--mint)}
 
 @media(max-width:36rem){.square-guide li .square-math{font-size:1.1rem;white-space:normal}}
+.choices button:is(.correct,.chosen):hover {background:var(--green);color:var(--paper)}
+.choices button.retry:hover {background:#ffeed7;color:#773908}
+.skip:not(:focus){clip-path:inset(50%)}

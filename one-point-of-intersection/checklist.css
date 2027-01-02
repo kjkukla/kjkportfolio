@@ -460,3 +460,6 @@ html:has(#sq-prompt[open]) { overflow: hidden; }
 .system-choices>span {display:flex;align-items:center;justify-content:center;gap:.12rem;min-height:3.6rem}
 .system-choices>span b {margin-right:.5rem}
 @media(max-width:48rem){.square-prompt{grid-template-columns:minmax(0,1fr)}.system-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.choices button:is(.correct,.chosen):hover {background:var(--green);color:var(--paper)}
+.choices button.retry:hover {background:#ffeed7;color:#773908}
+.skip:not(:focus){clip-path:inset(50%)}

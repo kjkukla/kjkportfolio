@@ -467,3 +467,6 @@ html:has(#sq-prompt[open]) { overflow: hidden; }
 #stage .choices.long .point-pair {white-space:nowrap;font:1.22rem Georgia,serif}
 #stage .range .presets button {display:flex;justify-content:center;align-items:center;gap:.18em;font-size:1.1rem}
 @media(max-width:29rem){.system-choices > span{font-size:1.19rem}}
+.choices button:is(.correct,.chosen):hover {background:var(--green);color:var(--paper)}
+.choices button.retry:hover {background:#ffeed7;color:#773908}
+.skip:not(:focus){clip-path:inset(50%)}

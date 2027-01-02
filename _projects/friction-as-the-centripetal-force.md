@@ -17,8 +17,8 @@ video_label: "Friction as the Centripetal Force — AP Physics 1 lesson on a coi
 video_src: "/assets/portfolio/friction-as-the-centripetal-force.mp4?v=e563ecb5"
 video_poster: "/assets/portfolio/centripetal-friction-poster.jpg"
 video_caption: "11 min 22 sec · On-screen text only"
-drive_label: "Open original in Google Drive"
-drive_id: "1rwdr5P7Fxmh_tGbImkV2tTcR2bvBesFm"
+drive_label: "Open in Google Drive"
+drive_id: "1B6YbA99fosKAk0hpuN1iGmlK3qFVm-1R"
 permalink: /projects/friction-as-the-centripetal-force/
 ---
 

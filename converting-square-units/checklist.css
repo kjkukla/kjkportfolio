@@ -455,3 +455,6 @@ html:has(#sq-prompt[open]) { overflow: hidden; }
 .square-guide li .square-math {white-space:normal}
 @media(max-width:46rem){.system-choices{grid-template-columns:repeat(2,1fr);font-size:1.1rem}.square-guide li .square-math{font-size:1.1rem}}
 @media(max-width:25rem){.system-choices span{gap:.3rem;padding:.5rem .3rem;font-size:1rem}}
+.choices button:is(.correct,.chosen):hover {background:var(--green);color:var(--paper)}
+.choices button.retry:hover {background:#ffeed7;color:#773908}
+.skip:not(:focus){clip-path:inset(50%)}

@@ -453,3 +453,6 @@ html:has(#sq-prompt[open]) { overflow: hidden; }
 .pond-choices b {color:var(--mint);font:600 .88rem/1 sans-serif;margin-right:.35rem}
 .square-guide li .square-math {white-space:normal}
 @media(max-width:36rem){.square-guide li .square-math{font-size:1.1rem}.pond-choices{font-size:1.1rem}}
+.choices button:is(.correct,.chosen):hover {background:var(--green);color:var(--paper)}
+.choices button.retry:hover {background:#ffeed7;color:#773908}
+.skip:not(:focus){clip-path:inset(50%)}
