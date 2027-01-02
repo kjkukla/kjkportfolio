@@ -14,10 +14,10 @@ alt: "Energy bars show a falling ball gaining kinetic energy as gravitational po
 sample_url: "/projects/energy-walkthrough-part-1/#video"
 sample_label: "Watch the video"
 video_label: "Energy Walkthrough, Part 1 of 2 — Choosing a system and tracking energy"
-video_src: "/assets/portfolio/energy-walkthrough-part-1-chapter-1.mp4"
+video_src: "/assets/portfolio/energy-walkthrough-part-1-chapter-1.mp4?v=152f2a0c"
 video_poster: "/assets/portfolio/energy-walkthrough-part-1-poster.jpg"
 video_caption: "Part 1 of 2 · 46 min 27 sec total · On-screen text only"
-drive_id: "1Irt0pREz01eEW_27L0pWXShQqRckNM9F"
+drive_id: "1zmeF7ppoihE89fpPNmwqXbRIzdrIQRCl"
 permalink: /projects/energy-walkthrough-part-1/
 ---
 

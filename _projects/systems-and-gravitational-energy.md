@@ -15,10 +15,10 @@ alt: "A ball rises from an initial height to a final height above Earth. An upwa
 sample_url: "/projects/systems-and-gravitational-energy/#video"
 sample_label: "Watch the video"
 video_label: "Choosing a System for Gravitational Potential Energy — When you throw a ball upward, where does its kinetic energy go?"
-video_src: "/assets/portfolio/systems-and-gravitational-energy.mp4"
+video_src: "/assets/portfolio/systems-and-gravitational-energy.mp4?v=1c2ec936"
 video_poster: "/assets/portfolio/systems-and-gravitational-energy-poster.jpg"
 video_caption: "14 min 1 sec · On-screen text only"
-drive_id: "1Dj0xWZ1U0wBCg4u5jg8iHGjPDa-gdSzg"
+drive_id: "15sAl32EUklMsG8SmdUDGORRSLItcOQyB"
 permalink: "/projects/systems-and-gravitational-energy/"
 ---
 

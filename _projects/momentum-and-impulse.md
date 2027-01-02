@@ -15,10 +15,10 @@ alt: "Billiard balls scatter on the break. Two force–time graphs show the same
 sample_url: "/projects/momentum-and-impulse/#video"
 sample_label: "Watch the video"
 video_label: "Momentum and Impulse — From Newton’s second law to the impulse–momentum theorem"
-video_src: "/assets/portfolio/momentum-and-impulse.mp4"
+video_src: "/assets/portfolio/momentum-and-impulse.mp4?v=6b2c0d60"
 video_poster: "/assets/portfolio/momentum-and-impulse-poster.jpg"
 video_caption: "7 min 54 sec · On-screen text only"
-drive_id: "1aMtTf7GtlczlwaTbGTxXzw5WFIs1wmAj"
+drive_id: "18ElxxA5nXJxSugQoMXviTKHrRxLRlHYD"
 permalink: /projects/momentum-and-impulse/
 ---
 
