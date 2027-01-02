@@ -49,6 +49,7 @@ permalink: "/projects/systems-and-gravitational-energy/"
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
   <h3>Why draw the boundary first?</h3>
   <p>I start with a ball and a line around it. If the system contains only the ball, gravity is an external force doing negative work as the ball rises. When students redraw the line around the ball and Earth, the gravitational interaction is inside the system. They can describe the same motion as a gain in gravitational potential energy.</p>
+  <p>On an AP Physics 1 free-response question, students may need to explain how a system gains kinetic energy when Earth is outside the boundary. I ask them to identify the external force and say what work it does. <a href="../energy-walkthrough-part-1/#ap-practice">Try the ball toss and compare it with the 2023 exam question.</a></p>
   <h3>Why use two heights?</h3>
   <p>Students sometimes look for the one correct place to put zero. I ask one group to measure from the floor and another to measure from the release point. Their heights differ, but subtracting the initial reading from the final one gives each group the same rise.</p>
 </section>

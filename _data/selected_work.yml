@@ -2,6 +2,10 @@
 - slug: completing-the-square
 - slug: course-certificates-api
 - slug: dri-orientation
+- slug: energy-walkthrough-part-1
+  featured: true
+  intro: "Where does the kinetic energy go as a ball rises? I ask my AP Physics 1 students to explain the same toss twice. First they study the ball alone. Then they draw the boundary around both the ball and Earth."
+  sample_label: "Watch the ball toss (1:23)"
 - slug: momentum-and-impulse
   intro: "A ball rebounds at the same speed. Has its momentum changed? I ask students to explain why direction matters, then use two force–time graphs to show how different forces can deliver the same impulse."
 - slug: elastic-collision-derivation

@@ -1,0 +1,66 @@
+<figure class="fall-graph" id="fall-graph" aria-label="Energy of the ball and Earth during a one-second fall">
+  <svg viewBox="0 0 384 228" role="img" aria-labelledby="fall-title fall-desc">
+    <title id="fall-title">Energy versus time for the ball–Earth system</title>
+    <desc id="fall-desc">Kinetic energy rises from zero to 50 joules as the square of elapsed time. Gravitational potential energy falls from 50 joules to zero. Their sum stays at 50 joules.</desc>
+    <g fill="none" stroke="currentColor">
+      <path d="M44 22V182H364"/>
+      <path d="M44 102H364" stroke-dasharray="3 5" opacity=".35"/>
+      <path d="M44 22H364" stroke="#b85e09" stroke-width="3"/>
+      <path d="M44 22Q204 22 364 182" stroke="#2656a0" stroke-width="3" stroke-dasharray="8 4"/>
+      <path d="M44 182Q204 182 364 22" stroke="#177548" stroke-width="3"/>
+    </g>
+    <g fill="currentColor" text-anchor="end" font-size="15">
+      <text x="37" y="27">50</text><text x="37" y="107">25</text><text x="37" y="187">0</text>
+      <text x="44" y="202" text-anchor="middle">0</text><text x="204" y="202" text-anchor="middle">0.5</text><text x="364" y="202" text-anchor="middle">1</text>
+      <text x="44" y="14" text-anchor="start">Energy (J)</text><text x="204" y="223" text-anchor="middle">Time (s)</text>
+    </g>
+    <g id="fall-marker" transform="translate(204 0)">
+      <path d="M0 22V182" stroke="currentColor" stroke-width="1.25" stroke-dasharray="3 3"/>
+      <rect x="-5" y="17" width="10" height="10" fill="#b85e09"/>
+      <circle id="fall-potential" cy="62" r="6" fill="white" stroke="#2656a0" stroke-width="3"/>
+      <circle id="fall-kinetic" cy="142" r="4.5" fill="#177548" stroke="white" stroke-width="1.5"/>
+    </g>
+  </svg>
+  <figcaption>
+    <div class="energy-values">
+      <span>Kinetic<strong id="ke-reading">12.5 J</strong></span>
+      <span>Potential<strong id="pe-reading">37.5 J</strong></span>
+      <span>Total<strong>50.0 J</strong></span>
+    </div>
+    <div class="fall-control" hidden>
+      <label for="fall-time">Time after release <span id="time-reading">0.500 s</span></label>
+      <input id="fall-time" type="range" min="0" max="1" step="0.001" value="0.5">
+      <button type="button">Show crossing</button>
+    </div>
+    <noscript>The marker shows the energies 0.5 seconds after release.</noscript>
+  </figcaption>
+</figure>
+<script>
+  (() => {
+    const graph = document.getElementById('fall-graph');
+    const slider = graph.querySelector('#fall-time');
+    function update() {
+      const t = slider.valueAsNumber;
+      const kinetic = 50 * t * t;
+      const potential = 50 - kinetic;
+      const time = t.toFixed(3);
+      const k = kinetic.toFixed(1);
+      const u = potential.toFixed(1);
+      graph.querySelector('#fall-marker').setAttribute('transform', 'translate(' + (44 + 320 * t) + ' 0)');
+      graph.querySelector('#fall-kinetic').setAttribute('cy', 182 - 3.2 * kinetic);
+      graph.querySelector('#fall-potential').setAttribute('cy', 182 - 3.2 * potential);
+      graph.querySelector('#ke-reading').textContent = k + ' J';
+      graph.querySelector('#pe-reading').textContent = u + ' J';
+      graph.querySelector('#time-reading').textContent = time + ' s';
+      slider.setAttribute('aria-valuetext', time + ' seconds. Kinetic energy ' + k + ' joules. Potential energy ' + u + ' joules. Total 50 joules.');
+    }
+    slider.addEventListener('input', update);
+    graph.querySelector('button').addEventListener('click', () => {
+      slider.value = Math.SQRT1_2.toFixed(3);
+      update();
+      slider.focus({preventScroll: true});
+    });
+    update();
+    graph.querySelector('.fall-control').hidden = false;
+  })();
+</script>

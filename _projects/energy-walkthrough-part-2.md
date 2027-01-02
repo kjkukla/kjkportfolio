@@ -4,7 +4,7 @@ order: 21
 card_title: "Energy Walkthrough, Part 2 of 2"
 card_description: "Why does a falling ball’s kinetic energy curve upward on a graph of energy versus time? In this shorter review, my AP Physics 1 students connect the shape of the graph to the equation."
 title: "Energy Walkthrough, Part 2 of 2"
-description: "This focused review revisits the falling ball and the spring from Part 1 to show how doubling one quantity can quadruple the energy."
+description: "Energy graphs were among the concepts my AP Physics 1 students struggled with most. I show the falling ball, the energy bars, and the curves side by side so students can follow one instant across all three views."
 category: "Instructional design"
 course: "AP Physics 1"
 case_study_first: true
@@ -23,10 +23,29 @@ permalink: /projects/energy-walkthrough-part-2/
 
 <section class="case-objective" id="case-study" aria-labelledby="objective" tabindex="-1">
   <h2 class="kicker" id="objective">Learning objective</h2>
-  <p>Students will predict how doubling a spring’s stiffness or doubling its stretch changes the energy it stores and explain why the two changes have different effects.</p>
+  <p>Students will explain where the kinetic and potential energy curves cross and why their sum stays constant. They’ll then compare the effects of doubling a spring’s stiffness and doubling its stretch.</p>
 </section>
 
+<p class="energy-shortcuts"><a class="text-link" href="{{ page.video_src | relative_url | escape }}#t=15,124">Watch the graph explanation (1:49)</a> <a class="text-link" href="#graph-practice">Try the graph question</a></p>
+
 {% include lesson-video.html %}
+
+<link rel="stylesheet" href="{{ '/assets/portfolio/energy-practice.css' | relative_url }}">
+<section class="case-ticket energy-practice" id="graph-practice" tabindex="-1" aria-labelledby="graph-prompt">
+  <p class="kicker">AP Physics 1 · Reading a graph</p>
+  <h2 id="graph-prompt">What happens where the curves cross?</h2>
+  <p>A 1 kg ball falls from rest through 5 m. Take the ground as zero height, use <i>g</i> = 10 m/s², and ignore air resistance.</p>
+  <p>How much energy does each curve represent where the green and blue lines cross? Move through the fall to see what changes and what stays constant.</p>
+  {% include falling-ball-graph.html %}
+  <details>
+    <summary>Check your reading of the graph</summary>
+    <p>At the crossing, the two energies are equal. Together they add up to 50 J, so each is <strong>25 J</strong>. A moment later, kinetic energy exceeds 25 J and gravitational potential energy falls below 25 J. Their sum stays at 50 J throughout the fall.</p>
+  </details>
+  <details>
+    <summary>Why does the green curve get steeper?</summary>
+    <p>The ball starts from rest and gains equal amounts of speed in equal time intervals. Kinetic energy depends on the square of speed. Double the time since release and the speed doubles, so the kinetic energy grows by a factor of four.</p>
+  </details>
+</section>
 
 <p><a class="text-link" href="../energy-walkthrough-part-1/">Back to Part 1 — The full walkthrough and worked examples</a></p>
 
@@ -35,7 +54,7 @@ permalink: /projects/energy-walkthrough-part-2/
 
 ### Why does the green line curve upward?
 
-I show a ball falling alongside two graphs. The bars tell us how much energy the system has at one instant. The curves show how that energy changes over time.
+Pause the fall and match the height of each bar to a point on the curve of the same color. Then think back to the system boundary in Part 1. If we study the ball alone, we would leave out the blue gravitational potential energy curve. The orange total would rise with the green curve because gravity does positive work on the falling ball.
 
 I put a red box around the velocity in the kinetic energy equation. Then I use an arrow to show where to substitute the expression for velocity. For a ball dropped from rest, the speed doubles when the time in free fall doubles. Because we square the speed, the kinetic energy **quadruples**. That’s why the green curve gets steeper as the ball falls.
 

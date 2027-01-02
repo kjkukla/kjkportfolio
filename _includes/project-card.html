@@ -6,16 +6,21 @@
         {% if seconds > 0 %}{{ seconds }} second{% unless seconds == 1 %}s{% endunless %}{% endif %}
       {%- endcapture %}
     {% endif %}
-  <article id="project-{{ key }}" tabindex="-1" class="work-card{% if project.featured %} featured{% endif %}{% if selection.wide %} wide{% elsif project.wide and selection == nil %}{% unless group.paired and project.lesson_url == nil %} wide{% endunless %}{% endif %}">
+  <article id="project-{{ key }}" tabindex="-1" class="work-card{% if project.featured or selection.featured %} featured{% endif %}{% if selection.wide %} wide{% elsif project.wide and selection == nil %}{% unless group.paired and project.lesson_url == nil %} wide{% endunless %}{% endif %}">
     <a class="card-art" href="{{ project.url | relative_url }}" aria-label="{% if project.lesson_url %}View the project for{% else %}Read the case study for{% endif %} {{ project.card_title | escape }}"><img loading="lazy" width="1080" height="600" src="{{ '/assets/portfolio/' | append: project.asset | relative_url }}" alt="{{ project.alt | escape }}"></a>
     <div class="card-info">
-      <p class="kicker">{% if project.featured %}<span class="featured-label">Featured project</span><span class="sep">/</span>{% endif %}{% if video %}<span class="video-medium">{{ project.medium }}</span>{% elsif project.featured %}{{ group.title | default: "Interactive eLearning" }}{% else %}{{ project.card_medium | default: project.medium }}{% endif %}{% if video %}</p>
+      <p class="kicker">{% if project.featured or selection.featured %}<span class="featured-label">Featured project</span><span class="sep">/</span>{% endif %}{% if video %}<span class="video-medium">{{ project.medium }}</span>{% elsif project.featured %}{{ group.title | default: "Interactive eLearning" }}{% else %}{{ project.card_medium | default: project.medium }}{% endif %}{% if video %}</p>
       <p class="video-runtime kicker"><span class="runtime">Runtime <time datetime="PT{{ video.seconds }}S" aria-label="{{ spoken_time | strip | normalize_whitespace }}">{{ minutes }}:{% if seconds < 10 %}0{% endif %}{{ seconds }}</time></span>{% endif %}{% if video and project.course == "AP Physics 1" and selection == nil %}
         <span class="run-total">Running total <time datetime="PT{{ running }}S" aria-label="{% if run_hours > 0 %}{{ run_hours }} hr {% endif %}{{ run_minutes }} min {{ run_seconds }} sec">{% if run_hours > 0 %}{{ run_hours }}:{% if run_minutes < 10 %}0{% endif %}{% endif %}{{ run_minutes }}:{% if run_seconds < 10 %}0{% endif %}{{ run_seconds }}</time></span>
       {% endif %}</p>
       <h3><a href="{{ project.url | relative_url }}">{{ project.card_title }}</a></h3>
       <p>{{ selection.intro | default: project.card_description }}</p>
-      {% if project.lesson_url %}
+      {% if selection.featured and project.sample_fragment %}
+        <div class="actions lesson-actions">
+          <a class="button" href="{{ project.video_src | relative_url | escape }}{{ project.sample_fragment | escape }}">{{ selection.sample_label | escape }}</a>
+          <a class="text-link" href="{{ project.url | relative_url }}" aria-label="Read the case study for {{ project.card_title | escape }}">Read case study</a>
+        </div>
+      {% elsif project.lesson_url %}
         <div class="actions lesson-actions">
           <a class="button" href="{{ project.sample_url | relative_url }}">{{ project.sample_label }}</a>
           <a class="text-link" href="{{ project.url | relative_url }}#case-study" aria-label="Read the case study for {{ project.card_title | escape }}">Read case study</a>
