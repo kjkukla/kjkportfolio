@@ -15,7 +15,7 @@ sample_url: "/projects/energy-walkthrough-part-1/#video"
 sample_label: "Watch the video"
 sample_fragment: "#t=183,266"
 video_label: "Energy Walkthrough, Part 1 of 2 — Choosing a system and tracking energy"
-video_src: "/assets/portfolio/energy-walkthrough-part-1-chapter-1.mp4?v=152f2a0c"
+video_src: "/assets/portfolio/energy-walkthrough-part-1-chapter-1.mp4?v=995df60b"
 video_poster: "/assets/portfolio/energy-walkthrough-part-1-poster.jpg"
 video_caption: "Part 1 of 2 · 46 min 27 sec total · On-screen text only"
 drive_id: "1zmeF7ppoihE89fpPNmwqXbRIzdrIQRCl"
@@ -57,9 +57,9 @@ permalink: /projects/energy-walkthrough-part-1/
 <section class="case-rationale" aria-labelledby="design-rationale" markdown="1">
   <h2 class="kicker" id="design-rationale">Design Rationale</h2>
 
-### What belongs inside the circle?
+### What belongs inside the boundary?
 
-I start by drawing a red circle around a ball. Everything inside the circle belongs to the system we’re studying. What happens if we include Earth, too?
+I ask students to follow the dashed red line as the ball moves. First it encloses the ball alone, then the ball and the hand, then all three objects. For the last choice, it curves around the hand to include only the ball and Earth. What changes when we move Earth across the boundary?
 
 That choice changes how we describe the fall. If we study just the ball, gravity does work on it. If we include Earth, we can track the energy of the ball and Earth together. As the ball falls, one bar on the graph gets shorter and another grows. The bar for total mechanical energy stays the same height when we ignore air resistance.
 
